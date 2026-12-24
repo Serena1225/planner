@@ -1,397 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="peach">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>My Peach Planner</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans KR, Outfit, Jua -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================
-       Pastel Theme Variables (4 Themes)
-       ========================================= */
+    /* =========================================================
+       4 PASTEL STATIONERY THEMES (No dark green anywhere)
+       ========================================================= */
     :root, [data-theme="peach"] {
-      --bg-page: #FDF6F3;
+      --bg-page: #FFF4F4;
       --bg-paper: #FFFBF9;
-      --bg-subtle: #FFF4F2;
-      --bar-primary: #F4A6A6;
-      --bar-secondary: #F8C5C5;
+      --bg-subtle: #FFF1F0;
+      --bar-primary: #F4A5A5;
+      --bar-secondary: #FAD1D1;
       --bar-text: #FFFFFF;
-      --text-main: #5C4747;
+      --text-main: #594343;
       --text-muted: #A68A8A;
-      --border-soft: #F3E1E1;
-      --border-line: #F0DADA;
-      --accent: #E88B8B;
+      --border-soft: #F5DFDF;
+      --border-line: #F0E0E0;
+      --accent: #E58383;
       --accent-soft: #FDECEC;
-      --ring-track: #F7E4E4;
-      --shadow-paper: 0 12px 35px -8px rgba(212, 145, 145, 0.22);
+      --ring-track: #F6E2E2;
+      --shadow-paper: 0 12px 32px -10px rgba(214, 140, 140, 0.22);
     }
 
     [data-theme="lavender"] {
       --bg-page: #F6F3FD;
       --bg-paper: #FCFAFF;
-      --bg-subtle: #F5F0FF;
-      --bar-primary: #C4B5FD;
-      --bar-secondary: #DDD6FE;
+      --bg-subtle: #F3EDFF;
+      --bar-primary: #BBA8FA;
+      --bar-secondary: #D9CEFE;
       --bar-text: #FFFFFF;
-      --text-main: #4B4263;
-      --text-muted: #9489B3;
-      --border-soft: #EAE4FA;
-      --border-line: #E3DBF7;
-      --accent: #A78BFA;
-      --accent-soft: #F3EEFF;
-      --ring-track: #ECE6FC;
-      --shadow-paper: 0 12px 35px -8px rgba(152, 132, 212, 0.22);
+      --text-main: #483F61;
+      --text-muted: #9387B3;
+      --border-soft: #E8E1FA;
+      --border-line: #E2DAF7;
+      --accent: #9A7EF5;
+      --accent-soft: #F1EBFF;
+      --ring-track: #EBE4FC;
+      --shadow-paper: 0 12px 32px -10px rgba(152, 132, 212, 0.22);
     }
 
     [data-theme="butter"] {
       --bg-page: #FDF9ED;
       --bg-paper: #FFFDF7;
-      --bg-subtle: #FFF9E6;
-      --bar-primary: #F3CB72;
-      --bar-secondary: #FBE3A4;
-      --bar-text: #6B572B;
-      --text-main: #5C513A;
-      --text-muted: #A69676;
-      --border-soft: #F5EBD0;
-      --border-line: #EFE2BF;
-      --accent: #E5B44D;
-      --accent-soft: #FEF6DC;
-      --ring-track: #F7EED4;
-      --shadow-paper: 0 12px 35px -8px rgba(212, 182, 110, 0.22);
+      --bg-subtle: #FFF7DF;
+      --bar-primary: #F2C96B;
+      --bar-secondary: #FAE2A5;
+      --bar-text: #634F22;
+      --text-main: #594D36;
+      --text-muted: #A59472;
+      --border-soft: #F3E8CB;
+      --border-line: #EFE1BD;
+      --accent: #DEAA3D;
+      --accent-soft: #FEF5D9;
+      --ring-track: #F6ECCF;
+      --shadow-paper: 0 12px 32px -10px rgba(212, 180, 104, 0.22);
     }
 
     [data-theme="sky"] {
-      --bg-page: #F2F8FD;
+      --bg-page: #F1F7FD;
       --bg-paper: #F9FCFF;
-      --bg-subtle: #EFF7FF;
-      --bar-primary: #93C5FD;
-      --bar-secondary: #BFDBFE;
+      --bg-subtle: #ECF5FF;
+      --bar-primary: #8DC2FC;
+      --bar-secondary: #BDDDFD;
       --bar-text: #FFFFFF;
-      --text-main: #3D5066;
-      --text-muted: #829BB8;
-      --border-soft: #DFEEFA;
-      --border-line: #D5E7F7;
-      --accent: #60A5FA;
-      --accent-soft: #EAF4FF;
-      --ring-track: #E3F0FC;
-      --shadow-paper: 0 12px 35px -8px rgba(118, 169, 224, 0.22);
+      --text-main: #3A4D63;
+      --text-muted: #8098B5;
+      --border-soft: #DDECF9;
+      --border-line: #D4E6F6;
+      --accent: #5FA0F5;
+      --accent-soft: #E8F3FF;
+      --ring-track: #E1EFFC;
+      --shadow-paper: 0 12px 32px -10px rgba(118, 169, 224, 0.22);
     }
 
-    /* Base Typography & Smooth Transitions */
+    /* Soft Pastel Highlighters & Subject Dots */
+    .hl-none { background-color: transparent; }
+    .hl-peach { background-color: #FFE8E1; }
+    .hl-lavender { background-color: #EDE9FE; }
+    .hl-butter { background-color: #FEF3C7; }
+    .hl-sky { background-color: #E0F2FE; }
+    .hl-rose { background-color: #FFE4EC; }
+
+    .dot-none { background-color: #FFFFFF; border: 1.5px dashed #CBBABA; }
+    .dot-peach { background-color: #FDBA9A; }
+    .dot-lavender { background-color: #C4B5FD; }
+    .dot-butter { background-color: #FDE047; }
+    .dot-sky { background-color: #7DD3FC; }
+    .dot-rose { background-color: #FDA4AF; }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      margin: 0;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
-    .font-dday {
-      font-family: 'Outfit', 'Jua', sans-serif;
+    .font-display { font-family: 'Quicksand', 'Nunito', sans-serif; }
+
+    input[type="text"], input[type="password"], input[type="date"], textarea, select {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input[type="text"], input[type="password"], input[type="date"], textarea, select {
+        font-size: 14px;
+      }
     }
 
     .paper-card {
       background-color: var(--bg-paper);
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-paper);
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .header-bar {
       background-color: var(--bar-primary);
       color: var(--bar-text);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-
-    /* Pastel Highlighter Tints */
-    .hl-none { background-color: transparent; }
-    .hl-pink { background-color: #FFE4E6; }
-    .hl-lavender { background-color: #EDE9FE; }
-    .hl-mint { background-color: #DCFCE7; }
-    .hl-yellow { background-color: #FEF3C7; }
-    .hl-sky { background-color: #E0F2FE; }
-
-    .dot-none { background-color: #FFFFFF; border: 1.5px dashed #D6C7C7; }
-    .dot-pink { background-color: #FDA4AF; }
-    .dot-lavender { background-color: #C4B5FD; }
-    .dot-mint { background-color: #86EFAC; }
-    .dot-yellow { background-color: #FDE047; }
-    .dot-sky { background-color: #7DD3FC; }
 
     /* Custom Paper Checkbox */
     .paper-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 17px;
-      height: 17px;
-      border-radius: 5px;
-      border: 1.8px solid var(--bar-primary);
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 2px solid var(--bar-primary);
       background-color: var(--bg-paper);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       flex-shrink: 0;
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
     .paper-checkbox-sm {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 4.5px;
+      border-width: 1.8px;
     }
-
     .paper-checkbox:checked {
       background-color: var(--bar-primary);
       border-color: var(--bar-primary);
       transform: scale(1.06);
     }
-
     .paper-checkbox:checked::after {
       content: '';
-      width: 4px;
-      height: 8px;
+      width: 5px;
+      height: 9px;
       border: solid var(--bar-text);
-      border-width: 0 2px 2px 0;
+      border-width: 0 2.2px 2.2px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
-
     .paper-checkbox-sm:checked::after {
-      width: 3.5px;
-      height: 6.5px;
+      width: 4px;
+      height: 7px;
       border-width: 0 1.8px 1.8px 0;
     }
 
-    /* Subtle Scrollbar */
+    /* Drag & Drop */
+    .drag-handle {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .todo-dragging {
+      opacity: 0.94;
+      transform: scale(1.02);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      z-index: 30;
+      position: relative;
+      border-color: var(--bar-primary) !important;
+      background-color: var(--bg-paper) !important;
+    }
+    .todo-drop-target { border-top: 2.5px solid var(--accent) !important; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-2.5px) rotate(3deg); }
+    }
+    .sticker-float { animation: floatSoft 3.8s ease-in-out infinite; }
+
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 999px; }
 
-    /* Animations */
-    @keyframes popIn {
-      0% { transform: scale(0.94); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop { animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-    @keyframes floatSticker {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-3px) rotate(3deg); }
-    }
-    .sticker-float { animation: floatSticker 3.6s ease-in-out infinite; }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 100;
-    }
+    .bottom-nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
+<body>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border"
+  <!-- Toast Notification with Optional Undo -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300" style="transform: translate(-50%, -10px);">
+    <div class="px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2.5 border pointer-events-auto"
          style="background-color: var(--bg-paper); border-color: var(--bar-primary); color: var(--text-main);">
       <span id="toast-icon">✨</span>
       <span id="toast-msg">Saved</span>
+      <button id="toast-undo-btn" type="button" onclick="performUndo()"
+              class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition hover:opacity-85"
+              style="background-color: var(--bar-primary); color: var(--bar-text);">Undo</button>
     </div>
   </div>
 
-  <!-- =========================================
-       PRIVATE LOGIN SCREEN (Single User Only)
-       ========================================= -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="paper-card w-full max-w-xs sm:max-w-sm rounded-3xl p-6 sm:p-8 animate-pop">
+  <!-- =========================================================
+       LOGIN SCREEN (Strictly Empty Inputs, Zero Hints)
+       ========================================================= -->
+  <div id="auth-screen" class="min-h-[100dvh] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-xs sm:max-w-sm rounded-3xl p-7 animate-pop">
       <div class="flex flex-col items-center text-center mb-7">
         <div class="w-16 h-16 rounded-3xl flex items-center justify-center text-3xl shadow-sm mb-3.5"
              style="background-color: var(--bar-primary); color: var(--bar-text);">
           🍑
         </div>
-        <h1 class="font-dday text-2xl font-bold tracking-tight">My Peach Planner</h1>
+        <h1 class="font-display text-2xl font-bold tracking-tight">My Peach Planner</h1>
       </div>
 
-      <!-- Login Form -->
-      <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
-        <div>
-          <input type="text" id="auth-id" required placeholder="ID" autocomplete="username"
-                 class="w-full px-4 py-3 rounded-2xl text-sm border focus:outline-none transition"
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" autocomplete="off" class="space-y-3">
+        <input type="text" id="auth-id" name="planner_user_field" value="" required
+               placeholder="ID" autocomplete="off" autocapitalize="none" spellcheck="false"
+               class="w-full px-4 py-3 rounded-2xl border focus:outline-none transition"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+
+        <div class="relative">
+          <input type="password" id="auth-password" name="planner_pass_field" value="" required
+                 placeholder="Password" autocomplete="new-password"
+                 class="w-full px-4 py-3 pr-11 rounded-2xl border focus:outline-none transition"
                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
-        </div>
-        <div>
-          <input type="password" id="auth-password" required placeholder="Password" autocomplete="current-password"
-                 class="w-full px-4 py-3 rounded-2xl text-sm border focus:outline-none transition"
-                 style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+          <button type="button" onclick="togglePasswordVisibility()" id="toggle-pw-btn"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-sm opacity-60 hover:opacity-100 transition"
+                  aria-label="Toggle password visibility">
+            <svg id="pw-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="pw-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+            </svg>
+          </button>
         </div>
 
-        <div id="auth-error" class="hidden text-xs text-rose-500 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></div>
+        <div id="auth-error" class="hidden text-xs font-semibold text-rose-500 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></div>
 
-        <button type="submit" id="auth-submit-btn"
-                class="w-full py-3 rounded-2xl text-sm font-bold shadow-sm transition hover:opacity-90 mt-2"
+        <button type="submit"
+                class="w-full py-3 rounded-2xl text-sm font-extrabold shadow-sm transition hover:opacity-90 mt-1"
                 style="background-color: var(--bar-primary); color: var(--bar-text);">
-          Log In
+          Sign In
         </button>
       </form>
 
-      <footer class="text-[11px] text-center mt-7 tracking-wide" style="color: var(--text-muted);">
+      <footer class="text-[11px] text-center mt-7 font-semibold tracking-wide" style="color: var(--text-muted);">
         Developed by Choi Jeehyun
       </footer>
     </div>
   </div>
 
-  <!-- =========================================
-       MAIN APP SHELL (Visible Only When Logged In)
-       ========================================= -->
+  <!-- =========================================================
+       MAIN APP SHELL
+       ========================================================= -->
   <div id="app-shell" class="hidden">
-    <!-- Top Utility Header -->
-    <header class="max-w-5xl mx-auto px-3 sm:px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center text-base sm:text-lg shadow-sm"
+    <!-- Top Header -->
+    <header class="max-w-5xl mx-auto px-3 sm:px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center text-base sm:text-lg shadow-sm shrink-0"
              style="background-color: var(--bar-primary); color: var(--bar-text);">
           <span id="brand-icon">🍑</span>
         </div>
-        <h1 class="font-dday text-base sm:text-lg font-bold tracking-tight leading-tight">My Peach Planner</h1>
+        <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
       </div>
 
-      <!-- Right Controls: Theme Switcher + Settings -->
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 shrink-0">
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-full border shadow-sm"
              style="background-color: var(--bg-paper); border-color: var(--border-soft);"
-             title="Theme">
-          <button onclick="setTheme('peach')" data-theme-btn="peach" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F4A6A6;" title="Peach"></button>
-          <button onclick="setTheme('lavender')" data-theme-btn="lavender" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #C4B5FD;" title="Lavender"></button>
-          <button onclick="setTheme('butter')" data-theme-btn="butter" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F3CB72;" title="Butter"></button>
-          <button onclick="setTheme('sky')" data-theme-btn="sky" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #93C5FD;" title="Sky"></button>
+             title="Switch Theme">
+          <button type="button" onclick="setTheme('peach')" data-theme-btn="peach" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F4A5A5;" aria-label="Peach Milk"></button>
+          <button type="button" onclick="setTheme('lavender')" data-theme-btn="lavender" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #BBA8FA;" aria-label="Lavender Jelly"></button>
+          <button type="button" onclick="setTheme('butter')" data-theme-btn="butter" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F2C96B;" aria-label="Butter Cream"></button>
+          <button type="button" onclick="setTheme('sky')" data-theme-btn="sky" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #8DC2FC;" aria-label="Sky Cotton"></button>
         </div>
 
-        <button onclick="openModal('settings-modal')"
+        <button type="button" onclick="openSettingsModal()"
                 class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition hover:opacity-80 flex items-center justify-center text-sm"
-                style="background-color: var(--bg-paper); border-color: var(--border-soft); color: var(--text-main);"
-                title="Settings">
-          ⚙️
-        </button>
+                style="background-color: var(--bg-paper); border-color: var(--border-soft);"
+                title="Settings" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
-    <!-- Main Planner Paper Container -->
     <main class="max-w-5xl mx-auto px-2.5 sm:px-4">
-      <!-- Date Navigation Bar (Shared across Home / Timetable / To do) -->
-      <div id="shared-date-bar" class="header-bar rounded-2xl px-3.5 py-2 mb-3 flex items-center justify-between shadow-sm">
-        <span class="font-dday font-bold tracking-wide text-xs sm:text-sm">Today is</span>
-        <div class="flex items-center gap-1">
-          <button onclick="changeDate(-1)" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-white/25 transition" title="Previous Day">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <!-- Shared Date Bar (Home / Timetable / To do) -->
+      <div id="shared-date-bar" class="header-bar rounded-2xl px-2.5 sm:px-3.5 py-2 mb-3 flex items-center justify-between gap-1.5 shadow-sm">
+        <div class="flex items-center gap-0.5 sm:gap-1 min-w-0">
+          <span class="hidden sm:inline text-xs font-bold opacity-85 mr-1">Today is</span>
+          <button type="button" onclick="changeDate(-1)" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/25 transition shrink-0" aria-label="Previous Day">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <label class="relative cursor-pointer flex items-center">
-            <span id="display-date" class="font-dday text-xs sm:text-sm font-semibold px-1.5 py-0.5 rounded hover:bg-white/20 transition">2026. 12. 24 (Thu)</span>
+          <label class="relative cursor-pointer flex items-center min-w-0">
+            <span id="display-date" class="font-display text-[13px] sm:text-sm font-bold px-1 py-0.5 rounded hover:bg-white/20 transition truncate">2026. 12. 24 (Thu)</span>
             <input type="date" id="date-picker" onchange="jumpToDate(this.value)" class="absolute inset-0 opacity-0 cursor-pointer" />
           </label>
-          <button onclick="changeDate(1)" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-white/25 transition" title="Next Day">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <button type="button" onclick="changeDate(1)" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/25 transition shrink-0" aria-label="Next Day">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button onclick="goToday()" class="ml-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition hover:opacity-90"
-                  style="background-color: rgba(255,255,255,0.3);">
-            Today
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="goToday()" class="text-[11px] font-bold px-2.5 py-1 rounded-full transition hover:opacity-90"
+                  style="background-color: rgba(255,255,255,0.28);">Today</button>
+          <button type="button" onclick="openMoveDayModal()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full transition hover:opacity-95 flex items-center gap-1 shadow-sm"
+                  style="background-color: #FFFFFF; color: var(--accent);">
+            <span>📅</span><span>Move Day</span>
           </button>
         </div>
       </div>
 
-      <!-- =========================================
-           TAB 1: HOME (Side-by-Side Paper Overview)
-           ========================================= -->
-      <section id="tab-home" class="paper-card rounded-3xl p-2.5 sm:p-5">
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="paper-card rounded-3xl p-2 sm:p-5">
         <div class="grid grid-cols-12 gap-2 sm:gap-5 items-start">
-
-          <!-- LEFT: Compact Timetable -->
+          <!-- Left: Compact Timetable -->
           <div class="col-span-6 flex flex-col">
             <div class="header-bar rounded-xl px-2.5 py-1.5 flex items-center justify-between mb-1.5">
-              <span class="font-dday font-bold text-[11px] sm:text-sm">Timetable</span>
-              <button onclick="switchTab('timetable')"
+              <span class="font-display font-bold text-[11px] sm:text-sm">Timetable</span>
+              <button type="button" onclick="switchTab('timetable')"
                       class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full transition hover:opacity-90"
-                      style="background-color: rgba(255,255,255,0.3);">
-                Edit ✎
-              </button>
+                      style="background-color: rgba(255,255,255,0.3);">Edit</button>
             </div>
-            <div id="home-timetable-list"
-                 onclick="switchTab('timetable')"
-                 class="flex flex-col border-t cursor-pointer rounded-b-xl overflow-hidden"
-                 style="border-color: var(--border-line);"
-                 title="Edit Timetable">
-            </div>
+            <div id="home-timetable-list" class="flex flex-col border-t rounded-b-xl overflow-hidden" style="border-color: var(--border-line);"></div>
           </div>
 
-          <!-- RIGHT: LEET D-Day + Ring + Today's To do -->
+          <!-- Right: D-Day + To do -->
           <div class="col-span-6 flex flex-col gap-2.5 sm:gap-4">
             <div class="rounded-2xl p-2.5 sm:p-4 border flex flex-col gap-2"
                  style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
               <div class="flex items-start justify-between gap-1">
-                <div class="min-w-0">
-                  <button onclick="openDdayModal()" class="text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:underline truncate" style="color: var(--text-muted);">
-                    <span id="home-dday-title">📌 LEET</span>
-                  </button>
-                  <button onclick="openDdayModal()" class="text-left block mt-0.5">
-                    <div id="home-dday-number" class="font-dday text-2xl sm:text-4xl font-extrabold tracking-tight leading-none"
-                         style="color: var(--bar-primary);">
-                      D-206
-                    </div>
-                  </button>
-                </div>
-
-                <!-- Mini Achievement Ring -->
+                <button type="button" onclick="openSettingsModal()" class="min-w-0 text-left hover:opacity-80 transition" title="Manage D-Days">
+                  <div class="text-[10px] sm:text-xs font-bold truncate" style="color: var(--text-muted);" id="home-dday-label">📌 LEET</div>
+                  <div id="home-dday-number" class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-none mt-0.5"
+                       style="color: var(--bar-primary);">D-206</div>
+                </button>
                 <div class="relative w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
                   <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
                     <circle cx="40" cy="40" r="32" fill="none" stroke="var(--ring-track)" stroke-width="8" />
                     <circle id="home-progress-ring" cx="40" cy="40" r="32" fill="none" stroke="var(--bar-primary)"
-                            stroke-width="8" stroke-linecap="round"
-                            stroke-dasharray="201.06" stroke-dashoffset="201.06"
-                            style="transition: stroke-dashoffset 0.5s ease;" />
+                            stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06"
+                            style="transition: stroke-dashoffset 0.4s ease;" />
                   </svg>
-                  <span id="home-progress-percent" class="absolute font-dday text-[11px] sm:text-sm font-bold">0%</span>
+                  <span id="home-progress-percent" class="absolute font-display text-[11px] sm:text-sm font-bold">0%</span>
                 </div>
               </div>
 
-              <!-- Sticker & Study Time Row -->
-              <div class="flex items-center justify-between pt-1 border-t" style="border-color: var(--border-soft);">
-                <button onclick="toggleStickerPicker()" id="home-sticker-btn"
-                        class="sticker-float w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-base sm:text-lg border"
+              <div class="flex items-center justify-between pt-1.5 border-t" style="border-color: var(--border-soft);">
+                <button type="button" onclick="toggleStickerPicker()" id="home-sticker-btn"
+                        class="sticker-float w-8 h-8 rounded-xl flex items-center justify-center text-lg border"
                         style="background-color: var(--bg-paper); border-color: var(--border-soft);"
-                        title="Mood Sticker">🍭</button>
-                <div class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold flex items-center gap-1"
+                        title="Daily Sticker">🍭</button>
+                <div class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1"
                      style="background-color: var(--bg-paper); border: 1px solid var(--border-soft);">
                   <span>⏱️</span>
-                  <span id="home-study-time" class="font-dday">00h 00m</span>
+                  <span id="home-study-time" class="font-display">00h 00m</span>
                 </div>
               </div>
-
-              <!-- Inline Sticker Picker -->
               <div id="sticker-picker" class="hidden p-1.5 rounded-xl border flex flex-wrap gap-1 animate-pop"
                    style="background-color: var(--bg-paper); border-color: var(--border-soft);"></div>
             </div>
 
-            <!-- Compact To do Section on Home -->
             <div class="flex-1 flex flex-col">
               <div class="header-bar rounded-xl px-2.5 py-1.5 flex items-center justify-between mb-1.5">
-                <span class="font-dday font-bold text-[11px] sm:text-sm">To do</span>
-                <button onclick="switchTab('todo')"
+                <span class="font-display font-bold text-[11px] sm:text-sm">To do</span>
+                <button type="button" onclick="switchTab('todo')"
                         class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full transition hover:opacity-90"
-                        style="background-color: rgba(255,255,255,0.3);">
-                  Edit ✎
-                </button>
+                        style="background-color: rgba(255,255,255,0.3);">Edit</button>
               </div>
-
-              <div id="home-todo-list" class="flex flex-col divide-y min-h-[180px]" style="border-color: var(--border-line);">
-              </div>
-
-              <!-- Compact Daily Note Preview -->
+              <div id="home-todo-list" class="flex flex-col divide-y min-h-[180px]" style="border-color: var(--border-line);"></div>
               <div onclick="switchTab('todo')"
                    class="mt-3 p-2 rounded-xl border text-[10px] sm:text-xs cursor-pointer truncate"
                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);"
@@ -400,343 +403,435 @@
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- =========================================
-           TAB 2: TIMETABLE (Full Editor)
-           ========================================= -->
-      <section id="tab-timetable" class="hidden paper-card rounded-3xl p-4 sm:p-6">
-        <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="font-dday font-bold text-sm sm:text-base">Timetable</span>
-            <span class="text-[11px] opacity-90">06:00 – 24:00</span>
+      <!-- TAB 2: TIMETABLE -->
+      <section id="tab-timetable" class="hidden paper-card rounded-3xl p-3.5 sm:p-6">
+        <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-display font-bold text-sm sm:text-base">Timetable</span>
+            <span id="timetable-hours-chip" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: rgba(255,255,255,0.28);">0h planned</span>
           </div>
-          <button onclick="toggleHalfHourMode()" id="btn-half-hour"
-                  class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition"
-                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">
-            30m Split: OFF
-          </button>
+          <button type="button" onclick="toggleHalfHourMode()" id="btn-half-hour"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full transition shrink-0"
+                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">30m Split: OFF</button>
         </div>
 
-        <div id="timetable-list" class="flex flex-col border-t" style="border-color: var(--border-line);">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 p-2 rounded-2xl border"
+             style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5" id="hl-palette"></div>
+          <button type="button" onclick="togglePaintMode()" id="btn-paint-mode"
+                  class="text-[11px] font-bold px-3 py-1 rounded-full border transition"
+                  style="background-color: var(--bg-paper); border-color: var(--border-soft); color: var(--text-muted);">Paint: OFF</button>
         </div>
+
+        <div id="timetable-list" class="flex flex-col border-t" style="border-color: var(--border-line);"></div>
       </section>
 
-      <!-- =========================================
-           TAB 3: TO DO (Full Editor)
-           ========================================= -->
-      <section id="tab-todo" class="hidden paper-card rounded-3xl p-4 sm:p-6">
-        <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between mb-3">
-          <span class="font-dday font-bold text-sm sm:text-base">To do</span>
-          <button onclick="carryOverTodos()"
-                  class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition hover:opacity-90"
-                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">
-            Move Unfinished →
-          </button>
+      <!-- TAB 3: TO DO -->
+      <section id="tab-todo" class="hidden paper-card rounded-3xl p-3.5 sm:p-6">
+        <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm sm:text-base">To do</span>
+            <span id="todo-done-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: rgba(255,255,255,0.28);">0 / 0 done</span>
+          </div>
+          <button type="button" onclick="moveUnfinishedTodos()"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full transition hover:opacity-90"
+                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">Move Unfinished →</button>
         </div>
 
-        <!-- Add To do Form -->
         <form onsubmit="addTodo(event)" class="mb-4">
-          <div class="flex items-center gap-2 p-1.5 rounded-2xl border"
+          <div class="flex items-center gap-1.5 p-1.5 rounded-2xl border"
                style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <input type="text" id="todo-input" placeholder="Add a study task..."
-                   class="flex-1 bg-transparent px-2.5 py-1.5 text-sm focus:outline-none"
+            <input type="text" id="todo-input" inputmode="text" placeholder="Add a study task..."
+                   class="flex-1 bg-transparent px-2.5 py-1.5 focus:outline-none min-w-0"
                    style="color: var(--text-main);" autocomplete="off" />
             <button type="button" id="todo-priority-btn" onclick="toggleNewTodoPriority()"
-                    class="w-8 h-8 rounded-xl flex items-center justify-center text-sm transition opacity-40 hover:opacity-100"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center text-base transition opacity-40 hover:opacity-100 shrink-0"
                     title="Priority">⭐</button>
             <button type="submit"
-                    class="px-4 py-1.5 rounded-xl text-xs font-bold transition hover:opacity-90 shrink-0"
-                    style="background-color: var(--bar-primary); color: var(--bar-text);">
-              Add
-            </button>
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition hover:opacity-90 shrink-0"
+                    style="background-color: var(--bar-primary); color: var(--bar-text);">Add</button>
           </div>
           <div class="flex items-center gap-2 mt-2 px-1">
-            <span class="text-[11px]" style="color: var(--text-muted);">Color:</span>
-            <div class="flex items-center gap-1.5" id="new-todo-colors"></div>
+            <span class="text-[11px] font-semibold" style="color: var(--text-muted);">Color:</span>
+            <div class="flex items-center gap-2" id="new-todo-colors"></div>
           </div>
         </form>
 
-        <!-- Full To do Items List -->
-        <div id="todo-list" class="flex flex-col divide-y min-h-[240px]" style="border-color: var(--border-line);"></div>
+        <div id="todo-list" class="flex flex-col gap-2 min-h-[220px]"></div>
 
-        <!-- Daily Note -->
         <div class="mt-5 pt-4 border-t" style="border-color: var(--border-soft);">
-          <label class="text-xs font-semibold flex items-center gap-1.5 mb-1.5" style="color: var(--text-muted);">
+          <label class="text-xs font-bold flex items-center gap-1.5 mb-1.5" style="color: var(--text-muted);">
             <span>✍️</span> Daily Note
           </label>
-          <input type="text" id="daily-memo" oninput="saveDailyMemo(this.value)"
-                 placeholder="Write a quick note for today..."
-                 class="w-full px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm border focus:outline-none transition"
-                 style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+          <textarea id="daily-memo" rows="2" oninput="saveDailyMemo(this.value)"
+                    placeholder="Write a quick note or reflection for today..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl border focus:outline-none transition resize-none"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);"></textarea>
         </div>
       </section>
 
-      <!-- =========================================
-           TAB 4: TIMER (Pomodoro & Stopwatch)
-           ========================================= -->
+      <!-- TAB 4: TIMER -->
       <section id="tab-timer" class="hidden paper-card rounded-3xl p-5 sm:p-7 max-w-md mx-auto">
-        <h2 class="font-dday text-base font-bold mb-4 text-center">⏱️ Focus Timer</h2>
+        <h2 class="font-display text-lg font-bold mb-4 text-center">⏱️ Focus Timer</h2>
         <div id="timer-mount"></div>
       </section>
 
-      <!-- =========================================
-           TAB 5: STATS (Weekly Chart & Summary)
-           ========================================= -->
-      <section id="tab-stats" class="hidden paper-card rounded-3xl p-5 sm:p-6 max-w-lg mx-auto">
-        <h2 class="font-dday text-base font-bold mb-4">📊 Study Stats</h2>
+      <!-- TAB 5: STATS -->
+      <section id="tab-stats" class="hidden paper-card rounded-3xl p-4 sm:p-6 max-w-xl mx-auto">
+        <h2 class="font-display text-lg font-bold mb-4">📊 Stats</h2>
         <div id="stats-mount"></div>
       </section>
     </main>
 
-    <!-- =========================================
-         5-TAB BOTTOM NAVIGATION BAR
-         ========================================= -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 border-t px-2 py-1.5 backdrop-blur-md"
+    <!-- Bottom 5-Tab Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 border-t px-2 pt-1.5 backdrop-blur-md"
          style="background-color: rgba(255, 251, 249, 0.94); border-color: var(--border-soft);">
       <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
-        <button onclick="switchTab('home')" data-tab-btn="home"
-                class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <button type="button" onclick="switchTab('home')" data-tab-btn="home" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">🏠</span>
-          <span class="text-[10px] sm:text-[11px] font-semibold">Home</span>
+          <span class="text-[10px] sm:text-[11px] font-bold">Home</span>
         </button>
-        <button onclick="switchTab('timetable')" data-tab-btn="timetable"
-                class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <button type="button" onclick="switchTab('timetable')" data-tab-btn="timetable" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">🕒</span>
-          <span class="text-[10px] sm:text-[11px] font-semibold">Timetable</span>
+          <span class="text-[10px] sm:text-[11px] font-bold">Timetable</span>
         </button>
-        <button onclick="switchTab('todo')" data-tab-btn="todo"
-                class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <button type="button" onclick="switchTab('todo')" data-tab-btn="todo" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">✅</span>
-          <span class="text-[10px] sm:text-[11px] font-semibold">To do</span>
+          <span class="text-[10px] sm:text-[11px] font-bold">To do</span>
         </button>
-        <button onclick="switchTab('timer')" data-tab-btn="timer"
-                class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <button type="button" onclick="switchTab('timer')" data-tab-btn="timer" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">⏱️</span>
-          <span class="text-[10px] sm:text-[11px] font-semibold">Timer</span>
+          <span class="text-[10px] sm:text-[11px] font-bold">Timer</span>
         </button>
-        <button onclick="switchTab('stats')" data-tab-btn="stats"
-                class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <button type="button" onclick="switchTab('stats')" data-tab-btn="stats" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">📊</span>
-          <span class="text-[10px] sm:text-[11px] font-semibold">Stats</span>
+          <span class="text-[10px] sm:text-[11px] font-bold">Stats</span>
         </button>
       </div>
     </nav>
   </div>
 
-  <!-- =========================================
-       MODAL: D-DAY MANAGER (LEET 2027-07-18 Pinned)
-       ========================================= -->
-  <div id="dday-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-dday text-base font-bold">🎯 D-Day</h2>
-        <button onclick="closeModal('dday-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+  <!-- MODAL: MOVE DAY SCHEDULE -->
+  <div id="move-day-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display text-lg font-bold">📅 Move Day Schedule</h2>
+        <button type="button" onclick="closeModal('move-day-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
       </div>
 
-      <div id="dday-list" class="space-y-2 mb-4 max-h-48 overflow-y-auto"></div>
+      <div class="p-3 rounded-2xl border mb-4" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+        <div class="text-xs font-bold" id="move-source-label">From: 2026. 12. 24 (Thu)</div>
+        <div class="text-xs mt-1" style="color: var(--text-muted);" id="move-source-summary">0 timetable slots · 0 To do items</div>
+      </div>
 
-      <form onsubmit="addDday(event)" class="p-3.5 rounded-2xl border space-y-2.5"
-            style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-        <div class="text-xs font-semibold" style="color: var(--text-muted);">Add Secondary D-Day</div>
-        <input type="text" id="new-dday-title" placeholder="Event title" required
-               class="w-full px-3 py-2 rounded-xl text-sm border bg-white/80 focus:outline-none"
-               style="border-color: var(--border-soft);" />
-        <div class="flex items-center gap-2">
-          <input type="date" id="new-dday-date" required
-                 class="flex-1 px-3 py-2 rounded-xl text-sm border bg-white/80 focus:outline-none"
-                 style="border-color: var(--border-soft);" />
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold transition hover:opacity-90"
-                  style="background-color: var(--bar-primary); color: var(--bar-text);">
-            Add
-          </button>
+      <div class="mb-4">
+        <label class="text-xs font-bold block mb-1.5" style="color: var(--text-muted);">Action</label>
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <button type="button" onclick="setMoveMode('move')" id="mode-move" class="py-1.5 rounded-xl text-xs font-bold transition">Move</button>
+          <button type="button" onclick="setMoveMode('copy')" id="mode-copy" class="py-1.5 rounded-xl text-xs font-bold transition">Copy</button>
+          <button type="button" onclick="setMoveMode('swap')" id="mode-swap" class="py-1.5 rounded-xl text-xs font-bold transition">Swap</button>
         </div>
-      </form>
+      </div>
+
+      <div class="mb-4">
+        <label class="text-xs font-bold block mb-1.5" style="color: var(--text-muted);">Target Date</label>
+        <div class="flex items-center gap-1.5 mb-2">
+          <button type="button" onclick="setMovePreset('tomorrow')" id="preset-tomorrow" class="flex-1 py-2 rounded-xl text-xs font-bold border transition">Tomorrow</button>
+          <button type="button" onclick="setMovePreset('yesterday')" id="preset-yesterday" class="flex-1 py-2 rounded-xl text-xs font-bold border transition">Yesterday</button>
+        </div>
+        <input type="date" id="move-target-date" onchange="onMoveTargetInput(this.value)"
+               class="w-full px-3.5 py-2 rounded-xl border focus:outline-none"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+      </div>
+
+      <div id="move-sections-wrap" class="mb-4">
+        <label class="text-xs font-bold block mb-1.5" style="color: var(--text-muted);">Include</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="toggleMoveSection('timetable')" id="sec-timetable" class="px-3 py-1.5 rounded-full text-xs font-bold border transition">Timetable</button>
+          <button type="button" onclick="toggleMoveSection('todos')" id="sec-todos" class="px-3 py-1.5 rounded-full text-xs font-bold border transition">To do</button>
+          <button type="button" onclick="toggleMoveSection('note')" id="sec-note" class="px-3 py-1.5 rounded-full text-xs font-bold border transition">Note & Sticker</button>
+          <button type="button" onclick="toggleMoveSection('study')" id="sec-study" class="px-3 py-1.5 rounded-full text-xs font-bold border transition">Study Time</button>
+        </div>
+      </div>
+
+      <div id="move-conflict-box" class="hidden mb-4 p-3 rounded-2xl border bg-amber-50/80 border-amber-200">
+        <div class="text-xs font-bold text-amber-800 mb-2">Target date already has data.</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="setMoveConflict('merge')" id="conflict-merge" class="py-1.5 rounded-xl text-xs font-bold border transition">Merge</button>
+          <button type="button" onclick="setMoveConflict('replace')" id="conflict-replace" class="py-1.5 rounded-xl text-xs font-bold border transition">Replace</button>
+        </div>
+      </div>
+
+      <button type="button" id="move-confirm-btn" onclick="executeMoveDay()"
+              class="w-full py-3 rounded-2xl text-sm font-extrabold transition hover:opacity-90 disabled:opacity-40"
+              style="background-color: var(--bar-primary); color: var(--bar-text);">Apply</button>
     </div>
   </div>
 
-  <!-- =========================================
-       MODAL: SCHEDULE TO DO TO TIMETABLE
-       ========================================= -->
+  <!-- MODAL: ASSIGN TO DO TO TIMETABLE -->
   <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop">
       <div class="flex items-center justify-between mb-2">
-        <h2 class="font-dday text-base font-bold">🕒 Add to Timetable</h2>
-        <button onclick="closeModal('schedule-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+        <h2 class="font-display text-base font-bold">🕒 Assign to Timetable</h2>
+        <button type="button" onclick="closeModal('schedule-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
       </div>
-      <p id="schedule-task-preview" class="text-xs mb-3 px-3 py-2 rounded-xl truncate font-medium"
+      <p id="schedule-task-preview" class="text-xs mb-3 px-3 py-2 rounded-xl truncate font-bold"
          style="background-color: var(--bg-subtle); color: var(--text-main);"></p>
       <div id="schedule-hour-grid" class="grid grid-cols-4 gap-1.5 max-h-64 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- =========================================
-       MODAL: SETTINGS & LOG OUT
-       ========================================= -->
+  <!-- MODAL: SETTINGS -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="paper-card w-full max-w-xs rounded-3xl p-5 animate-pop">
+    <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="font-dday text-base font-bold">⚙️ Settings</h2>
-        <button onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+        <h2 class="font-display text-lg font-bold">⚙️ Settings</h2>
+        <button type="button" onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
       </div>
 
-      <div class="space-y-2">
-        <button onclick="openResetConfirm()"
-                class="w-full py-2.5 rounded-2xl text-xs font-semibold border hover:opacity-80 transition"
-                style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
-          🧹 Clear Today's Plan
-        </button>
-        <button onclick="handleLogout()"
-                class="w-full py-2.5 rounded-2xl text-xs font-bold text-rose-500 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
-          Log Out
-        </button>
+      <div class="mb-4">
+        <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">Pastel Theme</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="setTheme('peach')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #FFF1F0; border-color: #F4A5A5;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#F4A5A5;"></span>Peach Milk
+          </button>
+          <button type="button" onclick="setTheme('lavender')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #F3EDFF; border-color: #BBA8FA;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#BBA8FA;"></span>Lavender Jelly
+          </button>
+          <button type="button" onclick="setTheme('butter')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #FFF7DF; border-color: #F2C96B;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#F2C96B;"></span>Butter Cream
+          </button>
+          <button type="button" onclick="setTheme('sky')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #ECF5FF; border-color: #8DC2FC;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#8DC2FC;"></span>Sky Cotton
+          </button>
+        </div>
       </div>
 
-      <div class="text-[11px] text-center mt-5 pt-3 border-t" style="border-color: var(--border-soft); color: var(--text-muted);">
+      <div class="mb-4">
+        <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">D-Days</div>
+        <div id="settings-dday-list" class="space-y-1.5 mb-2.5"></div>
+        <form onsubmit="addSecondaryDday(event)" class="flex items-center gap-1.5">
+          <input type="text" id="new-dday-title" placeholder="Title" required
+                 class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border text-xs focus:outline-none"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);" />
+          <input type="date" id="new-dday-date" required
+                 class="px-2 py-1.5 rounded-xl border text-xs focus:outline-none"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);" />
+          <button type="submit" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0"
+                  style="background-color: var(--bar-primary); color: var(--bar-text);">Add</button>
+        </form>
+      </div>
+
+      <div class="space-y-2 mb-4">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportData()" class="py-2 rounded-2xl text-xs font-bold border transition hover:opacity-85"
+                  style="background-color: var(--bg-paper); border-color: var(--border-soft);">Export JSON</button>
+          <label class="py-2 rounded-2xl text-xs font-bold border text-center cursor-pointer transition hover:opacity-85"
+                 style="background-color: var(--bg-paper); border-color: var(--border-soft);">
+            Import JSON
+            <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <button type="button" onclick="handleLogout()"
+              class="w-full py-2.5 rounded-2xl text-xs font-bold text-rose-500 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+        Log Out
+      </button>
+
+      <div class="text-[11px] text-center mt-4 pt-3 border-t font-semibold" style="color: var(--text-muted); border-color: var(--border-soft);">
         Developed by Choi Jeehyun
       </div>
     </div>
   </div>
 
-  <!-- =========================================
-       MODAL: CUSTOM CONFIRMATION
-       ========================================= -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] bg-black/35 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="paper-card w-full max-w-xs rounded-3xl p-5 text-center animate-pop">
-      <div class="text-3xl mb-2">🧹</div>
-      <h3 class="font-dday text-base font-bold mb-1">Clear today's plan?</h3>
-      <p class="text-xs mb-4" style="color: var(--text-muted);">Timetable and To do items for this date will be reset.</p>
-      <div class="flex gap-2">
-        <button onclick="closeModal('confirm-modal')" class="flex-1 py-2 rounded-xl text-xs font-semibold border"
-                style="border-color: var(--border-soft);">Cancel</button>
-        <button onclick="confirmResetToday()" class="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-rose-400 hover:bg-rose-500 transition">Clear</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================
-       APPLICATION MODULE SCRIPT (Silent Sync + Local Fallback)
-       ========================================= -->
+  <!-- =========================================================
+       APPLICATION SCRIPT
+       ========================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithCustomToken,
-      signInAnonymously
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      collection,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /* -----------------------------------------
-       Private Credentials & Storage Keys
-       ----------------------------------------- */
-    const PRIVATE_ID = 'lena1225';
-    const PRIVATE_PW = 'lena1225';
-    const LS_AUTH_KEY = 'mpp_auth_lena1225';
-    const LS_PROFILE_KEY = 'mpp_profile_lena1225';
-    const LS_DAYS_KEY = 'mpp_days_lena1225';
+    const SESSION_KEY = 'peach_planner_active_session';
+    const LS_SETTINGS_KEY = 'peach_planner_settings_v2';
+    const LS_DAYS_KEY = 'peach_planner_days_v2';
+    const PINNED_LEET = { id: 'leet-2027', title: 'LEET', date: '2027-07-18', pinned: true };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'my-peach-planner';
     const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
-    let app = null, auth = null, db = null;
-    let firebaseReady = false;
-    let unsubProfile = null;
-    let unsubDays = null;
-
-    /* -----------------------------------------
-       Constants & State
-       ----------------------------------------- */
-    const PINNED_LEET = { id: 'leet-2027', title: 'LEET', date: '2027-07-18', pinned: true };
-    const HOURS = Array.from({ length: 19 }, (_, i) => i + 6); // 06 to 24
-    const STICKERS = ['🍑', '🍭', '🌷', '🍓', '🧸', '✨', '🎀', '☕'];
+    const HOURS = Array.from({ length: 19 }, (_, i) => i + 6);
+    const STICKERS = ['🍭', '🍑', '🌷', '⭐', '🎀', '☕', '📚', '✨'];
     const COLORS = [
-      { id: 'none', label: 'None', dot: 'dot-none', hl: 'hl-none' },
-      { id: 'pink', label: 'Pink', dot: 'dot-pink', hl: 'hl-pink' },
-      { id: 'lavender', label: 'Lavender', dot: 'dot-lavender', hl: 'hl-lavender' },
-      { id: 'mint', label: 'Mint', dot: 'dot-mint', hl: 'hl-mint' },
-      { id: 'yellow', label: 'Yellow', dot: 'dot-yellow', hl: 'hl-yellow' },
-      { id: 'sky', label: 'Sky', dot: 'dot-sky', hl: 'hl-sky' }
+      { id: 'none', label: 'Clear', dot: 'dot-none', hl: 'hl-none', bar: '#E5DADA' },
+      { id: 'peach', label: 'Peach', dot: 'dot-peach', hl: 'hl-peach', bar: '#FDBA9A' },
+      { id: 'lavender', label: 'Lavender', dot: 'dot-lavender', hl: 'hl-lavender', bar: '#C4B5FD' },
+      { id: 'butter', label: 'Butter', dot: 'dot-butter', hl: 'hl-butter', bar: '#FDE047' },
+      { id: 'sky', label: 'Sky', dot: 'dot-sky', hl: 'hl-sky', bar: '#7DD3FC' },
+      { id: 'rose', label: 'Rose', dot: 'dot-rose', hl: 'hl-rose', bar: '#FDA4AF' }
     ];
     const THEME_ICONS = { peach: '🍑', lavender: '🍇', butter: '🧈', sky: '☁️' };
 
-    let profileData = {
-      theme: 'peach',
-      ddays: [PINNED_LEET],
-      activeDdayId: 'leet-2027'
-    };
-    let daysMap = {};
+    /* ---------------------------------------------------------
+       Always clear login inputs on load / pageshow / logout
+       --------------------------------------------------------- */
+    function clearLoginInputs() {
+      const idEl = document.getElementById('auth-id');
+      const pwEl = document.getElementById('auth-password');
+      const errEl = document.getElementById('auth-error');
+      if (idEl) idEl.value = '';
+      if (pwEl) {
+        pwEl.value = '';
+        pwEl.type = 'password';
+      }
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+      const eyeOpen = document.getElementById('pw-eye-open');
+      const eyeClosed = document.getElementById('pw-eye-closed');
+      if (eyeOpen && eyeClosed) {
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      }
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginInputs);
+    window.addEventListener('pageshow', clearLoginInputs);
 
+    window.togglePasswordVisibility = function () {
+      const pw = document.getElementById('auth-password');
+      const eyeOpen = document.getElementById('pw-eye-open');
+      const eyeClosed = document.getElementById('pw-eye-closed');
+      if (!pw) return;
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      eyeOpen.classList.toggle('hidden', show);
+      eyeClosed.classList.toggle('hidden', !show);
+    };
+
+    /* ---------------------------------------------------------
+       Local Date Helpers
+       --------------------------------------------------------- */
+    function toLocalDateStr(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function addDays(dateStr, delta) {
+      const dt = parseLocalDate(dateStr);
+      dt.setDate(dt.getDate() + delta);
+      return toLocalDateStr(dt);
+    }
+    function getTodayStr() { return toLocalDateStr(new Date()); }
+    function formatDisplayDate(dateStr) {
+      const dt = parseLocalDate(dateStr);
+      const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
+      return `${dt.getFullYear()}. ${String(dt.getMonth() + 1).padStart(2, '0')}. ${String(dt.getDate()).padStart(2, '0')} (${wd})`;
+    }
+    function calcDday(targetDateStr, baseDateStr = currentDate) {
+      const base = parseLocalDate(baseDateStr);
+      const target = parseLocalDate(targetDateStr);
+      const diff = Math.round((target - base) / 86400000);
+      if (diff === 0) return 'D-DAY';
+      return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+    }
+
+    /* ---------------------------------------------------------
+       State
+       --------------------------------------------------------- */
+    let app = null, auth = null, db = null;
+    let firebaseReady = false;
+    let hasLoadedCloud = false;
+    let unsubSettings = null;
+    let unsubDays = null;
+
+    let settingsData = { theme: 'peach', secondaryDdays: [], featuredDdayId: 'leet-2027' };
+    let daysMap = {};
     let currentDate = getTodayStr();
-    let activeTab = 'home';
-    let newTodoColor = 'pink';
-    let newTodoPriority = false;
     let halfHourMode = false;
+    let paintMode = false;
+    let activeHlColor = 'peach';
+    let newTodoColor = 'peach';
+    let newTodoPriority = false;
+    let editingTodoId = null;
+    let editingTodoContext = null;
     let schedulingTodoId = null;
-    let saveDayTimeout = null;
+    let saveDayTimers = {};
+
+    let moveState = {
+      targetDate: addDays(getTodayStr(), 1),
+      preset: 'tomorrow',
+      mode: 'move',
+      sections: { timetable: true, todos: true, note: true, study: false },
+      conflict: 'merge'
+    };
+
+    let undoSnapshot = null;
+    let undoTimer = null;
 
     let timerState = {
-      mode: 'pomo25',
-      seconds: 25 * 60,
+      tab: 'pomo',
+      preset: 25,
+      remaining: 25 * 60,
       elapsed: 0,
       running: false,
       intervalId: null,
-      linkedHour: null,
-      linkedLabel: ''
+      label: ''
     };
 
-    /* -----------------------------------------
-       Local Storage Helpers
-       ----------------------------------------- */
-    function loadFromLocal() {
+    /* ---------------------------------------------------------
+       Local Cache
+       --------------------------------------------------------- */
+    function loadCache() {
       try {
-        const p = localStorage.getItem(LS_PROFILE_KEY);
-        if (p) {
-          const parsed = JSON.parse(p);
-          profileData = {
+        const s = localStorage.getItem(LS_SETTINGS_KEY);
+        if (s) {
+          const parsed = JSON.parse(s);
+          settingsData = {
             theme: parsed.theme || 'peach',
-            ddays: Array.isArray(parsed.ddays) ? parsed.ddays : [PINNED_LEET],
-            activeDdayId: parsed.activeDdayId || 'leet-2027'
+            secondaryDdays: Array.isArray(parsed.secondaryDdays) ? parsed.secondaryDdays : [],
+            featuredDdayId: parsed.featuredDdayId || 'leet-2027'
           };
         }
         const d = localStorage.getItem(LS_DAYS_KEY);
         if (d) daysMap = JSON.parse(d) || {};
       } catch (e) {}
-      ensurePinnedLeet();
     }
-
-    function saveLocalProfile() {
-      try { localStorage.setItem(LS_PROFILE_KEY, JSON.stringify(profileData)); } catch (e) {}
+    function saveCacheSettings() {
+      try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settingsData)); } catch (e) {}
     }
-
-    function saveLocalDays() {
+    function saveCacheDays() {
       try { localStorage.setItem(LS_DAYS_KEY, JSON.stringify(daysMap)); } catch (e) {}
     }
+    function getDay(dateStr) {
+      if (!daysMap[dateStr]) {
+        daysMap[dateStr] = { timetable: {}, todos: [], sticker: '🍭', memo: '', studySeconds: 0 };
+      }
+      return daysMap[dateStr];
+    }
+    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
 
-    /* -----------------------------------------
-       Silent Background Firestore Sync
-       ----------------------------------------- */
-    function getProfileRef() {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'planners', PRIVATE_ID);
+    /* ---------------------------------------------------------
+       Silent Cloud Sync (Zero UI Indicators)
+       --------------------------------------------------------- */
+    function settingsDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'meta', 'settings');
+    }
+    function daysColRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'days');
+    }
+    function dayDocRef(dateStr) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'days', dateStr);
     }
 
-    function getDaysColRef() {
-      return collection(db, 'artifacts', appId, 'public', 'data', 'planner_days_' + PRIVATE_ID);
-    }
-
-    function getDayDocRef(dateStr) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'planner_days_' + PRIVATE_ID, dateStr);
-    }
-
-    async function initSilentCloud() {
-      if (!firebaseConfig) return;
+    async function initCloudSync() {
+      if (!firebaseConfig) { hasLoadedCloud = true; return; }
       try {
         if (!app) {
           app = initializeApp(firebaseConfig);
@@ -750,392 +845,458 @@
         }
         firebaseReady = true;
 
-        if (unsubProfile) unsubProfile();
+        if (unsubSettings) unsubSettings();
         if (unsubDays) unsubDays();
 
-        unsubProfile = onSnapshot(
-          getProfileRef(),
-          (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              profileData.theme = data.theme || 'peach';
-              profileData.ddays = Array.isArray(data.ddays) ? data.ddays : [PINNED_LEET];
-              profileData.activeDdayId = data.activeDdayId || 'leet-2027';
-              ensurePinnedLeet();
-              saveLocalProfile();
-              applyThemeUI(profileData.theme);
-              renderDday();
-            } else {
-              saveProfileToCloud();
-            }
-          },
-          () => {}
-        );
+        unsubSettings = onSnapshot(settingsDocRef(), (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            settingsData = {
+              theme: d.theme || 'peach',
+              secondaryDdays: Array.isArray(d.secondaryDdays) ? d.secondaryDdays : [],
+              featuredDdayId: d.featuredDdayId || 'leet-2027'
+            };
+            saveCacheSettings();
+            applyTheme(settingsData.theme);
+            renderSettingsDdays();
+            renderHome();
+          }
+        }, () => {});
 
-        unsubDays = onSnapshot(
-          getDaysColRef(),
-          (snapshot) => {
-            snapshot.forEach((docSnap) => {
-              daysMap[docSnap.id] = docSnap.data();
-            });
-            saveLocalDays();
-            renderAll();
-          },
-          () => {}
-        );
+        unsubDays = onSnapshot(daysColRef(), (snapshot) => {
+          hasLoadedCloud = true;
+          snapshot.forEach((docSnap) => {
+            daysMap[docSnap.id] = {
+              timetable: {},
+              todos: [],
+              sticker: '🍭',
+              memo: '',
+              studySeconds: 0,
+              ...docSnap.data()
+            };
+          });
+          saveCacheDays();
+          if (editingTodoId === null) renderAll();
+        }, () => { hasLoadedCloud = true; });
       } catch (e) {
-        // Silently fall back to localStorage
+        hasLoadedCloud = true;
       }
     }
 
-    async function saveProfileToCloud() {
-      ensurePinnedLeet();
-      saveLocalProfile();
-      if (!firebaseReady || !db) return;
-      try {
-        await setDoc(getProfileRef(), profileData, { merge: true });
-      } catch (e) {}
+    async function persistSettings() {
+      saveCacheSettings();
+      if (!firebaseReady || !db || !hasLoadedCloud) return;
+      try { await setDoc(settingsDocRef(), settingsData, { merge: true }); } catch (e) {}
     }
 
-    async function saveDayToCloud(dateStr, immediate = false) {
-      saveLocalDays();
-      if (!firebaseReady || !db) return;
-      const doSave = async () => {
-        try {
-          const day = getDayData(dateStr);
-          await setDoc(getDayDocRef(dateStr), day, { merge: true });
-        } catch (e) {}
+    function persistDay(dateStr, immediate = false) {
+      saveCacheDays();
+      if (!firebaseReady || !db || !hasLoadedCloud) return;
+      const run = async () => {
+        try { await setDoc(dayDocRef(dateStr), getDay(dateStr)); } catch (e) {}
       };
       if (immediate) {
-        clearTimeout(saveDayTimeout);
-        await doSave();
+        clearTimeout(saveDayTimers[dateStr]);
+        run();
       } else {
-        clearTimeout(saveDayTimeout);
-        saveDayTimeout = setTimeout(doSave, 450);
+        clearTimeout(saveDayTimers[dateStr]);
+        saveDayTimers[dateStr] = setTimeout(run, 400);
       }
     }
 
-    /* -----------------------------------------
-       Private Single-User Auth
-       ----------------------------------------- */
+    /* ---------------------------------------------------------
+       Authentication
+       --------------------------------------------------------- */
     window.handleLoginSubmit = function (e) {
       e.preventDefault();
       const id = document.getElementById('auth-id').value.trim();
       const pw = document.getElementById('auth-password').value;
-      const errBox = document.getElementById('auth-error');
-
-      if (id === PRIVATE_ID && pw === PRIVATE_PW) {
-        errBox.classList.add('hidden');
-        try { localStorage.setItem(LS_AUTH_KEY, 'true'); } catch (err) {}
+      const err = document.getElementById('auth-error');
+      if (id === 'lena1225' && pw === 'lena1225') {
+        err.classList.add('hidden');
+        try { localStorage.setItem(SESSION_KEY, '1'); } catch (ex) {}
         enterApp();
       } else {
-        errBox.textContent = 'Invalid ID or password.';
-        errBox.classList.remove('hidden');
+        err.textContent = 'Invalid ID or password.';
+        err.classList.remove('hidden');
       }
     };
 
     window.handleLogout = function () {
       closeModal('settings-modal');
-      try { localStorage.removeItem(LS_AUTH_KEY); } catch (e) {}
-      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+      try { localStorage.removeItem(SESSION_KEY); } catch (ex) {}
+      if (unsubSettings) { unsubSettings(); unsubSettings = null; }
       if (unsubDays) { unsubDays(); unsubDays = null; }
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('auth-id').value = '';
-      document.getElementById('auth-password').value = '';
+      clearLoginInputs();
     };
 
     function enterApp() {
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
-      loadFromLocal();
-      applyThemeUI(profileData.theme);
+      loadCache();
+      applyTheme(settingsData.theme);
       renderAll();
       switchTab('home');
-      initSilentCloud();
+      initCloudSync();
     }
 
-    /* -----------------------------------------
-       Data & Date Helpers
-       ----------------------------------------- */
-    function getTodayStr() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
-
-    function getDayData(dateStr) {
-      if (!daysMap[dateStr]) {
-        daysMap[dateStr] = {
-          timetable: {},
-          todos: [],
-          sticker: '🍭',
-          memo: '',
-          studyMinutes: 0
-        };
-      }
-      return daysMap[dateStr];
-    }
-
-    function ensurePinnedLeet() {
-      if (!Array.isArray(profileData.ddays)) profileData.ddays = [];
-      const hasLeet = profileData.ddays.some(d => d.id === 'leet-2027');
-      if (!hasLeet) {
-        profileData.ddays.unshift({ ...PINNED_LEET });
-      }
-    }
-
-    function formatEnglishDate(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      return `${y}. ${String(m).padStart(2, '0')}. ${String(d).padStart(2, '0')} (${weekdays[dt.getDay()]})`;
-    }
-
-    window.changeDate = function (delta) {
-      const [y, m, d] = currentDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + delta);
-      currentDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      renderAll();
-    };
-
-    window.jumpToDate = function (val) {
-      if (!val) return;
-      currentDate = val;
-      renderAll();
-    };
-
-    window.goToday = function () {
-      currentDate = getTodayStr();
-      renderAll();
-      showToast('Back to today', '📅');
-    };
-
-    /* -----------------------------------------
-       Theme Management
-       ----------------------------------------- */
-    function applyThemeUI(themeName) {
-      document.documentElement.setAttribute('data-theme', themeName);
-      const iconEl = document.getElementById('brand-icon');
-      if (iconEl) iconEl.textContent = THEME_ICONS[themeName] || '🍑';
+    /* ---------------------------------------------------------
+       Theme & Tabs
+       --------------------------------------------------------- */
+    function applyTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      const icon = document.getElementById('brand-icon');
+      if (icon) icon.textContent = THEME_ICONS[name] || '🍑';
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-        const active = btn.getAttribute('data-theme-btn') === themeName;
+        const active = btn.getAttribute('data-theme-btn') === name;
         btn.style.boxShadow = active ? '0 0 0 2px var(--bg-paper), 0 0 0 4px var(--text-main)' : 'none';
       });
     }
-
-    window.setTheme = function (themeName) {
-      profileData.theme = themeName;
-      applyThemeUI(themeName);
-      saveProfileToCloud();
+    window.setTheme = function (name) {
+      settingsData.theme = name;
+      applyTheme(name);
+      persistSettings();
     };
 
-    /* -----------------------------------------
-       5-Tab Navigation
-       ----------------------------------------- */
     window.switchTab = function (tab) {
-      activeTab = tab;
-      const tabs = ['home', 'timetable', 'todo', 'timer', 'stats'];
-      tabs.forEach(t => {
-        const el = document.getElementById(`tab-${t}`);
-        if (el) el.classList.toggle('hidden', t !== tab);
+      editingTodoId = null;
+      ['home', 'timetable', 'todo', 'timer', 'stats'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
-
-      const dateBar = document.getElementById('shared-date-bar');
-      if (dateBar) dateBar.classList.toggle('hidden', tab === 'timer' || tab === 'stats');
-
+      document.getElementById('shared-date-bar').classList.toggle('hidden', tab === 'timer' || tab === 'stats');
       document.querySelectorAll('[data-tab-btn]').forEach(btn => {
         const active = btn.getAttribute('data-tab-btn') === tab;
         btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'transparent';
         btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
       });
-
-      if (tab === 'timer') renderTimerUI();
-      if (tab === 'stats') renderStatsUI();
+      if (tab === 'timer') renderTimer();
+      if (tab === 'stats') renderStats();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    /* -----------------------------------------
-       D-Day Logic (LEET 2027-07-18 Pinned)
-       ----------------------------------------- */
-    function calcDday(targetDateStr) {
-      const today = new Date(getTodayStr() + 'T00:00:00');
-      const target = new Date(targetDateStr + 'T00:00:00');
-      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (diff === 0) return 'D-DAY';
-      if (diff > 0) return `D-${diff}`;
-      return `D+${Math.abs(diff)}`;
+    /* ---------------------------------------------------------
+       Date Navigation
+       --------------------------------------------------------- */
+    window.changeDate = function (delta) {
+      editingTodoId = null;
+      currentDate = addDays(currentDate, delta);
+      renderAll();
+    };
+    window.jumpToDate = function (val) {
+      if (!val) return;
+      editingTodoId = null;
+      currentDate = val;
+      renderAll();
+    };
+    window.goToday = function () {
+      editingTodoId = null;
+      currentDate = getTodayStr();
+      renderAll();
+      showToast('Back to today', '📅');
+    };
+
+    /* ---------------------------------------------------------
+       Move Day Schedule Modal
+       --------------------------------------------------------- */
+    function countDayContents(dateStr) {
+      const d = daysMap[dateStr];
+      if (!d) return { slots: 0, todos: 0, note: false, study: 0, total: 0 };
+      const slots = Object.values(d.timetable || {}).filter(v => v && (v.text || v.text30)).length;
+      const todos = (d.todos || []).length;
+      const note = Boolean((d.memo && d.memo.trim()) || (d.sticker && d.sticker !== '🍭'));
+      const study = d.studySeconds || 0;
+      return { slots, todos, note, study, total: slots + todos + (note ? 1 : 0) + (study > 0 ? 1 : 0) };
     }
 
-    function renderDday() {
-      ensurePinnedLeet();
-      const active = profileData.ddays.find(d => d.id === profileData.activeDdayId) || profileData.ddays[0];
-      const titleEl = document.getElementById('home-dday-title');
-      const numEl = document.getElementById('home-dday-number');
-      if (titleEl) titleEl.textContent = `${active.pinned ? '📌 ' : ''}${active.title}`;
-      if (numEl) numEl.textContent = calcDday(active.date);
+    window.openMoveDayModal = function () {
+      moveState.preset = 'tomorrow';
+      moveState.targetDate = addDays(currentDate, 1);
+      moveState.mode = 'move';
+      moveState.sections = { timetable: true, todos: true, note: true, study: false };
+      moveState.conflict = 'merge';
+      document.getElementById('move-target-date').value = moveState.targetDate;
+      renderMoveDayModal();
+      openModal('move-day-modal');
+    };
+    window.setMovePreset = function (preset) {
+      moveState.preset = preset;
+      moveState.targetDate = addDays(currentDate, preset === 'tomorrow' ? 1 : -1);
+      document.getElementById('move-target-date').value = moveState.targetDate;
+      renderMoveDayModal();
+    };
+    window.onMoveTargetInput = function (val) {
+      if (!val) return;
+      moveState.targetDate = val;
+      moveState.preset = val === addDays(currentDate, 1) ? 'tomorrow' : val === addDays(currentDate, -1) ? 'yesterday' : 'custom';
+      renderMoveDayModal();
+    };
+    window.setMoveMode = function (mode) { moveState.mode = mode; renderMoveDayModal(); };
+    window.toggleMoveSection = function (sec) { moveState.sections[sec] = !moveState.sections[sec]; renderMoveDayModal(); };
+    window.setMoveConflict = function (c) { moveState.conflict = c; renderMoveDayModal(); };
+
+    function hasTargetConflict() {
+      const target = daysMap[moveState.targetDate];
+      if (!target) return false;
+      const s = moveState.sections;
+      if (s.timetable && Object.values(target.timetable || {}).some(v => v && (v.text || v.text30))) return true;
+      if (s.todos && (target.todos || []).length > 0) return true;
+      if (s.note && target.memo && target.memo.trim()) return true;
+      if (s.study && (target.studySeconds || 0) > 0) return true;
+      return false;
     }
 
-    window.openDdayModal = function () {
-      renderDdayModalList();
-      openModal('dday-modal');
-    };
+    function renderMoveDayModal() {
+      const src = countDayContents(currentDate);
+      document.getElementById('move-source-label').textContent = `From: ${formatDisplayDate(currentDate)}`;
+      document.getElementById('move-source-summary').textContent = src.total === 0
+        ? 'No items scheduled on this date.'
+        : `${src.slots} timetable slot${src.slots === 1 ? '' : 's'} · ${src.todos} To do item${src.todos === 1 ? '' : 's'}${src.note ? ' · Note' : ''}${src.study > 0 ? ' · Study Time' : ''}`;
 
-    function renderDdayModalList() {
-      ensurePinnedLeet();
-      const list = document.getElementById('dday-list');
-      list.innerHTML = profileData.ddays.map(item => {
-        const isActive = item.id === profileData.activeDdayId;
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-2xl border transition cursor-pointer"
-               style="background-color: ${isActive ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${isActive ? 'var(--bar-primary)' : 'var(--border-soft)'};"
-               onclick="selectDday('${item.id}')">
-            <div class="min-w-0">
-              <div class="text-xs font-bold truncate flex items-center gap-1">
-                ${item.pinned ? '<span>📌</span>' : ''}
-                <span>${escapeHtml(item.title)}</span>
-                ${item.pinned ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/70" style="color: var(--accent);">Pinned</span>' : ''}
-              </div>
-              <div class="text-[11px]" style="color: var(--text-muted);">${item.date}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="font-dday font-bold text-sm" style="color: var(--accent);">${calcDday(item.date)}</span>
-              ${!item.pinned ? `
-                <button onclick="event.stopPropagation(); deleteDday('${item.id}')"
-                        class="w-6 h-6 rounded-full text-xs hover:bg-rose-100 text-rose-400 flex items-center justify-center">✕</button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+      const activeBtn = 'background-color: var(--bar-primary); color: var(--bar-text); border-color: var(--bar-primary);';
+      const inactiveBtn = 'background-color: var(--bg-paper); color: var(--text-muted); border-color: var(--border-soft);';
+      document.getElementById('preset-tomorrow').style.cssText = moveState.preset === 'tomorrow' ? activeBtn : inactiveBtn;
+      document.getElementById('preset-yesterday').style.cssText = moveState.preset === 'yesterday' ? activeBtn : inactiveBtn;
 
-    window.selectDday = function (id) {
-      profileData.activeDdayId = id;
-      saveProfileToCloud();
-      renderDday();
-      renderDdayModalList();
-    };
+      ['move', 'copy', 'swap'].forEach(m => {
+        document.getElementById(`mode-${m}`).style.cssText = moveState.mode === m
+          ? 'background-color: var(--bar-primary); color: var(--bar-text);'
+          : 'background-color: transparent; color: var(--text-muted);';
+      });
 
-    window.addDday = function (e) {
-      e.preventDefault();
-      const titleInput = document.getElementById('new-dday-title');
-      const dateInput = document.getElementById('new-dday-date');
-      const title = titleInput.value.trim();
-      const date = dateInput.value;
-      if (!title || !date) return;
+      document.getElementById('move-sections-wrap').classList.toggle('hidden', moveState.mode === 'swap');
+      ['timetable', 'todos', 'note', 'study'].forEach(sec => {
+        document.getElementById(`sec-${sec}`).style.cssText = moveState.sections[sec] ? activeBtn : inactiveBtn;
+      });
 
-      const newId = 'dday-' + Date.now();
-      profileData.ddays.push({ id: newId, title, date, pinned: false });
-      profileData.activeDdayId = newId;
-      saveProfileToCloud();
-      titleInput.value = '';
-      renderDday();
-      renderDdayModalList();
-      showToast('D-Day added', '🎯');
-    };
-
-    window.deleteDday = function (id) {
-      if (id === 'leet-2027') return;
-      profileData.ddays = profileData.ddays.filter(d => d.id !== id);
-      if (profileData.activeDdayId === id) profileData.activeDdayId = 'leet-2027';
-      saveProfileToCloud();
-      renderDday();
-      renderDdayModalList();
-    };
-
-    /* -----------------------------------------
-       Interactive Sticker Picker
-       ----------------------------------------- */
-    function renderSticker() {
-      const day = getDayData(currentDate);
-      const btn = document.getElementById('home-sticker-btn');
-      if (btn) btn.textContent = day.sticker || '🍭';
-      const picker = document.getElementById('sticker-picker');
-      if (picker) {
-        picker.innerHTML = STICKERS.map(s => `
-          <button onclick="selectSticker('${s}')"
-                  class="w-7 h-7 rounded-lg text-base flex items-center justify-center hover:scale-110 transition ${day.sticker === s ? 'ring-2' : ''}"
-                  style="background-color: var(--bg-subtle); --tw-ring-color: var(--bar-primary);">${s}</button>
-        `).join('');
+      const showConflict = moveState.mode !== 'swap' && hasTargetConflict();
+      document.getElementById('move-conflict-box').classList.toggle('hidden', !showConflict);
+      if (showConflict) {
+        document.getElementById('conflict-merge').style.cssText = moveState.conflict === 'merge' ? activeBtn : inactiveBtn;
+        document.getElementById('conflict-replace').style.cssText = moveState.conflict === 'replace' ? activeBtn : inactiveBtn;
       }
+
+      const confirmBtn = document.getElementById('move-confirm-btn');
+      const sameDay = moveState.targetDate === currentDate;
+      const anySection = Object.values(moveState.sections).some(Boolean);
+      confirmBtn.disabled = sameDay || (moveState.mode !== 'swap' && (src.total === 0 || !anySection));
+      confirmBtn.textContent = 'Apply';
     }
 
+    window.executeMoveDay = function () {
+      const srcDate = currentDate;
+      const dstDate = moveState.targetDate;
+      if (srcDate === dstDate) return;
+
+      undoSnapshot = {
+        srcDate,
+        dstDate,
+        prevSrc: cloneObj(getDay(srcDate)),
+        prevDst: cloneObj(getDay(dstDate)),
+        prevCurrent: currentDate
+      };
+
+      const src = cloneObj(getDay(srcDate));
+      const dst = cloneObj(getDay(dstDate));
+      const sec = moveState.sections;
+
+      if (moveState.mode === 'swap') {
+        daysMap[srcDate] = dst;
+        daysMap[dstDate] = src;
+      } else {
+        const isMerge = moveState.conflict === 'merge';
+        if (sec.timetable) {
+          if (!isMerge) dst.timetable = cloneObj(src.timetable || {});
+          else {
+            const merged = cloneObj(dst.timetable || {});
+            Object.entries(src.timetable || {}).forEach(([k, v]) => {
+              if (!merged[k] || (!merged[k].text && !merged[k].text30)) merged[k] = cloneObj(v);
+            });
+            dst.timetable = merged;
+          }
+          if (moveState.mode === 'move') src.timetable = {};
+        }
+        if (sec.todos) {
+          const incoming = (src.todos || []).map(t => ({ ...cloneObj(t), id: Date.now() + Math.floor(Math.random() * 10000) }));
+          dst.todos = isMerge ? [...(dst.todos || []), ...incoming] : incoming;
+          if (moveState.mode === 'move') src.todos = [];
+        }
+        if (sec.note) {
+          if (!isMerge) {
+            dst.memo = src.memo || '';
+            dst.sticker = src.sticker || '🍭';
+          } else {
+            if (src.memo && src.memo.trim()) dst.memo = dst.memo && dst.memo.trim() ? `${dst.memo}\n${src.memo}` : src.memo;
+            if (src.sticker && src.sticker !== '🍭') dst.sticker = src.sticker;
+          }
+          if (moveState.mode === 'move') { src.memo = ''; src.sticker = '🍭'; }
+        }
+        if (sec.study) {
+          dst.studySeconds = isMerge ? (dst.studySeconds || 0) + (src.studySeconds || 0) : (src.studySeconds || 0);
+          if (moveState.mode === 'move') src.studySeconds = 0;
+        }
+        daysMap[srcDate] = src;
+        daysMap[dstDate] = dst;
+      }
+
+      persistDay(srcDate, true);
+      persistDay(dstDate, true);
+      currentDate = dstDate;
+      closeModal('move-day-modal');
+      renderAll();
+
+      const actionWord = moveState.mode === 'swap' ? 'Swapped with' : moveState.mode === 'copy' ? 'Copied to' : 'Moved to';
+      showToast(`${actionWord} ${formatDisplayDate(dstDate)}`, '📅', true);
+    };
+
+    window.performUndo = function () {
+      if (!undoSnapshot) return;
+      const { srcDate, dstDate, prevSrc, prevDst, prevCurrent } = undoSnapshot;
+      daysMap[srcDate] = prevSrc;
+      daysMap[dstDate] = prevDst;
+      currentDate = prevCurrent;
+      persistDay(srcDate, true);
+      persistDay(dstDate, true);
+      undoSnapshot = null;
+      clearTimeout(undoTimer);
+      hideToast();
+      renderAll();
+      showToast('Restored previous schedule', '↩️', false);
+    };
+
+    /* ---------------------------------------------------------
+       Stickers & Progress Ring
+       --------------------------------------------------------- */
+    function renderSticker() {
+      const day = getDay(currentDate);
+      document.getElementById('home-sticker-btn').textContent = day.sticker || '🍭';
+      document.getElementById('sticker-picker').innerHTML = STICKERS.map(s => `
+        <button type="button" onclick="selectSticker('${s}')"
+                class="w-7 h-7 rounded-lg text-base flex items-center justify-center hover:scale-110 transition ${day.sticker === s ? 'ring-2' : ''}"
+                style="background-color: var(--bg-subtle); --tw-ring-color: var(--bar-primary);">${s}</button>
+      `).join('');
+    }
     window.toggleStickerPicker = function () {
       document.getElementById('sticker-picker').classList.toggle('hidden');
     };
-
     window.selectSticker = function (s) {
-      const day = getDayData(currentDate);
-      day.sticker = s;
-      saveDayToCloud(currentDate, true);
+      getDay(currentDate).sticker = s;
+      persistDay(currentDate, true);
       renderSticker();
       document.getElementById('sticker-picker').classList.add('hidden');
     };
 
-    /* -----------------------------------------
-       Home Compact Overview Renderers
-       ----------------------------------------- */
-    function renderHomeOverview() {
-      const day = getDayData(currentDate);
+    function formatStudyTime(totalSec) {
+      const mins = Math.floor((totalSec || 0) / 60);
+      return `${String(Math.floor(mins / 60)).padStart(2, '0')}h ${String(mins % 60).padStart(2, '0')}m`;
+    }
 
-      const homeTimeEl = document.getElementById('home-timetable-list');
-      homeTimeEl.innerHTML = HOURS.map(h => {
+    function updateProgressRing() {
+      const day = getDay(currentDate);
+      const todos = day.todos || [];
+      const done = todos.filter(t => t.done).length;
+      const pct = todos.length ? Math.round((done / todos.length) * 100) : 0;
+      document.getElementById('home-progress-ring').style.strokeDashoffset = (2 * Math.PI * 32) * (1 - pct / 100);
+      document.getElementById('home-progress-percent').textContent = `${pct}%`;
+      document.getElementById('home-study-time').textContent = formatStudyTime(day.studySeconds || 0);
+      const badge = document.getElementById('todo-done-badge');
+      if (badge) badge.textContent = `${done} / ${todos.length} done`;
+    }
+
+    /* ---------------------------------------------------------
+       TAB 1: HOME
+       --------------------------------------------------------- */
+    function getFeaturedDday() {
+      if (settingsData.featuredDdayId && settingsData.featuredDdayId !== PINNED_LEET.id) {
+        const found = (settingsData.secondaryDdays || []).find(d => d.id === settingsData.featuredDdayId);
+        if (found) return found;
+      }
+      return PINNED_LEET;
+    }
+
+    function renderHome() {
+      const day = getDay(currentDate);
+      const featured = getFeaturedDday();
+      document.getElementById('home-dday-label').textContent = `${featured.pinned ? '📌 ' : ''}${featured.title}`;
+      document.getElementById('home-dday-number').textContent = calcDday(featured.date, currentDate);
+
+      document.getElementById('home-timetable-list').innerHTML = HOURS.map(h => {
         const key = `${String(h).padStart(2, '0')}:00`;
-        const entry = (day.timetable && day.timetable[key]) || { text: '', color: 'none', done: false };
-        const colorObj = COLORS.find(c => c.id === entry.color) || COLORS[0];
+        const entry = (day.timetable && day.timetable[key]) || { text: '', text30: '', color: 'none' };
+        const c = COLORS.find(x => x.id === entry.color) || COLORS[0];
+        const has30 = Boolean(entry.text30 && entry.text30.trim());
         return `
-          <div class="flex items-center border-b px-1 py-1 sm:py-1.5 ${colorObj.hl}" style="border-color: var(--border-line);">
-            <span class="w-9 sm:w-12 shrink-0 font-dday text-[10px] sm:text-xs font-semibold text-right pr-1.5 border-r"
+          <div onclick="switchTab('timetable')"
+               class="flex items-center border-b px-1 py-1 sm:py-1.5 cursor-pointer hover:opacity-80 ${c.hl}"
+               style="border-color: var(--border-line);">
+            <span class="w-9 sm:w-12 shrink-0 font-display text-[10px] sm:text-xs font-bold text-right pr-1.5 border-r"
                   style="border-color: var(--border-line); color: var(--text-muted);">${key}</span>
-            <span class="flex-1 pl-1.5 text-[10px] sm:text-xs truncate ${entry.done ? 'line-through opacity-50' : ''}"
-                  style="color: var(--text-main);">
-              ${entry.text ? escapeHtml(entry.text) : '&nbsp;'}
+            <span class="flex-1 pl-1.5 text-[10px] sm:text-xs truncate">
+              ${entry.text ? escapeHtml(entry.text) : '&nbsp;'}${has30 ? ` <span class="opacity-60 text-[9px]">:30</span>` : ''}
             </span>
           </div>
         `;
       }).join('');
 
-      const homeTodoEl = document.getElementById('home-todo-list');
+      const list = document.getElementById('home-todo-list');
       const todos = day.todos || [];
       if (!todos.length) {
-        homeTodoEl.innerHTML = `
+        list.innerHTML = `
           <div onclick="switchTab('todo')" class="flex-1 flex flex-col items-center justify-center py-8 text-center cursor-pointer">
             <span class="text-xl mb-1 opacity-70">📝</span>
-            <span class="text-[10px] sm:text-xs" style="color: var(--text-muted);">Tap to add To do</span>
+            <span class="text-[10px] sm:text-xs font-semibold" style="color: var(--text-muted);">Tap to add To do</span>
           </div>
         `;
       } else {
-        const sorted = [...todos].sort((a, b) => {
-          if (a.done !== b.done) return a.done ? 1 : -1;
-          if (a.priority !== b.priority) return a.priority ? -1 : 1;
-          return a.id - b.id;
-        });
-        homeTodoEl.innerHTML = sorted.map(todo => {
-          const colorObj = COLORS.find(c => c.id === todo.color) || COLORS[1];
+        list.innerHTML = todos.map((t, idx) => {
+          const c = COLORS.find(x => x.id === t.color) || COLORS[1];
+          const isEditing = editingTodoId === t.id && editingTodoContext === 'home';
           return `
-            <div class="flex items-center gap-1.5 py-1.5 px-0.5">
-              <input type="checkbox" ${todo.done ? 'checked' : ''}
-                     onchange="toggleTodo(${todo.id}, this.checked)"
-                     class="paper-checkbox paper-checkbox-sm" />
-              <span class="w-2 h-2 rounded-full shrink-0 ${colorObj.dot}"></span>
-              <span onclick="switchTab('todo')"
-                    class="flex-1 text-[11px] sm:text-xs truncate cursor-pointer ${todo.done ? 'line-through opacity-50' : ''}">
-                ${todo.priority ? '⭐' : ''}${escapeHtml(todo.text)}
-              </span>
+            <div data-todo-idx="${idx}" class="home-todo-row flex items-center gap-1 py-1.5 px-0.5">
+              <button type="button" onpointerdown="startDragTodo(event, ${idx}, 'home')"
+                      class="drag-handle w-3.5 h-6 flex items-center justify-center text-[10px] opacity-35 hover:opacity-90 shrink-0"
+                      title="Drag to reorder">⋮⋮</button>
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id}, this.checked)" class="paper-checkbox paper-checkbox-sm" />
+              <span class="w-2 h-2 rounded-full shrink-0 ${c.dot}"></span>
+              ${isEditing ? `
+                <input type="text" id="inline-edit-${t.id}" value="${escapeAttr(t.text)}"
+                       onkeydown="handleInlineEditKey(event, ${t.id})"
+                       onblur="commitInlineEdit(${t.id}, this.value)"
+                       class="flex-1 min-w-0 px-1.5 py-0.5 rounded-lg border bg-white focus:outline-none text-xs"
+                       style="border-color: var(--bar-primary);" />
+              ` : `
+                <span onclick="startInlineEdit(${t.id}, 'home')"
+                      class="flex-1 min-w-0 text-[11px] sm:text-xs truncate cursor-text ${t.done ? 'line-through opacity-50' : ''}">
+                  ${t.priority ? '⭐ ' : ''}${escapeHtml(t.text)}
+                </span>
+              `}
             </div>
           `;
         }).join('');
       }
-
-      const memoPreview = document.getElementById('home-memo-preview');
-      if (memoPreview) {
-        memoPreview.textContent = day.memo ? day.memo : 'Write a daily note...';
-      }
+      document.getElementById('home-memo-preview').textContent = day.memo ? day.memo.split('\n')[0] : 'Write a daily note...';
     }
 
-    /* -----------------------------------------
-       Full Timetable Editor (Tab 2)
-       ----------------------------------------- */
+    /* ---------------------------------------------------------
+       TAB 2: TIMETABLE
+       --------------------------------------------------------- */
+    function renderHighlighterPalette() {
+      document.getElementById('hl-palette').innerHTML = COLORS.map(c => `
+        <button type="button" onclick="selectHlColor('${c.id}')"
+                class="w-6 h-6 rounded-full transition-transform hover:scale-110 ${c.dot}"
+                style="${activeHlColor === c.id ? 'box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 4px var(--text-main);' : ''}"
+                title="${c.label}"></button>
+      `).join('');
+    }
+    window.selectHlColor = function (id) { activeHlColor = id; renderHighlighterPalette(); };
+    window.togglePaintMode = function () {
+      paintMode = !paintMode;
+      const btn = document.getElementById('btn-paint-mode');
+      btn.textContent = `Paint: ${paintMode ? 'ON' : 'OFF'}`;
+      btn.style.backgroundColor = paintMode ? 'var(--bar-primary)' : 'var(--bg-paper)';
+      btn.style.color = paintMode ? 'var(--bar-text)' : 'var(--text-muted)';
+    };
     window.toggleHalfHourMode = function () {
       halfHourMode = !halfHourMode;
       document.getElementById('btn-half-hour').textContent = `30m Split: ${halfHourMode ? 'ON' : 'OFF'}`;
@@ -1143,626 +1304,674 @@
     };
 
     function renderTimetable() {
-      const day = getDayData(currentDate);
-      const container = document.getElementById('timetable-list');
+      const day = getDay(currentDate);
+      renderHighlighterPalette();
+      let plannedHalfHours = 0;
+      Object.values(day.timetable || {}).forEach(v => {
+        if (!v) return;
+        if (v.text && v.text.trim()) plannedHalfHours += (halfHourMode ? 1 : 2);
+        if (halfHourMode && v.text30 && v.text30.trim()) plannedHalfHours += 1;
+      });
+      const hrs = plannedHalfHours / 2;
+      document.getElementById('timetable-hours-chip').textContent = `${hrs % 1 === 0 ? hrs : hrs.toFixed(1)}h planned`;
 
-      container.innerHTML = HOURS.map(h => {
+      document.getElementById('timetable-list').innerHTML = HOURS.map(h => {
         const key = `${String(h).padStart(2, '0')}:00`;
-        const entry = (day.timetable && day.timetable[key]) || { text: '', text30: '', color: 'none', done: false };
-        const colorObj = COLORS.find(c => c.id === entry.color) || COLORS[0];
-
+        const entry = (day.timetable && day.timetable[key]) || { text: '', text30: '', color: 'none' };
+        const c = COLORS.find(x => x.id === entry.color) || COLORS[0];
         return `
-          <div class="group flex items-stretch border-b transition-colors ${colorObj.hl}" style="border-color: var(--border-line);">
-            <div class="w-14 sm:w-16 shrink-0 py-2.5 pr-2 text-right font-dday text-xs sm:text-sm font-semibold border-r flex items-center justify-end select-none"
-                 style="border-color: var(--border-line); color: var(--text-muted);">
-              ${key}
-            </div>
+          <div onclick="handleSlotTap('${key}')"
+               class="flex items-stretch border-b transition-colors ${c.hl} ${paintMode ? 'cursor-pointer' : ''}"
+               style="border-color: var(--border-line);">
+            <div class="w-14 sm:w-16 shrink-0 py-2.5 pr-2 text-right font-display text-xs sm:text-sm font-bold border-r flex items-center justify-end select-none"
+                 style="border-color: var(--border-line); color: var(--text-muted);">${key}</div>
             <div class="flex-1 min-w-0 flex flex-col justify-center px-2.5 py-1">
-              <input type="text"
-                     value="${escapeAttr(entry.text || '')}"
-                     oninput="updateTimetableText('${key}', 'text', this.value)"
-                     placeholder="Plan..."
-                     class="w-full bg-transparent text-xs sm:text-sm focus:outline-none py-0.5 ${entry.done ? 'line-through opacity-55' : ''}"
+              <input type="text" value="${escapeAttr(entry.text || '')}" ${paintMode ? 'readonly' : ''}
+                     oninput="updateSlotText('${key}', 'text', this.value)"
+                     placeholder="Add plan..." class="w-full bg-transparent focus:outline-none py-0.5"
                      style="color: var(--text-main);" />
               ${halfHourMode ? `
                 <div class="flex items-center gap-1.5 mt-0.5 pt-0.5 border-t border-dashed" style="border-color: var(--border-line);">
-                  <span class="text-[10px] font-dday shrink-0" style="color: var(--text-muted);">:30</span>
-                  <input type="text"
-                         value="${escapeAttr(entry.text30 || '')}"
-                         oninput="updateTimetableText('${key}', 'text30', this.value)"
-                         placeholder="30m plan..."
-                         class="w-full bg-transparent text-[11px] sm:text-xs focus:outline-none ${entry.done ? 'line-through opacity-55' : ''}"
+                  <span class="text-[10px] font-display shrink-0" style="color: var(--text-muted);">:30</span>
+                  <input type="text" value="${escapeAttr(entry.text30 || '')}" ${paintMode ? 'readonly' : ''}
+                         oninput="updateSlotText('${key}', 'text30', this.value)"
+                         placeholder="30m plan..." class="w-full bg-transparent focus:outline-none text-xs"
                          style="color: var(--text-main);" />
                 </div>
               ` : ''}
             </div>
-            <div class="flex items-center gap-1.5 pr-2 shrink-0">
-              <button onclick="cycleTimetableColor('${key}')"
-                      class="w-4 h-4 rounded-full transition-transform hover:scale-125 ${colorObj.dot}"
-                      title="Highlighter"></button>
-              <button onclick="startTimerForHour('${key}')"
-                      class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] opacity-50 hover:opacity-100 hover:bg-black/5 transition"
-                      title="Start Timer">▶</button>
-              <input type="checkbox" ${entry.done ? 'checked' : ''}
-                     onchange="toggleTimetableDone('${key}', this.checked)"
-                     class="paper-checkbox" title="Done" />
+            <div class="flex items-center gap-1 pr-2 shrink-0">
+              <button type="button" onclick="event.stopPropagation(); clearSlot('${key}')"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-xs opacity-40 hover:opacity-100 hover:bg-black/5 transition ${entry.text || entry.text30 ? '' : 'invisible'}"
+                      title="Clear">×</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    window.updateTimetableText = function (key, field, value) {
-      const day = getDayData(currentDate);
+    window.handleSlotTap = function (key) {
+      if (!paintMode) return;
+      const day = getDay(currentDate);
       if (!day.timetable) day.timetable = {};
-      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
+      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none' };
+      day.timetable[key].color = activeHlColor;
+      renderTimetable();
+      renderHome();
+      persistDay(currentDate, true);
+    };
+    window.updateSlotText = function (key, field, value) {
+      const day = getDay(currentDate);
+      if (!day.timetable) day.timetable = {};
+      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none' };
       day.timetable[key][field] = value;
-      renderHomeOverview();
-      saveDayToCloud(currentDate, false);
+      renderHome();
+      persistDay(currentDate, false);
+    };
+    window.clearSlot = function (key) {
+      const day = getDay(currentDate);
+      if (day.timetable && day.timetable[key]) {
+        day.timetable[key] = { text: '', text30: '', color: 'none' };
+        renderTimetable();
+        renderHome();
+        persistDay(currentDate, true);
+      }
     };
 
-    window.cycleTimetableColor = function (key) {
-      const day = getDayData(currentDate);
-      if (!day.timetable) day.timetable = {};
-      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
-      const idx = COLORS.findIndex(c => c.id === day.timetable[key].color);
-      day.timetable[key].color = COLORS[(idx + 1) % COLORS.length].id;
-      renderTimetable();
-      renderHomeOverview();
-      saveDayToCloud(currentDate, true);
-    };
-
-    window.toggleTimetableDone = function (key, checked) {
-      const day = getDayData(currentDate);
-      if (!day.timetable) day.timetable = {};
-      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
-      day.timetable[key].done = checked;
-      renderTimetable();
-      renderHomeOverview();
-      saveDayToCloud(currentDate, true);
-    };
-
-    /* -----------------------------------------
-       Full To do Editor (Tab 3)
-       ----------------------------------------- */
+    /* ---------------------------------------------------------
+       TAB 3: TO DO
+       --------------------------------------------------------- */
     function renderNewTodoColors() {
-      const container = document.getElementById('new-todo-colors');
-      if (!container) return;
-      container.innerHTML = COLORS.filter(c => c.id !== 'none').map(c => `
+      document.getElementById('new-todo-colors').innerHTML = COLORS.filter(c => c.id !== 'none').map(c => `
         <button type="button" onclick="selectNewTodoColor('${c.id}')"
-                class="w-4 h-4 rounded-full transition-transform hover:scale-125 ${c.dot}"
+                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ${c.dot}"
                 style="${newTodoColor === c.id ? 'box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 3.5px var(--text-main);' : ''}"
-                title="${c.label}"></button>
+                aria-label="${c.label}"></button>
       `).join('');
     }
-
-    window.selectNewTodoColor = function (colorId) {
-      newTodoColor = colorId;
-      renderNewTodoColors();
-    };
-
+    window.selectNewTodoColor = function (id) { newTodoColor = id; renderNewTodoColors(); };
     window.toggleNewTodoPriority = function () {
       newTodoPriority = !newTodoPriority;
       const btn = document.getElementById('todo-priority-btn');
       btn.style.opacity = newTodoPriority ? '1' : '0.4';
       btn.style.transform = newTodoPriority ? 'scale(1.15)' : 'scale(1)';
     };
-
     window.addTodo = function (e) {
       e.preventDefault();
       const input = document.getElementById('todo-input');
       const text = input.value.trim();
       if (!text) return;
-
-      const day = getDayData(currentDate);
+      const day = getDay(currentDate);
       if (!day.todos) day.todos = [];
-      day.todos.push({
-        id: Date.now(),
-        text,
-        color: newTodoColor,
-        priority: newTodoPriority,
-        done: false
-      });
-
+      day.todos.push({ id: Date.now() + Math.floor(Math.random() * 1000), text, color: newTodoColor, priority: newTodoPriority, done: false });
       input.value = '';
       newTodoPriority = false;
-      const btn = document.getElementById('todo-priority-btn');
-      btn.style.opacity = '0.4';
-      btn.style.transform = 'scale(1)';
-
+      document.getElementById('todo-priority-btn').style.opacity = '0.4';
+      document.getElementById('todo-priority-btn').style.transform = 'scale(1)';
       renderAll();
-      saveDayToCloud(currentDate, true);
+      persistDay(currentDate, true);
     };
 
     function renderTodos() {
-      const day = getDayData(currentDate);
+      const day = getDay(currentDate);
       const list = document.getElementById('todo-list');
       const todos = day.todos || [];
-
       if (!todos.length) {
         list.innerHTML = `
-          <div class="flex-1 flex flex-col items-center justify-center py-10 text-center">
+          <div class="flex flex-col items-center justify-center py-10 text-center">
             <div class="text-3xl mb-2 opacity-75">📝</div>
-            <p class="text-xs font-medium" style="color: var(--text-muted);">No tasks yet. Add your first To do!</p>
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">No tasks yet. Add your first To do!</p>
           </div>
         `;
         return;
       }
-
-      const sorted = [...todos].sort((a, b) => {
-        if (a.done !== b.done) return a.done ? 1 : -1;
-        if (a.priority !== b.priority) return a.priority ? -1 : 1;
-        return a.id - b.id;
-      });
-
-      list.innerHTML = sorted.map(todo => {
-        const colorObj = COLORS.find(c => c.id === todo.color) || COLORS[1];
+      list.innerHTML = todos.map((t, idx) => {
+        const c = COLORS.find(x => x.id === t.color) || COLORS[1];
+        const isEditing = editingTodoId === t.id && editingTodoContext === 'todo';
         return `
-          <div class="flex items-center gap-2.5 py-2.5 px-1">
-            <input type="checkbox" ${todo.done ? 'checked' : ''}
-                   onchange="toggleTodo(${todo.id}, this.checked)"
-                   class="paper-checkbox" />
-            <span class="w-2.5 h-2.5 rounded-full shrink-0 ${colorObj.dot}"></span>
-            <span class="flex-1 text-xs sm:text-sm break-all ${todo.done ? 'line-through opacity-50' : ''}">
-              ${todo.priority ? '<span class="mr-1">⭐</span>' : ''}${escapeHtml(todo.text)}
-            </span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="openScheduleModal(${todo.id})"
-                      class="px-2 py-1 rounded-lg text-[10px] font-semibold border transition hover:opacity-80"
-                      style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);">
-                🕒 Schedule
-              </button>
-              <button onclick="deleteTodo(${todo.id})"
-                      class="w-6 h-6 rounded-lg flex items-center justify-center text-xs opacity-45 hover:opacity-100 hover:text-rose-500 transition">✕</button>
+          <div data-todo-idx="${idx}"
+               class="todo-row flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-2xl border transition"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <button type="button" onpointerdown="startDragTodo(event, ${idx}, 'todo')"
+                    class="drag-handle w-6 h-8 flex items-center justify-center text-sm opacity-45 hover:opacity-100 shrink-0"
+                    title="Drag to reorder">⋮⋮</button>
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id}, this.checked)" class="paper-checkbox" />
+            <button type="button" onclick="cycleTodoColor(${t.id})"
+                    class="w-3.5 h-3.5 rounded-full shrink-0 transition hover:scale-125 ${c.dot}"
+                    title="Change color"></button>
+            ${isEditing ? `
+              <input type="text" id="inline-edit-${t.id}" value="${escapeAttr(t.text)}"
+                     onkeydown="handleInlineEditKey(event, ${t.id})"
+                     onblur="commitInlineEdit(${t.id}, this.value)"
+                     class="flex-1 min-w-0 px-2.5 py-1 rounded-xl border bg-white focus:outline-none"
+                     style="border-color: var(--bar-primary); color: var(--text-main);" />
+            ` : `
+              <span onclick="startInlineEdit(${t.id}, 'todo')"
+                    class="flex-1 min-w-0 text-sm break-words cursor-text py-0.5 ${t.done ? 'line-through opacity-50' : ''}"
+                    title="Tap to edit">${escapeHtml(t.text)}</span>
+            `}
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" onclick="toggleTodoPriority(${t.id})"
+                      class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${t.priority ? 'opacity-100' : 'opacity-30 hover:opacity-75'}"
+                      title="Priority">⭐</button>
+              <button type="button" onclick="moveTodoByButton(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+                      class="w-6 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold hover:bg-black/5 disabled:opacity-20"
+                      title="Move Up">▲</button>
+              <button type="button" onclick="moveTodoByButton(${idx}, 1)" ${idx === todos.length - 1 ? 'disabled' : ''}
+                      class="w-6 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold hover:bg-black/5 disabled:opacity-20"
+                      title="Move Down">▼</button>
+              <button type="button" onclick="openScheduleModal(${t.id})"
+                      class="w-7 h-7 rounded-lg flex items-center justify-center text-xs hover:bg-black/5"
+                      title="Assign to Timetable">🕒</button>
+              <button type="button" onclick="deleteTodo(${t.id})"
+                      class="w-7 h-7 rounded-lg flex items-center justify-center text-sm opacity-45 hover:opacity-100 hover:text-rose-500"
+                      title="Delete">×</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    window.toggleTodo = function (id, checked) {
-      const day = getDayData(currentDate);
-      const todo = (day.todos || []).find(t => t.id === id);
-      if (!todo) return;
-      todo.done = checked;
-      renderAll();
-      saveDayToCloud(currentDate, true);
-
-      const pct = updateProgressRing();
-      if (checked && pct === 100 && day.todos.length > 0) {
-        launchConfetti();
-        showToast('100% To do completed!', '🎉');
+    window.startInlineEdit = function (id, context) {
+      editingTodoId = id;
+      editingTodoContext = context;
+      if (context === 'home') renderHome();
+      else renderTodos();
+      setTimeout(() => {
+        const input = document.getElementById(`inline-edit-${id}`);
+        if (input) {
+          input.focus();
+          const len = input.value.length;
+          input.setSelectionRange(len, len);
+        }
+      }, 10);
+    };
+    window.handleInlineEditKey = function (e, id) {
+      if (e.key === 'Enter') { e.preventDefault(); commitInlineEdit(id, e.target.value); }
+      else if (e.key === 'Escape') { editingTodoId = null; editingTodoContext = null; renderHome(); renderTodos(); }
+    };
+    window.commitInlineEdit = function (id, value) {
+      if (editingTodoId !== id) return;
+      const trimmed = value.trim();
+      const todo = (getDay(currentDate).todos || []).find(t => t.id === id);
+      if (todo && trimmed && todo.text !== trimmed) {
+        todo.text = trimmed;
+        persistDay(currentDate, true);
       }
+      editingTodoId = null;
+      editingTodoContext = null;
+      renderHome();
+      renderTodos();
     };
 
+    window.moveTodoByButton = function (idx, delta) {
+      const arr = getDay(currentDate).todos || [];
+      const target = idx + delta;
+      if (target < 0 || target >= arr.length) return;
+      const [item] = arr.splice(idx, 1);
+      arr.splice(target, 0, item);
+      renderAll();
+      persistDay(currentDate, true);
+    };
+
+    let dragState = null;
+    window.startDragTodo = function (e, startIdx, context) {
+      e.preventDefault();
+      const selector = context === 'home' ? '#home-todo-list .home-todo-row' : '#todo-list .todo-row';
+      const row = e.currentTarget.closest(context === 'home' ? '.home-todo-row' : '.todo-row');
+      if (!row) return;
+      row.classList.add('todo-dragging');
+      dragState = { startIdx, currentIdx: startIdx, row, selector };
+
+      const onMove = (ev) => {
+        if (!dragState) return;
+        const rows = Array.from(document.querySelectorAll(dragState.selector));
+        rows.forEach(r => r.classList.remove('todo-drop-target'));
+        let targetIdx = dragState.startIdx;
+        for (let i = 0; i < rows.length; i++) {
+          const rect = rows[i].getBoundingClientRect();
+          if (ev.clientY < rect.top + rect.height / 2) { targetIdx = i; break; }
+          targetIdx = i;
+        }
+        dragState.currentIdx = targetIdx;
+        if (rows[targetIdx] && targetIdx !== dragState.startIdx) rows[targetIdx].classList.add('todo-drop-target');
+      };
+
+      const onUp = () => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.removeEventListener('pointercancel', onUp);
+        if (!dragState) return;
+        const { startIdx: from, currentIdx: to, row: r, selector: sel } = dragState;
+        r.classList.remove('todo-dragging');
+        document.querySelectorAll(sel).forEach(el => el.classList.remove('todo-drop-target'));
+        dragState = null;
+        if (from !== to) {
+          const arr = getDay(currentDate).todos || [];
+          const [moved] = arr.splice(from, 1);
+          arr.splice(to, 0, moved);
+          renderAll();
+          persistDay(currentDate, true);
+        }
+      };
+
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp);
+    };
+
+    window.toggleTodo = function (id, checked) {
+      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
+      if (!t) return;
+      t.done = checked;
+      renderAll();
+      persistDay(currentDate, true);
+    };
+    window.cycleTodoColor = function (id) {
+      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
+      if (!t) return;
+      const palette = COLORS.filter(c => c.id !== 'none');
+      t.color = palette[(palette.findIndex(c => c.id === t.color) + 1) % palette.length].id;
+      renderAll();
+      persistDay(currentDate, true);
+    };
+    window.toggleTodoPriority = function (id) {
+      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
+      if (!t) return;
+      t.priority = !t.priority;
+      renderAll();
+      persistDay(currentDate, true);
+    };
     window.deleteTodo = function (id) {
-      const day = getDayData(currentDate);
+      const day = getDay(currentDate);
       day.todos = (day.todos || []).filter(t => t.id !== id);
       renderAll();
-      saveDayToCloud(currentDate, true);
+      persistDay(currentDate, true);
     };
 
-    window.carryOverTodos = async function () {
-      const day = getDayData(currentDate);
+    window.moveUnfinishedTodos = function () {
+      const day = getDay(currentDate);
       const unfinished = (day.todos || []).filter(t => !t.done);
-      if (!unfinished.length) {
-        showToast('All tasks are done!', '✨');
-        return;
-      }
-      const [y, m, d] = currentDate.split('-').map(Number);
-      const nextDt = new Date(y, m - 1, d + 1);
-      const nextStr = `${nextDt.getFullYear()}-${String(nextDt.getMonth() + 1).padStart(2, '0')}-${String(nextDt.getDate()).padStart(2, '0')}`;
-      const nextDay = getDayData(nextStr);
-      if (!nextDay.todos) nextDay.todos = [];
-
-      let added = 0;
+      if (!unfinished.length) { showToast('All tasks completed!', '✨'); return; }
+      const tomorrow = addDays(currentDate, 1);
+      const dst = getDay(tomorrow);
+      if (!dst.todos) dst.todos = [];
+      let count = 0;
       unfinished.forEach(item => {
-        const exists = nextDay.todos.some(t => t.text === item.text && !t.done);
-        if (!exists) {
-          nextDay.todos.push({ ...item, id: Date.now() + Math.floor(Math.random() * 1000), done: false });
-          added++;
+        if (!dst.todos.some(x => x.text === item.text && !x.done)) {
+          dst.todos.push({ ...cloneObj(item), id: Date.now() + Math.floor(Math.random() * 10000), done: false });
+          count++;
         }
       });
-      await saveDayToCloud(nextStr, true);
-      showToast(`Moved ${added} task(s) to tomorrow`, '➡️');
+      day.todos = (day.todos || []).filter(t => t.done);
+      persistDay(currentDate, true);
+      persistDay(tomorrow, true);
+      renderAll();
+      showToast(`Moved ${count} task${count === 1 ? '' : 's'} to tomorrow`, '→');
     };
 
     window.openScheduleModal = function (todoId) {
-      const day = getDayData(currentDate);
-      const todo = (day.todos || []).find(t => t.id === todoId);
-      if (!todo) return;
+      const t = (getDay(currentDate).todos || []).find(x => x.id === todoId);
+      if (!t) return;
       schedulingTodoId = todoId;
-      document.getElementById('schedule-task-preview').textContent = `📌 ${todo.text}`;
-
-      const grid = document.getElementById('schedule-hour-grid');
-      grid.innerHTML = HOURS.map(h => {
+      document.getElementById('schedule-task-preview').textContent = t.text;
+      document.getElementById('schedule-hour-grid').innerHTML = HOURS.map(h => {
         const key = `${String(h).padStart(2, '0')}:00`;
-        const hasExisting = day.timetable && day.timetable[key] && day.timetable[key].text;
+        const filled = getDay(currentDate).timetable?.[key]?.text;
         return `
-          <button onclick="assignTodoToHour('${key}')"
-                  class="py-2 rounded-xl text-xs font-dday font-semibold border transition hover:scale-105"
-                  style="background-color: ${hasExisting ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: var(--border-soft);">
+          <button type="button" onclick="assignTodoToHour('${key}')"
+                  class="py-2 rounded-xl text-xs font-display font-bold border transition hover:scale-105"
+                  style="background-color: ${filled ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: var(--border-soft);">
             ${key}
           </button>
         `;
       }).join('');
       openModal('schedule-modal');
     };
-
-    window.assignTodoToHour = function (hourKey) {
-      const day = getDayData(currentDate);
-      const todo = (day.todos || []).find(t => t.id === schedulingTodoId);
-      if (!todo) return;
+    window.assignTodoToHour = function (key) {
+      const day = getDay(currentDate);
+      const t = (day.todos || []).find(x => x.id === schedulingTodoId);
+      if (!t) return;
       if (!day.timetable) day.timetable = {};
-      const existing = day.timetable[hourKey] || { text: '', text30: '', color: 'none', done: false };
-      existing.text = existing.text ? `${existing.text}, ${todo.text}` : todo.text;
-      existing.color = todo.color || 'pink';
-      day.timetable[hourKey] = existing;
-
-      renderAll();
-      saveDayToCloud(currentDate, true);
+      const cur = day.timetable[key] || { text: '', text30: '', color: 'none' };
+      cur.text = cur.text ? `${cur.text}, ${t.text}` : t.text;
+      cur.color = t.color || 'peach';
+      day.timetable[key] = cur;
       closeModal('schedule-modal');
-      showToast(`Added to ${hourKey}`, '🕒');
+      renderAll();
+      persistDay(currentDate, true);
+      showToast(`Assigned to ${key}`, '🕒');
     };
-
     window.saveDailyMemo = function (val) {
-      const day = getDayData(currentDate);
-      day.memo = val;
-      renderHomeOverview();
-      saveDayToCloud(currentDate, false);
+      getDay(currentDate).memo = val;
+      renderHome();
+      persistDay(currentDate, false);
     };
 
-    function updateProgressRing() {
-      const day = getDayData(currentDate);
-      const todos = day.todos || [];
-      const total = todos.length;
-      const done = todos.filter(t => t.done).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    /* ---------------------------------------------------------
+       TAB 4: TIMER
+       --------------------------------------------------------- */
+    function renderTimer() {
+      const todos = getDay(currentDate).todos || [];
+      const sec = timerState.tab === 'stopwatch' ? timerState.elapsed : timerState.remaining;
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
 
-      const circumference = 2 * Math.PI * 32;
-      const offset = circumference - (pct / 100) * circumference;
-      const ring = document.getElementById('home-progress-ring');
-      const pctEl = document.getElementById('home-progress-percent');
-      const timeEl = document.getElementById('home-study-time');
-
-      if (ring) ring.style.strokeDashoffset = offset;
-      if (pctEl) pctEl.textContent = `${pct}%`;
-
-      const mins = day.studyMinutes || 0;
-      const h = String(Math.floor(mins / 60)).padStart(2, '0');
-      const m = String(mins % 60).padStart(2, '0');
-      if (timeEl) timeEl.textContent = `${h}h ${m}m`;
-      return pct;
-    }
-
-    /* -----------------------------------------
-       Focus Timer (Tab 4)
-       ----------------------------------------- */
-    function renderTimerUI() {
-      const mount = document.getElementById('timer-mount');
-      if (!mount) return;
-      const displaySec = timerState.mode === 'stopwatch' ? timerState.elapsed : timerState.seconds;
-      const mm = String(Math.floor(displaySec / 60)).padStart(2, '0');
-      const ss = String(displaySec % 60).padStart(2, '0');
-
-      mount.innerHTML = `
+      document.getElementById('timer-mount').innerHTML = `
         <div class="flex flex-col items-center">
-          <div class="grid grid-cols-3 gap-1.5 w-full p-1 rounded-2xl mb-5 border"
-               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <button onclick="setTimerMode('pomo25')" class="py-1.5 rounded-xl text-xs font-semibold transition"
-                    style="${timerState.mode === 'pomo25' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">25m Pomo</button>
-            <button onclick="setTimerMode('pomo50')" class="py-1.5 rounded-xl text-xs font-semibold transition"
-                    style="${timerState.mode === 'pomo50' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">50m Focus</button>
-            <button onclick="setTimerMode('stopwatch')" class="py-1.5 rounded-xl text-xs font-semibold transition"
-                    style="${timerState.mode === 'stopwatch' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">Stopwatch</button>
+          <div class="grid grid-cols-2 gap-1.5 w-full p-1 rounded-2xl mb-4 border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <button type="button" onclick="setTimerTab('pomo')" class="py-1.5 rounded-xl text-xs font-bold transition"
+                    style="${timerState.tab === 'pomo' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">Pomodoro</button>
+            <button type="button" onclick="setTimerTab('stopwatch')" class="py-1.5 rounded-xl text-xs font-bold transition"
+                    style="${timerState.tab === 'stopwatch' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">Stopwatch</button>
           </div>
-
-          ${timerState.linkedHour ? `
-            <div class="mb-3 px-3 py-1 rounded-full text-xs font-medium"
-                 style="background-color: var(--accent-soft); color: var(--text-main);">
-              📌 ${timerState.linkedHour} ${escapeHtml(timerState.linkedLabel || 'Focus Session')}
+          ${timerState.tab === 'pomo' ? `
+            <div class="flex items-center gap-1.5 mb-4">
+              ${[25, 50, 5, 10].map(p => `
+                <button type="button" onclick="setPomoPreset(${p})" class="px-3 py-1 rounded-full text-xs font-bold border transition"
+                        style="${timerState.preset === p ? 'background-color: var(--accent-soft); border-color: var(--bar-primary); color: var(--accent);' : 'border-color: var(--border-soft); color: var(--text-muted);'}">${p}m</button>
+              `).join('')}
             </div>
           ` : ''}
-
+          <select onchange="timerState.label = this.value"
+                  class="w-full px-3 py-2 rounded-xl border text-xs mb-4 focus:outline-none"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+            <option value="">Select task label (optional)</option>
+            ${todos.map(t => `<option value="${escapeAttr(t.text)}" ${timerState.label === t.text ? 'selected' : ''}>${escapeHtml(t.text)}</option>`).join('')}
+          </select>
           <div class="w-48 h-48 rounded-full border-8 flex flex-col items-center justify-center mb-5 shadow-inner"
                style="border-color: var(--ring-track); background-color: var(--bg-subtle);">
-            <span class="font-dday text-5xl font-extrabold tracking-tight" style="color: var(--text-main);">${mm}:${ss}</span>
-            <span class="text-[11px] mt-1 font-medium" style="color: var(--text-muted);">
-              ${timerState.running ? 'Focusing 🔥' : 'Ready'}
-            </span>
+            <span class="font-display text-5xl font-bold tracking-tight">${mm}:${ss}</span>
+            <span class="text-xs font-semibold mt-1" style="color: var(--text-muted);">${timerState.running ? 'Focusing...' : 'Ready'}</span>
           </div>
-
-          <div class="flex items-center gap-2.5 w-full">
-            <button onclick="toggleTimer()"
-                    class="flex-1 py-2.5 rounded-2xl text-sm font-bold transition hover:opacity-90 shadow-sm"
-                    style="background-color: var(--bar-primary); color: var(--bar-text);">
-              ${timerState.running ? 'Pause' : 'Start'}
-            </button>
-            <button onclick="resetTimer()"
-                    class="px-4 py-2.5 rounded-2xl text-sm font-semibold border transition hover:opacity-80"
-                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              Reset
-            </button>
+          <div class="flex items-center gap-2 w-full">
+            <button type="button" onclick="toggleTimer()" class="flex-1 py-3 rounded-2xl text-sm font-extrabold shadow-sm transition hover:opacity-90"
+                    style="background-color: var(--bar-primary); color: var(--bar-text);">${timerState.running ? 'Pause' : 'Start'}</button>
+            <button type="button" onclick="resetTimer()" class="px-4 py-3 rounded-2xl text-sm font-bold border transition hover:opacity-85"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">Reset</button>
           </div>
-
-          <button onclick="logTimerSession()"
-                  class="mt-3 w-full py-2.5 rounded-2xl text-xs font-semibold border transition hover:opacity-85"
-                  style="border-color: var(--bar-primary); color: var(--accent);">
-            ✨ Save Focus Time to Today
-          </button>
+          <button type="button" onclick="saveTimerTime()" class="mt-3 w-full py-2.5 rounded-2xl text-xs font-bold border transition hover:opacity-85"
+                  style="border-color: var(--bar-primary); color: var(--accent);">Save to Today</button>
         </div>
       `;
     }
-
-    window.setTimerMode = function (mode) {
-      pauseTimer();
-      timerState.mode = mode;
-      timerState.elapsed = 0;
-      timerState.seconds = mode === 'pomo25' ? 25 * 60 : mode === 'pomo50' ? 50 * 60 : 0;
-      renderTimerUI();
-    };
-
-    window.startTimerForHour = function (hourKey) {
-      const day = getDayData(currentDate);
-      const entry = day.timetable && day.timetable[hourKey];
-      timerState.linkedHour = hourKey;
-      timerState.linkedLabel = entry && entry.text ? entry.text : '';
-      switchTab('timer');
-    };
-
+    window.setTimerTab = function (t) { pauseTimer(); timerState.tab = t; timerState.elapsed = 0; timerState.remaining = timerState.preset * 60; renderTimer(); };
+    window.setPomoPreset = function (mins) { pauseTimer(); timerState.preset = mins; timerState.remaining = mins * 60; timerState.elapsed = 0; renderTimer(); };
     window.toggleTimer = function () {
-      if (timerState.running) {
-        pauseTimer();
-      } else {
-        timerState.running = true;
-        timerState.intervalId = setInterval(() => {
-          if (timerState.mode === 'stopwatch') {
-            timerState.elapsed++;
-          } else {
-            if (timerState.seconds > 0) {
-              timerState.seconds--;
-              timerState.elapsed++;
-            } else {
-              pauseTimer();
-              logTimerSession(true);
-              showToast('Focus session complete!', '🎉');
-            }
-          }
-          renderTimerUI();
-        }, 1000);
-        renderTimerUI();
-      }
+      if (timerState.running) { pauseTimer(); return; }
+      timerState.running = true;
+      timerState.intervalId = setInterval(() => {
+        if (timerState.tab === 'stopwatch') timerState.elapsed++;
+        else if (timerState.remaining > 0) { timerState.remaining--; timerState.elapsed++; }
+        else { pauseTimer(); saveTimerTime(true); showToast('Focus session complete!', '🎉'); }
+        renderTimer();
+      }, 1000);
+      renderTimer();
     };
-
     function pauseTimer() {
       timerState.running = false;
-      if (timerState.intervalId) {
-        clearInterval(timerState.intervalId);
-        timerState.intervalId = null;
-      }
-      renderTimerUI();
+      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
     }
-
-    window.resetTimer = function () {
-      pauseTimer();
-      timerState.elapsed = 0;
-      timerState.seconds = timerState.mode === 'pomo25' ? 25 * 60 : timerState.mode === 'pomo50' ? 50 * 60 : 0;
-      renderTimerUI();
-    };
-
-    window.logTimerSession = function (auto = false) {
-      const mins = Math.max(1, Math.round(timerState.elapsed / 60));
-      if (timerState.elapsed < 10 && !auto) {
-        showToast('Focus for at least 10s first', '⏱️');
-        return;
-      }
-      const day = getDayData(currentDate);
-      day.studyMinutes = (day.studyMinutes || 0) + mins;
-      saveDayToCloud(currentDate, true);
+    window.resetTimer = function () { pauseTimer(); timerState.elapsed = 0; timerState.remaining = timerState.preset * 60; renderTimer(); };
+    window.saveTimerTime = function (auto = false) {
+      if (timerState.elapsed < 5 && !auto) { showToast('Focus for a few seconds first', '⏱️'); return; }
+      const day = getDay(currentDate);
+      day.studySeconds = (day.studySeconds || 0) + timerState.elapsed;
+      persistDay(currentDate, true);
       updateProgressRing();
       resetTimer();
-      showToast(`Saved ${mins}m to today`, '🔥');
+      showToast('Study time saved', '⏱️');
     };
 
-    /* -----------------------------------------
-       Stats & Streak (Tab 5)
-       ----------------------------------------- */
-    function calculateStreak() {
-      let streak = 0;
-      const today = new Date(getTodayStr() + 'T00:00:00');
-      for (let i = 0; i < 365; i++) {
-        const dt = new Date(today);
-        dt.setDate(dt.getDate() - i);
-        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-        const d = daysMap[key];
-        const hasActivity = d && (
-          (d.studyMinutes || 0) > 0 ||
-          (d.todos && d.todos.some(t => t.done)) ||
-          (d.timetable && Object.values(d.timetable).some(v => v.text))
-        );
-        if (hasActivity) streak++;
-        else if (i > 0) break;
-      }
-      return streak;
-    }
-
-    function renderStatsUI() {
-      const mount = document.getElementById('stats-mount');
-      if (!mount) return;
-      const streak = calculateStreak();
-      const today = new Date(getTodayStr() + 'T00:00:00');
-      const weekData = [];
-      let maxMins = 60;
+    /* ---------------------------------------------------------
+       TAB 5: STATS
+       --------------------------------------------------------- */
+    function renderStats() {
+      const week = [];
+      let maxSec = 3600, totalSec = 0, totalTasks = 0, doneTasks = 0;
+      const colorCounts = { peach: 0, lavender: 0, butter: 0, sky: 0, rose: 0 };
 
       for (let i = 6; i >= 0; i--) {
-        const dt = new Date(today);
-        dt.setDate(dt.getDate() - i);
-        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const key = addDays(currentDate, -i);
         const d = daysMap[key];
-        const mins = d ? (d.studyMinutes || 0) : 0;
+        const sec = d ? (d.studySeconds || 0) : 0;
         const todos = (d && d.todos) || [];
-        const pct = todos.length ? Math.round((todos.filter(t => t.done).length / todos.length) * 100) : 0;
-        if (mins > maxMins) maxMins = mins;
-        const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        weekData.push({ label: weekdays[dt.getDay()], mins, pct, isToday: i === 0 });
+        totalSec += sec;
+        totalTasks += todos.length;
+        doneTasks += todos.filter(t => t.done).length;
+        todos.forEach(t => { if (colorCounts[t.color] !== undefined) colorCounts[t.color]++; });
+        if (sec > maxSec) maxSec = sec;
+        const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][parseLocalDate(key).getDay()];
+        week.push({ label: wd, sec, isCurrent: i === 0 });
+      }
+      const avgPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const d = daysMap[addDays(getTodayStr(), -i)];
+        if (d && ((d.studySeconds || 0) > 0 || (d.todos || []).some(t => t.done))) streak++;
+        else if (i > 0) break;
+      }
+      const maxColorCount = Math.max(1, ...Object.values(colorCounts));
+
+      // Mini Monthly Heatmap
+      const curDt = parseLocalDate(currentDate);
+      const y = curDt.getFullYear(), m = curDt.getMonth();
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const heatCells = [];
+      for (let i = 0; i < firstDay; i++) heatCells.push('<div></div>');
+      for (let dNum = 1; dNum <= daysInMonth; dNum++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+        const d = daysMap[key];
+        const score = (d ? (d.todos || []).filter(t => t.done).length : 0) + (d && d.studySeconds > 0 ? 1 : 0);
+        const bg = score >= 3 ? 'var(--bar-primary)' : score > 0 ? 'var(--bar-secondary)' : 'var(--bg-paper)';
+        const isSel = key === currentDate;
+        heatCells.push(`
+          <button type="button" onclick="jumpToDate('${key}'); switchTab('home');"
+                  class="aspect-square rounded-lg text-[10px] font-bold flex items-center justify-center border transition hover:scale-105"
+                  style="background-color: ${bg}; border-color: ${isSel ? 'var(--text-main)' : 'var(--border-soft)'}; color: ${score >= 3 ? 'var(--bar-text)' : 'var(--text-main)'};">
+            ${dNum}
+          </button>
+        `);
       }
 
-      const totalWeekMins = weekData.reduce((acc, cur) => acc + cur.mins, 0);
-
-      mount.innerHTML = `
+      document.getElementById('stats-mount').innerHTML = `
         <div class="space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-xs font-medium mb-1" style="color: var(--text-muted);">Study Streak</div>
-              <div class="font-dday text-3xl font-extrabold" style="color: var(--bar-primary);">${streak}d 🔥</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Weekly Time</div>
+              <div class="font-display text-lg font-bold mt-0.5">${formatStudyTime(totalSec)}</div>
             </div>
-            <div class="p-4 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-xs font-medium mb-1" style="color: var(--text-muted);">Last 7 Days</div>
-              <div class="font-dday text-2xl sm:text-3xl font-extrabold" style="color: var(--text-main);">
-                ${Math.floor(totalWeekMins / 60)}h ${totalWeekMins % 60}m
-              </div>
+            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Avg Rate</div>
+              <div class="font-display text-lg font-bold mt-0.5">${avgPct}%</div>
+            </div>
+            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Tasks Done</div>
+              <div class="font-display text-lg font-bold mt-0.5">${doneTasks}</div>
+            </div>
+            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Streak</div>
+              <div class="font-display text-lg font-bold mt-0.5">${streak} days</div>
             </div>
           </div>
 
           <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <div class="text-xs font-semibold mb-4" style="color: var(--text-muted);">Weekly Focus (min) & To do Rate</div>
-            <div class="flex items-end justify-between gap-2 h-36 pt-4">
-              ${weekData.map(item => {
-                const heightPct = Math.max(8, Math.round((item.mins / maxMins) * 100));
+            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">Daily Study Hours (Last 7 Days)</div>
+            <div class="flex items-end justify-between gap-2 h-32 pt-2">
+              ${week.map(w => `
+                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-display font-bold" style="color: var(--text-muted);">${w.sec > 0 ? Math.round(w.sec / 60) + 'm' : ''}</span>
+                  <div class="w-full max-w-[30px] rounded-t-xl" style="height: ${Math.max(8, Math.round((w.sec / maxSec) * 100))}%; background-color: ${w.isCurrent ? 'var(--bar-primary)' : 'var(--bar-secondary)'};"></div>
+                  <span class="text-[11px] font-bold" style="color: ${w.isCurrent ? 'var(--text-main)' : 'var(--text-muted)'};">${w.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">Subject Color Breakdown</div>
+            <div class="space-y-2">
+              ${COLORS.filter(c => c.id !== 'none').map(c => {
+                const cnt = colorCounts[c.id] || 0;
                 return `
-                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                    <span class="text-[10px] font-dday" style="color: var(--text-muted);">${item.mins > 0 ? item.mins : ''}</span>
-                    <div class="w-full max-w-[28px] rounded-t-xl transition-all duration-500"
-                         style="height: ${heightPct}%; background-color: ${item.isToday ? 'var(--bar-primary)' : 'var(--bar-secondary)'};"></div>
-                    <span class="text-[11px] font-semibold" style="color: ${item.isToday ? 'var(--text-main)' : 'var(--text-muted)'};">${item.label}</span>
-                    <span class="text-[9px] font-dday" style="color: var(--text-muted);">${item.pct}%</span>
+                  <div class="flex items-center gap-2">
+                    <span class="w-16 text-xs font-bold" style="color: var(--text-muted);">${c.label}</span>
+                    <div class="flex-1 h-3 rounded-full overflow-hidden" style="background-color: var(--bg-paper);">
+                      <div class="h-full rounded-full" style="width: ${Math.round((cnt / maxColorCount) * 100)}%; background-color: ${c.bar};"></div>
+                    </div>
+                    <span class="w-6 text-right text-xs font-display font-bold">${cnt}</span>
                   </div>
                 `;
               }).join('')}
             </div>
           </div>
+
+          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">${y}. ${String(m + 1).padStart(2, '0')} Study Heatmap</div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold mb-1" style="color: var(--text-muted);">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1">${heatCells.join('')}</div>
+          </div>
         </div>
       `;
     }
 
-    /* -----------------------------------------
-       Reset Today & Modals
-       ----------------------------------------- */
-    window.openResetConfirm = function () {
-      closeModal('settings-modal');
-      openModal('confirm-modal');
+    /* ---------------------------------------------------------
+       Settings Modal
+       --------------------------------------------------------- */
+    window.openSettingsModal = function () { renderSettingsDdays(); openModal('settings-modal'); };
+    function renderSettingsDdays() {
+      const container = document.getElementById('settings-dday-list');
+      if (!container) return;
+      const items = [PINNED_LEET, ...(settingsData.secondaryDdays || [])];
+      container.innerHTML = items.map(item => `
+        <div onclick="setFeaturedDday('${item.id}')"
+             class="flex items-center justify-between px-3 py-2 rounded-xl border cursor-pointer transition"
+             style="background-color: ${settingsData.featuredDdayId === item.id ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${settingsData.featuredDdayId === item.id ? 'var(--bar-primary)' : 'var(--border-soft)'};">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${item.pinned ? '📌 ' : ''}${escapeHtml(item.title)}</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">${item.date}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-display text-xs font-bold" style="color: var(--accent);">${calcDday(item.date, currentDate)}</span>
+            ${!item.pinned ? `<button type="button" onclick="event.stopPropagation(); deleteSecondaryDday('${item.id}')" class="text-xs text-rose-400 hover:text-rose-600">×</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    window.setFeaturedDday = function (id) {
+      settingsData.featuredDdayId = id;
+      renderSettingsDdays();
+      renderHome();
+      persistSettings();
+    };
+    window.addSecondaryDday = function (e) {
+      e.preventDefault();
+      const title = document.getElementById('new-dday-title').value.trim();
+      const date = document.getElementById('new-dday-date').value;
+      if (!title || !date) return;
+      settingsData.secondaryDdays.push({ id: 'dday-' + Date.now(), title, date, pinned: false });
+      document.getElementById('new-dday-title').value = '';
+      renderSettingsDdays();
+      persistSettings();
+    };
+    window.deleteSecondaryDday = function (id) {
+      settingsData.secondaryDdays = settingsData.secondaryDdays.filter(d => d.id !== id);
+      if (settingsData.featuredDdayId === id) settingsData.featuredDdayId = PINNED_LEET.id;
+      renderSettingsDdays();
+      renderHome();
+      persistSettings();
     };
 
-    window.confirmResetToday = async function () {
-      daysMap[currentDate] = {
-        timetable: {},
-        todos: [],
-        sticker: '🍭',
-        memo: '',
-        studyMinutes: 0
+    window.exportData = function () {
+      const blob = new Blob([JSON.stringify({ settingsData, daysMap }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my-peach-planner-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported', '📦');
+    };
+    window.importData = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.settingsData) {
+            settingsData = parsed.settingsData;
+            persistSettings();
+            applyTheme(settingsData.theme || 'peach');
+          }
+          if (parsed.daysMap) {
+            daysMap = parsed.daysMap;
+            saveCacheDays();
+            Object.keys(daysMap).forEach(k => persistDay(k, true));
+          }
+          renderAll();
+          showToast('Backup imported', '✨');
+        } catch (err) {
+          showToast('Invalid backup file', '⚠️');
+        }
       };
-      renderAll();
-      await saveDayToCloud(currentDate, true);
-      closeModal('confirm-modal');
-      showToast('Cleared today', '🧹');
+      reader.readAsText(file);
+      e.target.value = '';
     };
 
-    window.openModal = function (id) {
-      document.getElementById(id).classList.remove('hidden');
-    };
+    /* ---------------------------------------------------------
+       Utilities
+       --------------------------------------------------------- */
+    window.openModal = function (id) { document.getElementById(id).classList.remove('hidden'); };
+    window.closeModal = function (id) { document.getElementById(id).classList.add('hidden'); };
 
-    window.closeModal = function (id) {
-      document.getElementById(id).classList.add('hidden');
-    };
-
-    let toastTimeout = null;
-    function showToast(msg, icon = '✨') {
+    let toastTimer = null;
+    function showToast(msg, icon = '✨', withUndo = false) {
       const el = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-undo-btn').classList.toggle('hidden', !withUndo);
       el.style.opacity = '1';
       el.style.transform = 'translate(-50%, 6px)';
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translate(-50%, -8px)';
-      }, 2200);
+      clearTimeout(toastTimer);
+      clearTimeout(undoTimer);
+      toastTimer = setTimeout(hideToast, withUndo ? 8000 : 2200);
+      if (withUndo) undoTimer = setTimeout(() => { undoSnapshot = null; }, 8000);
+    }
+    function hideToast() {
+      const el = document.getElementById('toast');
+      el.style.opacity = '0';
+      el.style.transform = 'translate(-50%, -10px)';
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
+    function escapeAttr(s) { return String(s).replace(/"/g, '&quot;'); }
 
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, '&quot;');
-    }
-
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const palette = ['#F4A6A6', '#C4B5FD', '#FDE047', '#86EFAC', '#93C5FD'];
-      const particles = Array.from({ length: 65 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -10 - Math.random() * 80,
-        r: 4 + Math.random() * 5,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        vx: (Math.random() - 0.5) * 4,
-        vy: 2.5 + Math.random() * 3.5,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.2
-      }));
-      let frames = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vrot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.7);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 100) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      draw();
-    }
-
-    /* -----------------------------------------
-       Master Render & Auto-Login Check
-       ----------------------------------------- */
     function renderAll() {
-      document.getElementById('display-date').textContent = formatEnglishDate(currentDate);
+      document.getElementById('display-date').textContent = formatDisplayDate(currentDate);
       document.getElementById('date-picker').value = currentDate;
-
-      const day = getDayData(currentDate);
       const memoEl = document.getElementById('daily-memo');
-      if (memoEl && document.activeElement !== memoEl) {
-        memoEl.value = day.memo || '';
-      }
-
-      renderDday();
+      if (memoEl && document.activeElement !== memoEl) memoEl.value = getDay(currentDate).memo || '';
       renderSticker();
-      renderHomeOverview();
+      renderHome();
       renderTimetable();
       renderNewTodoColors();
       renderTodos();
       updateProgressRing();
-      if (activeTab === 'stats') renderStatsUI();
+      if (!document.getElementById('tab-stats').classList.contains('hidden')) renderStats();
     }
 
-    // Boot
     try {
-      if (localStorage.getItem(LS_AUTH_KEY) === 'true') {
-        enterApp();
-      }
-    } catch (e) {}
+      if (localStorage.getItem(SESSION_KEY) === '1') enterApp();
+      else clearLoginInputs();
+    } catch (e) {
+      clearLoginInputs();
+    }
   </script>
 </body>
 </html>
