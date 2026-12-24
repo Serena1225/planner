@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>피치 밀크 스터디 플래너</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR, Outfit, Jua -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       Pastel Theme Variables (4 Themes)
+       ========================================= */
+    :root, [data-theme="peach"] {
+      --bg-page: #FDF6F3;
+      --bg-paper: #FFFBF9;
+      --bg-subtle: #FFF4F2;
+      --bar-primary: #F4A6A6;
+      --bar-secondary: #F8C5C5;
+      --bar-text: #FFFFFF;
+      --text-main: #5C4747;
+      --text-muted: #A68A8A;
+      --border-soft: #F3E1E1;
+      --border-line: #F0DADA;
+      --accent: #E88B8B;
+      --accent-soft: #FDECEC;
+      --ring-track: #F7E4E4;
+      --shadow-paper: 0 12px 35px -8px rgba(212, 145, 145, 0.22);
+    }
+
+    [data-theme="lavender"] {
+      --bg-page: #F6F3FD;
+      --bg-paper: #FCFAFF;
+      --bg-subtle: #F5F0FF;
+      --bar-primary: #C4B5FD;
+      --bar-secondary: #DDD6FE;
+      --bar-text: #FFFFFF;
+      --text-main: #4B4263;
+      --text-muted: #9489B3;
+      --border-soft: #EAE4FA;
+      --border-line: #E3DBF7;
+      --accent: #A78BFA;
+      --accent-soft: #F3EEFF;
+      --ring-track: #ECE6FC;
+      --shadow-paper: 0 12px 35px -8px rgba(152, 132, 212, 0.22);
+    }
+
+    [data-theme="butter"] {
+      --bg-page: #FDF9ED;
+      --bg-paper: #FFFDF7;
+      --bg-subtle: #FFF9E6;
+      --bar-primary: #F3CB72;
+      --bar-secondary: #FBE3A4;
+      --bar-text: #6B572B;
+      --text-main: #5C513A;
+      --text-muted: #A69676;
+      --border-soft: #F5EBD0;
+      --border-line: #EFE2BF;
+      --accent: #E5B44D;
+      --accent-soft: #FEF6DC;
+      --ring-track: #F7EED4;
+      --shadow-paper: 0 12px 35px -8px rgba(212, 182, 110, 0.22);
+    }
+
+    [data-theme="sky"] {
+      --bg-page: #F2F8FD;
+      --bg-paper: #F9FCFF;
+      --bg-subtle: #EFF7FF;
+      --bar-primary: #93C5FD;
+      --bar-secondary: #BFDBFE;
+      --bar-text: #FFFFFF;
+      --text-main: #3D5066;
+      --text-muted: #829BB8;
+      --border-soft: #DFEEFA;
+      --border-line: #D5E7F7;
+      --accent: #60A5FA;
+      --accent-soft: #EAF4FF;
+      --ring-track: #E3F0FC;
+      --shadow-paper: 0 12px 35px -8px rgba(118, 169, 224, 0.22);
+    }
+
+    /* Base Typography & Smooth Transitions */
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-dday {
+      font-family: 'Outfit', 'Jua', sans-serif;
+    }
+
+    .font-cute {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+
+    .paper-card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .header-bar {
+      background-color: var(--bar-primary);
+      color: var(--bar-text);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Pastel Highlighter Tints for Timetable & Tags */
+    .hl-none { background-color: transparent; }
+    .hl-pink { background-color: #FFE4E6; }
+    .hl-lavender { background-color: #EDE9FE; }
+    .hl-mint { background-color: #DCFCE7; }
+    .hl-yellow { background-color: #FEF3C7; }
+    .hl-sky { background-color: #E0F2FE; }
+
+    .dot-none { background-color: #FFFFFF; border: 1.5px dashed #D6C7C7; }
+    .dot-pink { background-color: #FDA4AF; }
+    .dot-lavender { background-color: #C4B5FD; }
+    .dot-mint { background-color: #86EFAC; }
+    .dot-yellow { background-color: #FDE047; }
+    .dot-sky { background-color: #7DD3FC; }
+
+    /* Custom Paper Checkbox */
+    .paper-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.8px solid var(--bar-primary);
+      background-color: var(--bg-paper);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+
+    .paper-checkbox:checked {
+      background-color: var(--bar-primary);
+      border-color: var(--bar-primary);
+      transform: scale(1.08);
+    }
+
+    .paper-checkbox:checked::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid var(--bar-text);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-line);
+      border-radius: 999px;
+    }
+
+    /* Micro-animations */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    .sticker-float {
+      animation: floatSticker 3.6s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-10">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 border"
+         style="background-color: var(--bg-paper); border-color: var(--bar-primary); color: var(--text-main);">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">저장되었습니다</span>
+    </div>
+  </div>
+
+  <!-- Top Utility Header -->
+  <header class="max-w-5xl mx-auto px-4 pt-4 pb-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-sm"
+           style="background-color: var(--bar-primary); color: var(--bar-text);">
+        <span id="brand-icon">🍑</span>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">데일리 스터디 플래너</h1>
+        <p class="text-[11px]" style="color: var(--text-muted);">매일 차곡차곡 쌓이는 나의 합격 기록</p>
+      </div>
+    </div>
+
+    <!-- Right Controls: Theme Switcher + Desktop Quick Actions -->
+    <div class="flex items-center gap-2">
+      <!-- 4 Pastel Theme Switcher -->
+      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border shadow-sm"
+           style="background-color: var(--bg-paper); border-color: var(--border-soft);"
+           title="파스텔 테마 변경">
+        <button onclick="setTheme('peach')" data-theme-btn="peach"
+                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ring-offset-2"
+                style="background-color: #F4A6A6;" title="피치 밀크"></button>
+        <button onclick="setTheme('lavender')" data-theme-btn="lavender"
+                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ring-offset-2"
+                style="background-color: #C4B5FD;" title="라벤더 젤리"></button>
+        <button onclick="setTheme('butter')" data-theme-btn="butter"
+                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ring-offset-2"
+                style="background-color: #F3CB72;" title="버터 크림"></button>
+        <button onclick="setTheme('sky')" data-theme-btn="sky"
+                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ring-offset-2"
+                style="background-color: #93C5FD;" title="스카이 솜사탕"></button>
+      </div>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden md:flex items-center gap-1.5">
+        <button onclick="openModal('timer-modal')"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition hover:opacity-90"
+                style="background-color: var(--bg-paper); border-color: var(--border-soft); color: var(--text-main);">
+          <span>⏱️</span> 집중 타이머
+        </button>
+        <button onclick="openStatsModal()"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition hover:opacity-90"
+                style="background-color: var(--bg-paper); border-color: var(--border-soft); color: var(--text-main);">
+          <span>📊</span> 기록 통계
+        </button>
+      </div>
+
+      <!-- Settings Button -->
+      <button onclick="openModal('settings-modal')"
+              class="w-9 h-9 rounded-full flex items-center justify-center border transition hover:opacity-80"
+              style="background-color: var(--bg-paper); border-color: var(--border-soft); color: var(--text-main);"
+              title="설정 및 백업">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Planner Paper Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-4">
+    <div class="paper-card rounded-3xl p-4 sm:p-6 md:p-7">
+      <!-- Desktop 2-Column Grid / Mobile Tabbed Sections -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7">
+
+        <!-- =========================================
+             LEFT COLUMN: 06:00 - 24:00 TIMETABLE
+             ========================================= -->
+        <section id="panel-timetable" class="md:col-span-6 flex flex-col">
+          <!-- Timetable Header Bar (Paper Planner Style) -->
+          <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-dday font-bold tracking-wide text-sm sm:text-base">Timetable</span>
+              <span class="text-[11px] opacity-90 font-medium hidden sm:inline">06:00 ~ 24:00</span>
+            </div>
+            <!-- 30-min Split Toggle -->
+            <button onclick="toggleHalfHourMode()" id="btn-half-hour"
+                    class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition"
+                    style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">
+              30분 분할: OFF
+            </button>
+          </div>
+
+          <!-- Timetable Rows Container -->
+          <div id="timetable-list" class="flex flex-col border-t" style="border-color: var(--border-line);">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- =========================================
+             RIGHT COLUMN: TODAY IS + D-DAY + TO-DO
+             ========================================= -->
+        <section id="panel-todo" class="md:col-span-6 flex flex-col gap-5">
+          <!-- Today Is Header Bar -->
+          <div>
+            <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between mb-3">
+              <span class="font-dday font-bold tracking-wide text-sm sm:text-base">Today is</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeDate(-1)" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-white/25 transition" title="이전 날">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <label class="relative cursor-pointer flex items-center">
+                  <span id="display-date" class="text-xs sm:text-sm font-semibold px-1.5 py-0.5 rounded hover:bg-white/20 transition">2026. 12. 23 (수)</span>
+                  <input type="date" id="date-picker" onchange="jumpToDate(this.value)" class="absolute inset-0 opacity-0 cursor-pointer" />
+                </label>
+                <button onclick="changeDate(1)" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-white/25 transition" title="다음 날">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="goToday()" class="ml-1 text-[11px] font-bold px-2 py-0.5 rounded-full transition hover:opacity-90"
+                        style="background-color: rgba(255,255,255,0.3);">
+                  오늘
+                </button>
+              </div>
+            </div>
+
+            <!-- D-Day + Interactive Sticker + Achievement Ring Card -->
+            <div class="rounded-2xl p-4 border flex items-center justify-between gap-3"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <!-- Left: Editable D-Day -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <button onclick="openDdayModal()" class="text-xs font-semibold truncate hover:underline flex items-center gap-1" style="color: var(--text-muted);">
+                    <span id="dday-title">목표 시험을 설정해 보세요</span>
+                    <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  </button>
+                  <button id="btn-cycle-dday" onclick="cycleDday()" class="hidden text-[10px] px-1.5 py-0.5 rounded-full border"
+                          style="border-color: var(--border-line); color: var(--text-muted);" title="다른 시험 보기">↻</button>
+                </div>
+                <button onclick="openDdayModal()" class="text-left group">
+                  <div id="dday-number" class="font-dday text-4xl sm:text-5xl font-extrabold tracking-tight leading-none transition-transform group-hover:scale-[1.02]"
+                       style="color: var(--bar-primary);">
+                    D-30
+                  </div>
+                </button>
+
+                <!-- Cute Interactive Sticker Badge -->
+                <div class="mt-2.5 flex items-center gap-2">
+                  <button onclick="toggleStickerPicker()" id="current-sticker-btn"
+                          class="sticker-float w-9 h-9 rounded-2xl flex items-center justify-center text-xl shadow-sm border transition hover:scale-110"
+                          style="background-color: var(--bg-paper); border-color: var(--border-soft);"
+                          title="오늘의 기분 스티커 바꾸기">
+                    🍭
+                  </button>
+                  <span class="text-[11px]" style="color: var(--text-muted);">오늘의 스티커</span>
+                </div>
+
+                <!-- Inline Sticker Picker Popover -->
+                <div id="sticker-picker" class="hidden mt-2 p-2 rounded-xl border flex flex-wrap gap-1.5 animate-pop"
+                     style="background-color: var(--bg-paper); border-color: var(--border-soft);">
+                  <!-- Stickers rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Right: Daily Achievement Ring & Study Time -->
+              <div class="flex flex-col items-center shrink-0">
+                <div class="relative w-20 h-20 flex items-center justify-center">
+                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="var(--ring-track)" stroke-width="7" />
+                    <circle id="progress-ring" cx="40" cy="40" r="32" fill="none" stroke="var(--bar-primary)"
+                            stroke-width="7" stroke-linecap="round"
+                            stroke-dasharray="201.06" stroke-dashoffset="201.06"
+                            style="transition: stroke-dashoffset 0.5s ease;" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="progress-percent" class="font-dday text-base font-bold leading-none">0%</span>
+                    <span class="text-[9px] mt-0.5" style="color: var(--text-muted);">달성률</span>
+                  </div>
+                </div>
+                <div class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold flex items-center gap-1"
+                     style="background-color: var(--bg-paper); color: var(--text-main); border: 1px solid var(--border-soft);">
+                  <span>⏱️</span>
+                  <span id="today-study-time" class="font-dday">00h 00m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- To-do List Section -->
+          <div class="flex-1 flex flex-col">
+            <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between mb-3">
+              <span class="font-dday font-bold tracking-wide text-sm sm:text-base">To do</span>
+              <button onclick="carryOverTodos()"
+                      class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition hover:opacity-90 flex items-center gap-1"
+                      style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);"
+                      title="완료하지 못한 할 일을 내일로 복사합니다">
+                <span>미완료 내일로</span> →
+              </button>
+            </div>
+
+            <!-- Quick Add To-do Form -->
+            <form onsubmit="addTodo(event)" class="mb-3">
+              <div class="flex items-center gap-2 p-1.5 rounded-2xl border"
+                   style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+                <input type="text" id="todo-input" placeholder="오늘 꼭 끝낼 공부 목표를 적어보세요..."
+                       class="flex-1 bg-transparent px-2.5 py-1.5 text-sm focus:outline-none"
+                       style="color: var(--text-main);" autocomplete="off" />
+                <button type="button" id="todo-priority-btn" onclick="toggleNewTodoPriority()"
+                        class="w-7 h-7 rounded-xl flex items-center justify-center text-sm transition opacity-40 hover:opacity-100"
+                        title="중요 표시">⭐</button>
+                <button type="submit"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition hover:opacity-90 shrink-0"
+                        style="background-color: var(--bar-primary); color: var(--bar-text);">
+                  추가
+                </button>
+              </div>
+              <!-- Pastel Color Tag Selector for New Todo -->
+              <div class="flex items-center gap-2 mt-2 px-1">
+                <span class="text-[11px]" style="color: var(--text-muted);">과목 색상:</span>
+                <div class="flex items-center gap-1.5" id="new-todo-colors">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </form>
+
+            <!-- To-do Items List -->
+            <div id="todo-list" class="flex-1 flex flex-col divide-y min-h-[220px]"
+                 style="border-color: var(--border-line);">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- 1-Line Daily Reflection Memo -->
+            <div class="mt-5 pt-3 border-t" style="border-color: var(--border-soft);">
+              <label class="text-xs font-semibold flex items-center gap-1.5 mb-1.5" style="color: var(--text-muted);">
+                <span>✍️</span> 오늘의 한 줄 기록
+              </label>
+              <input type="text" id="daily-memo" oninput="saveDailyMemo(this.value)"
+                     placeholder="오늘 공부하면서 느낀 점이나 내일의 다짐을 남겨보세요"
+                     class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border focus:outline-none transition"
+                     style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================
+             MOBILE-ONLY INLINE TIMER PANEL
+             ========================================= -->
+        <section id="panel-timer-mobile" class="hidden md:hidden flex-col items-center py-4">
+          <div id="mobile-timer-mount" class="w-full"></div>
+        </section>
+
+        <!-- =========================================
+             MOBILE-ONLY INLINE STATS PANEL
+             ========================================= -->
+        <section id="panel-stats-mobile" class="hidden md:hidden flex-col py-2">
+          <div id="mobile-stats-mount" class="w-full"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-2 py-1.5 backdrop-blur-md"
+       style="background-color: rgba(255, 251, 249, 0.92); border-color: var(--border-soft);">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-1">
+      <button onclick="switchMobileTab('timetable')" data-mobile-tab="timetable"
+              class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none mb-0.5">🕒</span>
+        <span class="text-[11px] font-semibold">타임테이블</span>
+      </button>
+      <button onclick="switchMobileTab('todo')" data-mobile-tab="todo"
+              class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none mb-0.5">✅</span>
+        <span class="text-[11px] font-semibold">투두</span>
+      </button>
+      <button onclick="switchMobileTab('timer')" data-mobile-tab="timer"
+              class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none mb-0.5">⏱️</span>
+        <span class="text-[11px] font-semibold">집중타이머</span>
+      </button>
+      <button onclick="switchMobileTab('stats')" data-mobile-tab="stats"
+              class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none mb-0.5">📊</span>
+        <span class="text-[11px] font-semibold">기록통계</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       MODAL: D-DAY MANAGER
+       ========================================= -->
+  <div id="dday-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-bold flex items-center gap-1.5">🎯 D-Day 시험 관리</h2>
+        <button onclick="closeModal('dday-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+
+      <!-- Existing D-Days -->
+      <div id="dday-list" class="space-y-2 mb-4 max-h-44 overflow-y-auto"></div>
+
+      <!-- Add New D-Day -->
+      <form onsubmit="addDday(event)" class="p-3.5 rounded-2xl border space-y-2.5"
+            style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+        <div class="text-xs font-semibold" style="color: var(--text-muted);">새 시험 추가</div>
+        <input type="text" id="new-dday-title" placeholder="시험 이름 (예: 수능, 중간고사, 토익)" required
+               class="w-full px-3 py-2 rounded-xl text-sm border bg-white/80 focus:outline-none"
+               style="border-color: var(--border-soft);" />
+        <div class="flex items-center gap-2">
+          <input type="date" id="new-dday-date" required
+                 class="flex-1 px-3 py-2 rounded-xl text-sm border bg-white/80 focus:outline-none"
+                 style="border-color: var(--border-soft);" />
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold transition hover:opacity-90"
+                  style="background-color: var(--bar-primary); color: var(--bar-text);">
+            추가하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: SCHEDULE TO-DO TO TIMETABLE
+       ========================================= -->
+  <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-base font-bold">🕒 시간표에 넣기</h2>
+        <button onclick="closeModal('schedule-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+      <p id="schedule-task-preview" class="text-xs mb-3 px-3 py-2 rounded-xl truncate font-medium"
+         style="background-color: var(--bg-subtle); color: var(--text-main);"></p>
+      <div id="schedule-hour-grid" class="grid grid-cols-4 gap-1.5 max-h-64 overflow-y-auto">
+        <!-- Hours 06:00 - 24:00 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: FOCUS TIMER (Desktop)
+       ========================================= -->
+  <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold flex items-center gap-1.5">⏱️ 집중 타이머</h2>
+        <button onclick="closeModal('timer-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+      <div id="desktop-timer-mount"></div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: STATS & STREAK (Desktop)
+       ========================================= -->
+  <div id="stats-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold flex items-center gap-1.5">📊 나의 공부 기록</h2>
+        <button onclick="closeModal('stats-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+      <div id="desktop-stats-mount"></div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: SETTINGS & BACKUP
+       ========================================= -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-bold flex items-center gap-1.5">⚙️ 설정 및 데이터 관리</h2>
+        <button onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="exportData()"
+                class="w-full py-2.5 px-4 rounded-2xl text-sm font-semibold border flex items-center justify-between hover:opacity-85 transition"
+                style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <span>💾 데이터 백업 (JSON 저장)</span>
+          <span class="text-xs" style="color: var(--text-muted);">내보내기</span>
+        </button>
+
+        <label class="w-full py-2.5 px-4 rounded-2xl text-sm font-semibold border flex items-center justify-between hover:opacity-85 transition cursor-pointer"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <span>📂 데이터 복원 (JSON 불러오기)</span>
+          <span class="text-xs" style="color: var(--text-muted);">가져오기</span>
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+        </label>
+
+        <div class="pt-2 border-t" style="border-color: var(--border-soft);">
+          <button onclick="openResetConfirm()"
+                  class="w-full py-2.5 px-4 rounded-2xl text-sm font-semibold text-rose-500 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+            🗑️ 오늘 플래너 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: CUSTOM CONFIRMATION (No window.confirm)
+       ========================================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] bg-black/35 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-xs rounded-3xl p-5 text-center animate-pop">
+      <div class="text-3xl mb-2">🧹</div>
+      <h3 class="text-base font-bold mb-1">오늘 기록을 초기화할까요?</h3>
+      <p class="text-xs mb-4" style="color: var(--text-muted);">선택한 날짜의 타임테이블과 투두 목록이 모두 비워집니다.</p>
+      <div class="flex gap-2">
+        <button onclick="closeModal('confirm-modal')" class="flex-1 py-2 rounded-xl text-xs font-semibold border"
+                style="border-color: var(--border-soft);">취소</button>
+        <button onclick="confirmResetToday()" class="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-rose-400 hover:bg-rose-500 transition">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       APPLICATION SCRIPT
+       ========================================= -->
+  <script>
+    /* -----------------------------------------
+       Constants & State
+       ----------------------------------------- */
+    const STORAGE_KEY = 'pastel_study_planner_v1';
+    const HOURS = Array.from({ length: 19 }, (_, i) => i + 6); // 06 to 24
+    const STICKERS = ['🍑', '🍭', '🌷', '🍓', '🧸', '✨', '🎀', '☕'];
+    const COLORS = [
+      { id: 'none', label: '없음', dot: 'dot-none', hl: 'hl-none' },
+      { id: 'pink', label: '핑크', dot: 'dot-pink', hl: 'hl-pink' },
+      { id: 'lavender', label: '라벤더', dot: 'dot-lavender', hl: 'hl-lavender' },
+      { id: 'mint', label: '민트', dot: 'dot-mint', hl: 'hl-mint' },
+      { id: 'yellow', label: '옐로우', dot: 'dot-yellow', hl: 'hl-yellow' },
+      { id: 'sky', label: '스카이', dot: 'dot-sky', hl: 'hl-sky' }
+    ];
+    const THEME_ICONS = { peach: '🍑', lavender: '🍇', butter: '🧈', sky: '☁️' };
+
+    let appData = loadAppData();
+    let currentDate = getTodayStr();
+    let newTodoColor = 'pink';
+    let newTodoPriority = false;
+    let halfHourMode = false;
+    let activeMobileTab = 'timetable';
+    let schedulingTodoId = null;
+
+    // Timer State
+    let timerState = {
+      mode: 'pomo25', // 'pomo25' | 'pomo50' | 'stopwatch'
+      seconds: 25 * 60,
+      elapsed: 0,
+      running: false,
+      intervalId: null,
+      linkedHour: null,
+      linkedLabel: ''
+    };
+
+    /* -----------------------------------------
+       Storage Helpers
+       ----------------------------------------- */
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to load planner data', e);
+      }
+      // Default initial data with a sample D-Day 30 days ahead
+      const sampleDate = new Date();
+      sampleDate.setDate(sampleDate.getDate() + 30);
+      const sampleStr = `${sampleDate.getFullYear()}-${String(sampleDate.getMonth() + 1).padStart(2, '0')}-${String(sampleDate.getDate()).padStart(2, '0')}`;
+      return {
+        theme: 'peach',
+        ddays: [{ id: Date.now(), title: '목표 시험 D-Day', date: sampleStr }],
+        activeDdayIndex: 0,
+        days: {}
+      };
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.error('Failed to save planner data', e);
+      }
+    }
+
+    function getDayData(dateStr) {
+      if (!appData.days[dateStr]) {
+        appData.days[dateStr] = {
+          timetable: {},
+          todos: [],
+          sticker: '🍭',
+          memo: '',
+          studyMinutes: 0
+        };
+      }
+      return appData.days[dateStr];
+    }
+
+    /* -----------------------------------------
+       Theme Management
+       ----------------------------------------- */
+    function setTheme(themeName) {
+      appData.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.getElementById('brand-icon').textContent = THEME_ICONS[themeName] || '🍑';
+
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === themeName;
+        btn.style.boxShadow = active ? '0 0 0 2px var(--bg-paper), 0 0 0 4px var(--text-main)' : 'none';
+      });
+      saveAppData();
+    }
+
+    /* -----------------------------------------
+       Date Navigation
+       ----------------------------------------- */
+    function formatKoreanDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${y}. ${String(m).padStart(2, '0')}. ${String(d).padStart(2, '0')} (${weekdays[dt.getDay()]})`;
+    }
+
+    function changeDate(delta) {
+      const [y, m, d] = currentDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      currentDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      renderAll();
+    }
+
+    function jumpToDate(val) {
+      if (!val) return;
+      currentDate = val;
+      renderAll();
+    }
+
+    function goToday() {
+      currentDate = getTodayStr();
+      renderAll();
+      showToast('오늘 날짜로 이동했어요', '📅');
+    }
+
+    /* -----------------------------------------
+       D-Day Logic
+       ----------------------------------------- */
+    function calcDday(targetDateStr) {
+      const today = new Date(getTodayStr() + 'T00:00:00');
+      const target = new Date(targetDateStr + 'T00:00:00');
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return 'D-DAY';
+      if (diff > 0) return `D-${diff}`;
+      return `D+${Math.abs(diff)}`;
+    }
+
+    function renderDday() {
+      const titleEl = document.getElementById('dday-title');
+      const numEl = document.getElementById('dday-number');
+      const cycleBtn = document.getElementById('btn-cycle-dday');
+
+      if (!appData.ddays || appData.ddays.length === 0) {
+        titleEl.textContent = '목표 시험을 추가해 보세요';
+        numEl.textContent = 'D-';
+        cycleBtn.classList.add('hidden');
+        return;
+      }
+
+      if (appData.activeDdayIndex >= appData.ddays.length) appData.activeDdayIndex = 0;
+      const active = appData.ddays[appData.activeDdayIndex];
+      titleEl.textContent = active.title;
+      numEl.textContent = calcDday(active.date);
+
+      if (appData.ddays.length > 1) {
+        cycleBtn.classList.remove('hidden');
+      } else {
+        cycleBtn.classList.add('hidden');
+      }
+    }
+
+    function cycleDday() {
+      if (!appData.ddays.length) return;
+      appData.activeDdayIndex = (appData.activeDdayIndex + 1) % appData.ddays.length;
+      saveAppData();
+      renderDday();
+    }
+
+    function openDdayModal() {
+      renderDdayModalList();
+      openModal('dday-modal');
+    }
+
+    function renderDdayModalList() {
+      const list = document.getElementById('dday-list');
+      if (!appData.ddays.length) {
+        list.innerHTML = `<div class="text-center text-xs py-4" style="color: var(--text-muted);">등록된 D-Day가 없습니다.</div>`;
+        return;
+      }
+      list.innerHTML = appData.ddays.map((item, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-2xl border transition cursor-pointer"
+             style="background-color: ${idx === appData.activeDdayIndex ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${idx === appData.activeDdayIndex ? 'var(--bar-primary)' : 'var(--border-soft)'};"
+             onclick="selectDday(${idx})">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${escapeHtml(item.title)}</div>
+            <div class="text-[11px]" style="color: var(--text-muted);">${item.date}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-dday font-bold text-sm" style="color: var(--accent);">${calcDday(item.date)}</span>
+            <button onclick="event.stopPropagation(); deleteDday(${item.id})"
+                    class="w-6 h-6 rounded-full text-xs hover:bg-rose-100 text-rose-400 flex items-center justify-center">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectDday(idx) {
+      appData.activeDdayIndex = idx;
+      saveAppData();
+      renderDday();
+      renderDdayModalList();
+    }
+
+    function addDday(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('new-dday-title');
+      const dateInput = document.getElementById('new-dday-date');
+      const title = titleInput.value.trim();
+      const date = dateInput.value;
+      if (!title || !date) return;
+
+      appData.ddays.push({ id: Date.now(), title, date });
+      appData.activeDdayIndex = appData.ddays.length - 1;
+      saveAppData();
+      titleInput.value = '';
+      renderDday();
+      renderDdayModalList();
+      showToast('새 D-Day가 등록되었어요', '🎯');
+    }
+
+    function deleteDday(id) {
+      appData.ddays = appData.ddays.filter(d => d.id !== id);
+      appData.activeDdayIndex = 0;
+      saveAppData();
+      renderDday();
+      renderDdayModalList();
+    }
+
+    /* -----------------------------------------
+       Interactive Sticker Picker
+       ----------------------------------------- */
+    function renderSticker() {
+      const day = getDayData(currentDate);
+      document.getElementById('current-sticker-btn').textContent = day.sticker || '🍭';
+      const picker = document.getElementById('sticker-picker');
+      picker.innerHTML = STICKERS.map(s => `
+        <button onclick="selectSticker('${s}')"
+                class="w-8 h-8 rounded-xl text-lg flex items-center justify-center hover:scale-110 transition ${day.sticker === s ? 'ring-2' : ''}"
+                style="background-color: var(--bg-subtle); --tw-ring-color: var(--bar-primary);">${s}</button>
+      `).join('');
+    }
+
+    function toggleStickerPicker() {
+      document.getElementById('sticker-picker').classList.toggle('hidden');
+    }
+
+    function selectSticker(s) {
+      const day = getDayData(currentDate);
+      day.sticker = s;
+      saveAppData();
+      renderSticker();
+      document.getElementById('sticker-picker').classList.add('hidden');
+    }
+
+    /* -----------------------------------------
+       Timetable (06:00 - 24:00)
+       ----------------------------------------- */
+    function toggleHalfHourMode() {
+      halfHourMode = !halfHourMode;
+      const btn = document.getElementById('btn-half-hour');
+      btn.textContent = `30분 분할: ${halfHourMode ? 'ON' : 'OFF'}`;
+      renderTimetable();
+    }
+
+    function renderTimetable() {
+      const day = getDayData(currentDate);
+      const container = document.getElementById('timetable-list');
+
+      container.innerHTML = HOURS.map(h => {
+        const key = `${String(h).padStart(2, '0')}:00`;
+        const entry = day.timetable[key] || { text: '', text30: '', color: 'none', done: false };
+        const colorObj = COLORS.find(c => c.id === entry.color) || COLORS[0];
+
+        return `
+          <div class="group flex items-stretch border-b transition-colors ${colorObj.hl}"
+               style="border-color: var(--border-line);">
+            <!-- Hour Label -->
+            <div class="w-14 sm:w-16 shrink-0 py-2 pr-2 text-right font-dday text-xs sm:text-[13px] font-semibold border-r flex items-center justify-end select-none"
+                 style="border-color: var(--border-line); color: var(--text-muted);">
+              ${key}
+            </div>
+
+            <!-- Content Input Area -->
+            <div class="flex-1 min-w-0 flex flex-col justify-center px-2.5 py-1">
+              <div class="flex items-center gap-2">
+                <input type="text"
+                       value="${escapeAttr(entry.text || '')}"
+                       oninput="updateTimetableText('${key}', 'text', this.value)"
+                       placeholder=""
+                       class="w-full bg-transparent text-xs sm:text-sm focus:outline-none py-0.5 ${entry.done ? 'line-through opacity-55' : ''}"
+                       style="color: var(--text-main);" />
+              </div>
+              ${halfHourMode ? `
+                <div class="flex items-center gap-1.5 mt-0.5 pt-0.5 border-t border-dashed" style="border-color: var(--border-line);">
+                  <span class="text-[10px] font-dday shrink-0" style="color: var(--text-muted);">:30</span>
+                  <input type="text"
+                         value="${escapeAttr(entry.text30 || '')}"
+                         oninput="updateTimetableText('${key}', 'text30', this.value)"
+                         placeholder="30분 계획"
+                         class="w-full bg-transparent text-[11px] sm:text-xs focus:outline-none ${entry.done ? 'line-through opacity-55' : ''}"
+                         style="color: var(--text-main);" />
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right Mini Controls: Color Dot, Timer, Check -->
+            <div class="flex items-center gap-1 pr-1.5 shrink-0">
+              <!-- Cycle Highlighter Color Dot -->
+              <button onclick="cycleTimetableColor('${key}')"
+                      class="w-4 h-4 rounded-full transition-transform hover:scale-125 ${colorObj.dot}"
+                      title="형광펜 색상 변경 (${colorObj.label})"></button>
+
+              <!-- Quick Start Timer -->
+              <button onclick="startTimerForHour('${key}')"
+                      class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] opacity-40 group-hover:opacity-100 hover:bg-black/5 transition"
+                      title="이 시간 집중 타이머 시작">▶</button>
+
+              <!-- Done Checkbox -->
+              <input type="checkbox" ${entry.done ? 'checked' : ''}
+                     onchange="toggleTimetableDone('${key}', this.checked)"
+                     class="paper-checkbox" title="완료 체크" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateTimetableText(key, field, value) {
+      const day = getDayData(currentDate);
+      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
+      day.timetable[key][field] = value;
+      saveAppData();
+    }
+
+    function cycleTimetableColor(key) {
+      const day = getDayData(currentDate);
+      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
+      const idx = COLORS.findIndex(c => c.id === day.timetable[key].color);
+      day.timetable[key].color = COLORS[(idx + 1) % COLORS.length].id;
+      saveAppData();
+      renderTimetable();
+    }
+
+    function toggleTimetableDone(key, checked) {
+      const day = getDayData(currentDate);
+      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none', done: false };
+      day.timetable[key].done = checked;
+      saveAppData();
+      renderTimetable();
+    }
+
+    /* -----------------------------------------
+       To-Do List
+       ----------------------------------------- */
+    function renderNewTodoColors() {
+      const container = document.getElementById('new-todo-colors');
+      container.innerHTML = COLORS.filter(c => c.id !== 'none').map(c => `
+        <button type="button" onclick="selectNewTodoColor('${c.id}')"
+                class="w-4 h-4 rounded-full transition-transform hover:scale-125 ${c.dot}"
+                style="${newTodoColor === c.id ? 'box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 3.5px var(--text-main);' : ''}"
+                title="${c.label}"></button>
+      `).join('');
+    }
+
+    function selectNewTodoColor(colorId) {
+      newTodoColor = colorId;
+      renderNewTodoColors();
+    }
+
+    function toggleNewTodoPriority() {
+      newTodoPriority = !newTodoPriority;
+      const btn = document.getElementById('todo-priority-btn');
+      btn.style.opacity = newTodoPriority ? '1' : '0.4';
+      btn.style.transform = newTodoPriority ? 'scale(1.15)' : 'scale(1)';
+    }
+
+    function addTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const day = getDayData(currentDate);
+      day.todos.push({
+        id: Date.now(),
+        text,
+        color: newTodoColor,
+        priority: newTodoPriority,
+        done: false
+      });
+
+      input.value = '';
+      newTodoPriority = false;
+      const btn = document.getElementById('todo-priority-btn');
+      btn.style.opacity = '0.4';
+      btn.style.transform = 'scale(1)';
+
+      saveAppData();
+      renderTodos();
+      updateProgressRing();
+    }
+
+    function renderTodos() {
+      const day = getDayData(currentDate);
+      const list = document.getElementById('todo-list');
+
+      if (!day.todos.length) {
+        list.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center py-10 text-center">
+            <div class="text-3xl mb-2 opacity-75">📝</div>
+            <p class="text-xs font-medium" style="color: var(--text-muted);">오늘의 공부 할 일을 추가해 보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort: unfinished first, priority first
+      const sorted = [...day.todos].sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        if (a.priority !== b.priority) return a.priority ? -1 : 1;
+        return a.id - b.id;
+      });
+
+      list.innerHTML = sorted.map(todo => {
+        const colorObj = COLORS.find(c => c.id === todo.color) || COLORS[1];
+        return `
+          <div class="group flex items-center gap-2.5 py-2.5 px-1 transition hover:bg-black/[0.015]">
+            <input type="checkbox" ${todo.done ? 'checked' : ''}
+                   onchange="toggleTodo(${todo.id}, this.checked)"
+                   class="paper-checkbox" />
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 ${colorObj.dot}"></span>
+            <span class="flex-1 text-xs sm:text-sm break-all ${todo.done ? 'line-through opacity-50' : ''}">
+              ${todo.priority ? '<span class="mr-1">⭐</span>' : ''}${escapeHtml(todo.text)}
+            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openScheduleModal(${todo.id})"
+                      class="px-2 py-1 rounded-lg text-[10px] font-semibold border transition hover:opacity-80"
+                      style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);"
+                      title="시간표에 넣기">
+                🕒 넣기
+              </button>
+              <button onclick="deleteTodo(${todo.id})"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center text-xs opacity-40 hover:opacity-100 hover:text-rose-500 transition"
+                      title="삭제">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTodo(id, checked) {
+      const day = getDayData(currentDate);
+      const todo = day.todos.find(t => t.id === id);
+      if (!todo) return;
+      todo.done = checked;
+      saveAppData();
+      renderTodos();
+      const pct = updateProgressRing();
+      if (checked && pct === 100 && day.todos.length > 0) {
+        launchConfetti();
+        showToast('오늘의 투두를 100% 달성했어요! 대단해요 🎉', '🎊');
+      }
+    }
+
+    function deleteTodo(id) {
+      const day = getDayData(currentDate);
+      day.todos = day.todos.filter(t => t.id !== id);
+      saveAppData();
+      renderTodos();
+      updateProgressRing();
+    }
+
+    function carryOverTodos() {
+      const day = getDayData(currentDate);
+      const unfinished = day.todos.filter(t => !t.done);
+      if (!unfinished.length) {
+        showToast('넘길 미완료 항목이 없어요!', '✨');
+        return;
+      }
+      const [y, m, d] = currentDate.split('-').map(Number);
+      const nextDt = new Date(y, m - 1, d + 1);
+      const nextStr = `${nextDt.getFullYear()}-${String(nextDt.getMonth() + 1).padStart(2, '0')}-${String(nextDt.getDate()).padStart(2, '0')}`;
+      const nextDay = getDayData(nextStr);
+
+      let added = 0;
+      unfinished.forEach(item => {
+        const exists = nextDay.todos.some(t => t.text === item.text && !t.done);
+        if (!exists) {
+          nextDay.todos.push({ ...item, id: Date.now() + Math.random(), done: false });
+          added++;
+        }
+      });
+      saveAppData();
+      showToast(`미완료 ${added}개를 내일(${nextStr.slice(5)})로 넘겼어요!`, '➡️');
+    }
+
+    /* -----------------------------------------
+       Schedule To-Do into Timetable
+       ----------------------------------------- */
+    function openScheduleModal(todoId) {
+      const day = getDayData(currentDate);
+      const todo = day.todos.find(t => t.id === todoId);
+      if (!todo) return;
+      schedulingTodoId = todoId;
+      document.getElementById('schedule-task-preview').textContent = `📌 ${todo.text}`;
+
+      const grid = document.getElementById('schedule-hour-grid');
+      grid.innerHTML = HOURS.map(h => {
+        const key = `${String(h).padStart(2, '0')}:00`;
+        const hasExisting = day.timetable[key] && day.timetable[key].text;
+        return `
+          <button onclick="assignTodoToHour('${key}')"
+                  class="py-2 rounded-xl text-xs font-dday font-semibold border transition hover:scale-105"
+                  style="background-color: ${hasExisting ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: var(--border-soft);">
+            ${key}
+          </button>
+        `;
+      }).join('');
+
+      openModal('schedule-modal');
+    }
+
+    function assignTodoToHour(hourKey) {
+      const day = getDayData(currentDate);
+      const todo = day.todos.find(t => t.id === schedulingTodoId);
+      if (!todo) return;
+
+      const existing = day.timetable[hourKey] || { text: '', text30: '', color: 'none', done: false };
+      existing.text = existing.text ? `${existing.text}, ${todo.text}` : todo.text;
+      existing.color = todo.color || 'pink';
+      day.timetable[hourKey] = existing;
+
+      saveAppData();
+      renderTimetable();
+      closeModal('schedule-modal');
+      showToast(`${hourKey} 시간표에 넣었어요!`, '🕒');
+    }
+
+    /* -----------------------------------------
+       Daily Memo & Achievement Ring
+       ----------------------------------------- */
+    function saveDailyMemo(val) {
+      const day = getDayData(currentDate);
+      day.memo = val;
+      saveAppData();
+    }
+
+    function updateProgressRing() {
+      const day = getDayData(currentDate);
+      const total = day.todos.length;
+      const done = day.todos.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      const circumference = 2 * Math.PI * 32; // 201.06
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('progress-ring').style.strokeDashoffset = offset;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+
+      const mins = day.studyMinutes || 0;
+      const h = String(Math.floor(mins / 60)).padStart(2, '0');
+      const m = String(mins % 60).padStart(2, '0');
+      document.getElementById('today-study-time').textContent = `${h}h ${m}m`;
+
+      return pct;
+    }
+
+    /* -----------------------------------------
+       Focus Timer (Pomodoro & Stopwatch)
+       ----------------------------------------- */
+    function getTimerMarkup() {
+      const displaySec = timerState.mode === 'stopwatch' ? timerState.elapsed : timerState.seconds;
+      const mm = String(Math.floor(displaySec / 60)).padStart(2, '0');
+      const ss = String(displaySec % 60).padStart(2, '0');
+
+      return `
+        <div class="flex flex-col items-center">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 w-full p-1 rounded-2xl mb-5 border"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <button onclick="setTimerMode('pomo25')" class="py-1.5 rounded-xl text-xs font-semibold transition"
+                    style="${timerState.mode === 'pomo25' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">25분 뽀모</button>
+            <button onclick="setTimerMode('pomo50')" class="py-1.5 rounded-xl text-xs font-semibold transition"
+                    style="${timerState.mode === 'pomo50' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">50분 집중</button>
+            <button onclick="setTimerMode('stopwatch')" class="py-1.5 rounded-xl text-xs font-semibold transition"
+                    style="${timerState.mode === 'stopwatch' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">스톱워치</button>
+          </div>
+
+          ${timerState.linkedHour ? `
+            <div class="mb-3 px-3 py-1 rounded-full text-xs font-medium"
+                 style="background-color: var(--accent-soft); color: var(--text-main);">
+              📌 ${timerState.linkedHour} ${escapeHtml(timerState.linkedLabel || '집중 공부')}
+            </div>
+          ` : ''}
+
+          <!-- Big Clock -->
+          <div class="w-48 h-48 rounded-full border-8 flex flex-col items-center justify-center mb-5 shadow-inner"
+               style="border-color: var(--ring-track); background-color: var(--bg-subtle);">
+            <span class="font-dday text-5xl font-extrabold tracking-tight" style="color: var(--text-main);">${mm}:${ss}</span>
+            <span class="text-[11px] mt-1 font-medium" style="color: var(--text-muted);">
+              ${timerState.running ? '열심히 집중 중 🔥' : '준비 완료'}
+            </span>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-2.5 w-full">
+            <button onclick="toggleTimer()"
+                    class="flex-1 py-2.5 rounded-2xl text-sm font-bold transition hover:opacity-90 shadow-sm"
+                    style="background-color: var(--bar-primary); color: var(--bar-text);">
+              ${timerState.running ? '일시정지' : '시작하기'}
+            </button>
+            <button onclick="resetTimer()"
+                    class="px-4 py-2.5 rounded-2xl text-sm font-semibold border transition hover:opacity-80"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              리셋
+            </button>
+          </div>
+
+          <button onclick="logTimerSession()"
+                  class="mt-3 w-full py-2 rounded-2xl text-xs font-semibold border transition hover:opacity-85"
+                  style="border-color: var(--bar-primary); color: var(--accent);">
+            ✨ 현재 집중 시간 오늘 기록에 저장하기
+          </button>
+        </div>
+      `;
+    }
+
+    function renderTimerUI() {
+      const markup = getTimerMarkup();
+      const desk = document.getElementById('desktop-timer-mount');
+      const mob = document.getElementById('mobile-timer-mount');
+      if (desk) desk.innerHTML = markup;
+      if (mob) mob.innerHTML = markup;
+    }
+
+    function setTimerMode(mode) {
+      pauseTimer();
+      timerState.mode = mode;
+      timerState.elapsed = 0;
+      timerState.seconds = mode === 'pomo25' ? 25 * 60 : mode === 'pomo50' ? 50 * 60 : 0;
+      renderTimerUI();
+    }
+
+    function startTimerForHour(hourKey) {
+      const day = getDayData(currentDate);
+      const entry = day.timetable[hourKey];
+      timerState.linkedHour = hourKey;
+      timerState.linkedLabel = entry && entry.text ? entry.text : '';
+      renderTimerUI();
+
+      if (window.innerWidth < 768) {
+        switchMobileTab('timer');
+      } else {
+        openModal('timer-modal');
+      }
+    }
+
+    function toggleTimer() {
+      if (timerState.running) {
+        pauseTimer();
+      } else {
+        timerState.running = true;
+        timerState.intervalId = setInterval(() => {
+          if (timerState.mode === 'stopwatch') {
+            timerState.elapsed++;
+          } else {
+            if (timerState.seconds > 0) {
+              timerState.seconds--;
+              timerState.elapsed++;
+            } else {
+              pauseTimer();
+              logTimerSession(true);
+              showToast('집중 타이머가 완료되었어요! 수고했어요 👏', '🎉');
+            }
+          }
+          renderTimerUI();
+        }, 1000);
+        renderTimerUI();
+      }
+    }
+
+    function pauseTimer() {
+      timerState.running = false;
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      renderTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerState.elapsed = 0;
+      timerState.seconds = timerState.mode === 'pomo25' ? 25 * 60 : timerState.mode === 'pomo50' ? 50 * 60 : 0;
+      renderTimerUI();
+    }
+
+    function logTimerSession(auto = false) {
+      const mins = Math.max(1, Math.round(timerState.elapsed / 60));
+      if (timerState.elapsed < 10 && !auto) {
+        showToast('10초 이상 집중한 뒤 저장해 주세요!', '⏱️');
+        return;
+      }
+      const day = getDayData(currentDate);
+      day.studyMinutes = (day.studyMinutes || 0) + mins;
+
+      // Also mark linked hour as lightly highlighted if empty
+      if (timerState.linkedHour) {
+        if (!day.timetable[timerState.linkedHour]) {
+          day.timetable[timerState.linkedHour] = { text: `집중 공부 (${mins}분)`, text30: '', color: 'pink', done: true };
+        }
+      }
+
+      saveAppData();
+      updateProgressRing();
+      renderTimetable();
+      resetTimer();
+      showToast(`${mins}분이 오늘 공부 시간에 추가되었어요!`, '🔥');
+    }
+
+    /* -----------------------------------------
+       Stats & Streak
+       ----------------------------------------- */
+    function calculateStreak() {
+      let streak = 0;
+      const today = new Date(getTodayStr() + 'T00:00:00');
+      for (let i = 0; i < 365; i++) {
+        const dt = new Date(today);
+        dt.setDate(dt.getDate() - i);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const d = appData.days[key];
+        const hasActivity = d && (
+          (d.studyMinutes || 0) > 0 ||
+          (d.todos && d.todos.some(t => t.done)) ||
+          (d.timetable && Object.values(d.timetable).some(v => v.text))
+        );
+        if (hasActivity) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function getStatsMarkup() {
+      const streak = calculateStreak();
+      const today = new Date(getTodayStr() + 'T00:00:00');
+      const weekData = [];
+      let maxMins = 60;
+
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(today);
+        dt.setDate(dt.getDate() - i);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const d = appData.days[key];
+        const mins = d ? (d.studyMinutes || 0) : 0;
+        if (mins > maxMins) maxMins = mins;
+        const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+        weekData.push({ label: weekdays[dt.getDay()], mins, isToday: i === 0 });
+      }
+
+      const totalWeekMins = weekData.reduce((acc, cur) => acc + cur.mins, 0);
+
+      return `
+        <div class="space-y-4">
+          <!-- Summary Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-xs font-medium mb-1" style="color: var(--text-muted);">연속 기록일</div>
+              <div class="font-dday text-3xl font-extrabold" style="color: var(--bar-primary);">${streak}일 🔥</div>
+            </div>
+            <div class="p-4 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+              <div class="text-xs font-medium mb-1" style="color: var(--text-muted);">최근 7일 공부</div>
+              <div class="font-dday text-3xl font-extrabold" style="color: var(--text-main);">
+                ${Math.floor(totalWeekMins / 60)}h ${totalWeekMins % 60}m
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Pastel Bar Chart -->
+          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-semibold mb-4" style="color: var(--text-muted);">주간 집중 시간 (분)</div>
+            <div class="flex items-end justify-between gap-2 h-36 pt-4">
+              ${weekData.map(item => {
+                const heightPct = Math.max(8, Math.round((item.mins / maxMins) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                    <span class="text-[10px] font-dday" style="color: var(--text-muted);">${item.mins > 0 ? item.mins : ''}</span>
+                    <div class="w-full max-w-[28px] rounded-t-xl transition-all duration-500"
+                         style="height: ${heightPct}%; background-color: ${item.isToday ? 'var(--bar-primary)' : 'var(--bar-secondary)'};"></div>
+                    <span class="text-[11px] font-semibold" style="color: ${item.isToday ? 'var(--text-main)' : 'var(--text-muted)'};">${item.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openStatsModal() {
+      document.getElementById('desktop-stats-mount').innerHTML = getStatsMarkup();
+      openModal('stats-modal');
+    }
+
+    /* -----------------------------------------
+       Mobile Tab Navigation
+       ----------------------------------------- */
+    function switchMobileTab(tab) {
+      activeMobileTab = tab;
+      const isMobile = window.innerWidth < 768;
+
+      const pTime = document.getElementById('panel-timetable');
+      const pTodo = document.getElementById('panel-todo');
+      const pTimer = document.getElementById('panel-timer-mobile');
+      const pStats = document.getElementById('panel-stats-mobile');
+
+      if (!isMobile) {
+        pTime.classList.remove('hidden');
+        pTodo.classList.remove('hidden');
+        pTimer.classList.add('hidden');
+        pStats.classList.add('hidden');
+        return;
+      }
+
+      pTime.classList.toggle('hidden', tab !== 'timetable');
+      pTodo.classList.toggle('hidden', tab !== 'todo');
+      pTimer.classList.toggle('hidden', tab !== 'timer');
+      pStats.classList.toggle('hidden', tab !== 'stats');
+
+      if (tab === 'timer') renderTimerUI();
+      if (tab === 'stats') document.getElementById('mobile-stats-mount').innerHTML = getStatsMarkup();
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mobile-tab') === tab;
+        btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'transparent';
+        btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+      });
+    }
+
+    window.addEventListener('resize', () => switchMobileTab(activeMobileTab));
+
+    /* -----------------------------------------
+       Settings: Export, Import, Reset
+       ----------------------------------------- */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pastel-study-planner-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('백업 파일이 저장되었어요!', '💾');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === 'object' && parsed.days) {
+            appData = parsed;
+            saveAppData();
+            setTheme(appData.theme || 'peach');
+            renderAll();
+            closeModal('settings-modal');
+            showToast('데이터를 성공적으로 복원했어요!', '📂');
+          } else {
+            showToast('올바른 백업 파일이 아니에요.', '⚠️');
+          }
+        } catch {
+          showToast('파일을 읽는 중 오류가 발생했어요.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirm() {
+      closeModal('settings-modal');
+      openModal('confirm-modal');
+    }
+
+    function confirmResetToday() {
+      appData.days[currentDate] = {
+        timetable: {},
+        todos: [],
+        sticker: '🍭',
+        memo: '',
+        studyMinutes: 0
+      };
+      saveAppData();
+      renderAll();
+      closeModal('confirm-modal');
+      showToast('오늘 플래너가 깔끔하게 초기화되었어요.', '🧹');
+    }
+
+    /* -----------------------------------------
+       Modals, Toast, Confetti & Utilities
+       ----------------------------------------- */
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'timer-modal') renderTimerUI();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, 6px)';
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, -8px)';
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    // Lightweight Pastel Confetti
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#F4A6A6', '#C4B5FD', '#FDE047', '#86EFAC', '#93C5FD'];
+      const particles = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 80,
+        r: 4 + Math.random() * 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.2
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.7);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    /* -----------------------------------------
+       Master Render & Init
+       ----------------------------------------- */
+    function renderAll() {
+      document.getElementById('display-date').textContent = formatKoreanDate(currentDate);
+      document.getElementById('date-picker').value = currentDate;
+
+      const day = getDayData(currentDate);
+      document.getElementById('daily-memo').value = day.memo || '';
+
+      renderDday();
+      renderSticker();
+      renderTimetable();
+      renderNewTodoColors();
+      renderTodos();
+      updateProgressRing();
+    }
+
+    window.onload = function () {
+      setTheme(appData.theme || 'peach');
+      renderAll();
+      renderTimerUI();
+      switchMobileTab('timetable');
+    };
+  </script>
+</body>
+</html>
