@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>My Peach Planner</title>
+  <!-- Mobile Home Screen / PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Peach Planner" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FFF6F4" id="meta-theme-color" />
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23FFF0EE'/%3E%3Cpath d='M64 36 C46 36 30 50 30 70 C30 92 48 106 64 112 C80 106 98 92 98 70 C98 50 82 36 64 36 Z' fill='%23FFA69E'/%3E%3Cpath d='M64 42 C56 54 58 76 64 96' stroke='%23E87A72' stroke-width='4' fill='none' stroke-linecap='round' opacity='0.5'/%3E%3Cellipse cx='46' cy='58' rx='8' ry='12' fill='%23FFD5CE' opacity='0.75'/%3E%3Cpath d='M64 38 C64 26 68 20 72 18' stroke='%239C6E58' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M66 28 C78 18 94 22 92 34 C82 40 70 36 66 28 Z' fill='%2394D3A2'/%3E%3Ccircle cx='50' cy='72' r='3.5' fill='%23594343'/%3E%3Ccircle cx='78' cy='72' r='3.5' fill='%23594343'/%3E%3Cellipse cx='42' cy='78' rx='5.5' ry='3' fill='%23FF7F8A' opacity='0.6'/%3E%3Cellipse cx='86' cy='78' rx='5.5' ry='3' fill='%23FF7F8A' opacity='0.6'/%3E%3Cpath d='M58 77 Q64 83 70 77' stroke='%23594343' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -101,6 +110,8 @@
     body {
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
+      background-image: radial-gradient(var(--border-soft) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
       color: var(--text-main);
       margin: 0;
       padding-top: env(safe-area-inset-top);
@@ -108,6 +119,58 @@
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+    }
+
+    /* Decorative Pastel Washi Tape */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      width: 68px;
+      height: 18px;
+      border-radius: 3px;
+      background-color: var(--bar-secondary);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.42) 0px,
+        rgba(255, 255, 255, 0.42) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      opacity: 0.85;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(150, 110, 110, 0.12);
+      z-index: 25;
+    }
+    .washi-left { left: 26px; transform: rotate(-4deg); }
+    .washi-right { right: 26px; transform: rotate(3.5deg); }
+
+    /* Live Current-Hour Pulse */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.55; }
+    }
+    .now-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      animation: softPulse 1.8s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    /* Celebratory Pastel Confetti */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      z-index: 120;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall var(--dur, 2.2s) cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
     }
 
     .font-display { font-family: 'Quicksand', 'Nunito', sans-serif; }
@@ -212,7 +275,90 @@
     ::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 999px; }
 
     .bottom-nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+    /* =========================================================
+       STICKER DECORATING LAYER
+       ========================================================= */
+    .sticker-canvas {
+      position: relative;
+    }
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .sticker-layer.decorate-active {
+      pointer-events: auto;
+      background-color: rgba(255, 255, 255, 0.08);
+      outline: 2px dashed var(--bar-primary);
+      outline-offset: -4px;
+    }
+    .placed-sticker {
+      position: absolute;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 6px rgba(130, 90, 90, 0.16));
+      transition: filter 0.15s ease;
+    }
+    .sticker-layer.decorate-active .placed-sticker {
+      pointer-events: auto;
+      cursor: grab;
+    }
+    .sticker-layer.decorate-active .placed-sticker:active {
+      cursor: grabbing;
+    }
+    .placed-sticker.selected {
+      outline: 2px dashed var(--accent);
+      outline-offset: 4px;
+      border-radius: 14px;
+      filter: drop-shadow(0 6px 12px rgba(130, 90, 90, 0.28));
+    }
+
+    /* Calendar Day Cell */
+    .cal-cell {
+      min-height: 54px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    @media (min-width: 640px) {
+      .cal-cell { min-height: 76px; }
+    }
+
+    /* =========================================================
+       PRINT STYLES (DAILY PLANNER PAPER SHEET)
+       ========================================================= */
+    #print-sheet { display: none; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #toast, #auth-screen, #app-shell,
+      #move-day-modal, #schedule-modal, #settings-modal, #print-modal, #routine-modal {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+        width: 100% !important;
+      }
+    }
   </style>
+  <style id="dynamic-print-page-style"></style>
 </head>
 <body>
 
@@ -275,7 +421,7 @@
       </form>
 
       <footer class="text-[11px] text-center mt-7 font-semibold tracking-wide" style="color: var(--text-muted);">
-        Developed by Choi Jeehyun · <span class="app-version-text">v1.2</span>
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.6</span>
       </footer>
     </div>
   </div>
@@ -293,7 +439,11 @@
         </div>
         <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
         <span class="app-version-text text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0"
-              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.2</span>
+              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.5</span>
+      </div>
+        <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
+        <span class="app-version-text text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0"
+              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.6</span>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
@@ -332,6 +482,10 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="goToday()" class="text-[11px] font-bold px-2.5 py-1 rounded-full transition hover:opacity-90"
                   style="background-color: rgba(255,255,255,0.28);">Today</button>
+          <button type="button" onclick="openPrintModal()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full transition hover:opacity-95 flex items-center gap-1 shadow-sm"
+                  style="background-color: #FFFFFF; color: var(--accent);" title="Print Daily Sheet">
+            <span>🖨️</span><span class="hidden sm:inline">Print</span>
+          </button>
           <button type="button" onclick="openMoveDayModal()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full transition hover:opacity-95 flex items-center gap-1 shadow-sm"
                   style="background-color: #FFFFFF; color: var(--accent);">
             <span>📅</span><span>Move Day</span>
@@ -340,7 +494,63 @@
       </div>
 
       <!-- TAB 1: HOME -->
-      <section id="tab-home" class="paper-card rounded-3xl p-2 sm:p-5">
+      <section id="tab-home" class="paper-card sticker-canvas rounded-3xl p-2 sm:p-5 mt-1.5">
+        <div class="washi-tape washi-left hidden sm:block"></div>
+        <div class="washi-tape washi-right hidden sm:block"></div>
+
+        <!-- Home Top Action Strip (Sticker Decorating, Routines & Print) -->
+        <div class="flex items-center justify-between gap-1.5 mb-2 px-0.5 relative z-30">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleDecorateMode()" id="btn-decorate-mode"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition flex items-center gap-1"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+              <span>🎀</span><span id="btn-decorate-label">Decorate</span>
+            </button>
+            <button type="button" onclick="openRoutineModal()"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition flex items-center gap-1 hover:opacity-85"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+              <span>✨</span><span>Routines</span>
+            </button>
+            <span id="decorate-hint" class="hidden sm:inline-block hidden text-[10px] font-semibold" style="color: var(--accent);">Drag stickers anywhere!</span>
+          </div>
+          <button type="button" onclick="openPrintModal()"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition flex items-center gap-1 hover:opacity-85"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+            <span>🖨️</span><span>Print</span>
+          </button>
+        </div>
+
+        <!-- Sticker Studio Drawer (Visible in Decorate Mode) -->
+        <div id="sticker-studio-drawer" class="hidden mb-3 p-2.5 rounded-2xl border animate-pop relative z-30"
+             style="background-color: var(--bg-subtle); border-color: var(--bar-primary);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold" style="color: var(--accent);">🎀 Tap a sticker to place on your page</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="clearAllDecorStickers()"
+                      class="text-[10px] font-bold px-2 py-0.5 rounded-full border text-rose-500 bg-white border-rose-200 hover:bg-rose-50">Clear All</button>
+              <button type="button" onclick="toggleDecorateMode()"
+                      class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full"
+                      style="background-color: var(--bar-primary); color: var(--bar-text);">Done</button>
+            </div>
+          </div>
+          <div id="sticker-palette-grid" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+          <!-- Active Placed Sticker Controls -->
+          <div id="sticker-selected-controls" class="hidden mt-2 pt-2 border-t flex items-center justify-between gap-2"
+               style="border-color: var(--border-soft);">
+            <span class="text-[10px] font-bold" style="color: var(--text-muted);">Selected sticker:</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="adjustSelectedSticker('scale', -0.15)" class="w-7 h-7 rounded-lg bg-white border text-xs font-extrabold" style="border-color: var(--border-soft);" title="Smaller">−</button>
+              <button type="button" onclick="adjustSelectedSticker('scale', 0.15)" class="w-7 h-7 rounded-lg bg-white border text-xs font-extrabold" style="border-color: var(--border-soft);" title="Larger">+</button>
+              <button type="button" onclick="adjustSelectedSticker('rot', -15)" class="w-7 h-7 rounded-lg bg-white border text-xs font-bold" style="border-color: var(--border-soft);" title="Rotate Left">↺</button>
+              <button type="button" onclick="adjustSelectedSticker('rot', 15)" class="w-7 h-7 rounded-lg bg-white border text-xs font-bold" style="border-color: var(--border-soft);" title="Rotate Right">↻</button>
+              <button type="button" onclick="deleteSelectedSticker()" class="px-2.5 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-500 text-[11px] font-bold">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Freeform Sticker Canvas Overlay -->
+        <div id="home-sticker-layer" class="sticker-layer" onclick="deselectDecorSticker(event)"></div>
+
         <div class="grid grid-cols-12 gap-2 sm:gap-5 items-start">
           <!-- Left: Compact Timetable -->
           <div class="col-span-6 flex flex-col">
@@ -387,6 +597,9 @@
               </div>
               <div id="sticker-picker" class="hidden p-1.5 rounded-xl border flex flex-wrap gap-1 animate-pop"
                    style="background-color: var(--bg-paper); border-color: var(--border-soft);"></div>
+
+              <!-- Daily Mini Habit Stamps -->
+              <div id="home-habit-bar" class="grid grid-cols-3 gap-1 pt-1.5 border-t" style="border-color: var(--border-soft);"></div>
             </div>
 
             <div class="flex-1 flex flex-col">
@@ -408,7 +621,53 @@
         </div>
       </section>
 
-      <!-- TAB 2: TIMETABLE -->
+      <!-- TAB 2: CALENDAR (MONTH & WEEK VIEW) -->
+      <section id="tab-calendar" class="hidden paper-card rounded-3xl p-3 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shiftCalendarPeriod(-1)"
+                    class="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);" aria-label="Previous">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <h2 id="calendar-period-title" class="font-display text-base sm:text-lg font-bold px-1.5 min-w-[130px] text-center">December 2026</h2>
+            <button type="button" onclick="shiftCalendarPeriod(1)"
+                    class="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);" aria-label="Next">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" onclick="goCalendarToday()"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition hover:opacity-85"
+                    style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">Today</button>
+          </div>
+
+          <div class="flex items-center gap-1 p-1 rounded-2xl border"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <button type="button" onclick="setCalendarView('month')" id="cal-btn-month"
+                    class="px-3 py-1 rounded-xl text-xs font-bold transition">Month</button>
+            <button type="button" onclick="setCalendarView('week')" id="cal-btn-week"
+                    class="px-3 py-1 rounded-xl text-xs font-bold transition">Week</button>
+          </div>
+        </div>
+
+        <!-- Month Grid Container -->
+        <div id="calendar-month-view">
+          <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[10px] sm:text-xs font-extrabold" style="color: var(--text-muted);">
+            <span class="text-rose-400">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="text-sky-400">Sat</span>
+          </div>
+          <div id="calendar-month-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+        </div>
+
+        <!-- Week Schedule Container -->
+        <div id="calendar-week-view" class="hidden">
+          <div id="calendar-week-grid" class="grid grid-cols-1 sm:grid-cols-7 gap-2"></div>
+        </div>
+
+        <!-- Selected Day Interactive Preview Panel -->
+        <div id="calendar-day-detail" class="mt-4 pt-4 border-t" style="border-color: var(--border-soft);"></div>
+      </section>
+
+      <!-- TAB 3: TIMETABLE -->
       <section id="tab-timetable" class="hidden paper-card rounded-3xl p-3.5 sm:p-6">
         <div class="header-bar rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2 min-w-0">
@@ -495,29 +754,33 @@
       </section>
     </main>
 
-    <!-- Bottom 5-Tab Navigation Bar -->
-    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 border-t px-2 pt-1.5 backdrop-blur-md"
+    <!-- Bottom 6-Tab Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 border-t px-1.5 pt-1.5 backdrop-blur-md"
          style="background-color: rgba(255, 253, 251, 0.94); border-color: var(--border-soft);">
-      <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
+      <div class="max-w-2xl mx-auto grid grid-cols-6 gap-0.5 sm:gap-1">
         <button type="button" onclick="switchTab('home')" data-tab-btn="home" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">🏠</span>
-          <span class="text-[10px] sm:text-[11px] font-bold">Home</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">Home</span>
+        </button>
+        <button type="button" onclick="switchTab('calendar')" data-tab-btn="calendar" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-base sm:text-lg leading-none mb-0.5">🗓️</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">Calendar</span>
         </button>
         <button type="button" onclick="switchTab('timetable')" data-tab-btn="timetable" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">🕒</span>
-          <span class="text-[10px] sm:text-[11px] font-bold">Timetable</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">Timetable</span>
         </button>
         <button type="button" onclick="switchTab('todo')" data-tab-btn="todo" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">✅</span>
-          <span class="text-[10px] sm:text-[11px] font-bold">To do</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">To do</span>
         </button>
         <button type="button" onclick="switchTab('timer')" data-tab-btn="timer" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">⏱️</span>
-          <span class="text-[10px] sm:text-[11px] font-bold">Timer</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">Timer</span>
         </button>
         <button type="button" onclick="switchTab('stats')" data-tab-btn="stats" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">📊</span>
-          <span class="text-[10px] sm:text-[11px] font-bold">Stats</span>
+          <span class="text-[9.5px] sm:text-[11px] font-bold">Stats</span>
         </button>
       </div>
     </nav>
@@ -636,6 +899,22 @@
         </form>
       </div>
 
+      <!-- Daily Habit Stamps Labels -->
+      <div class="mb-4">
+        <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">Daily Habit Stamps</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <input type="text" id="habit-label-0" onchange="saveHabitLabels()" maxlength="14"
+                 class="px-2 py-1.5 rounded-xl border text-xs font-semibold text-center focus:outline-none"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);" />
+          <input type="text" id="habit-label-1" onchange="saveHabitLabels()" maxlength="14"
+                 class="px-2 py-1.5 rounded-xl border text-xs font-semibold text-center focus:outline-none"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);" />
+          <input type="text" id="habit-label-2" onchange="saveHabitLabels()" maxlength="14"
+                 class="px-2 py-1.5 rounded-xl border text-xs font-semibold text-center focus:outline-none"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-soft);" />
+        </div>
+      </div>
+
       <!-- Tiny Connection Indicator (ONLY inside Settings) -->
       <div class="mb-3 px-3 py-2 rounded-2xl border flex items-center justify-between"
            style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
@@ -671,7 +950,7 @@
       </details>
 
       <!-- Backup Export / Import -->
-      <div class="grid grid-cols-2 gap-2 mb-4">
+      <div class="grid grid-cols-2 gap-2 mb-3">
         <button type="button" onclick="exportData()" class="py-2 rounded-2xl text-xs font-bold border transition hover:opacity-85"
                 style="background-color: var(--bg-paper); border-color: var(--border-soft);">Export Backup</button>
         <label class="py-2 rounded-2xl text-xs font-bold border text-center cursor-pointer transition hover:opacity-85"
@@ -681,16 +960,100 @@
         </label>
       </div>
 
+      <!-- Home Screen Peach Icon Download Helper -->
+      <button type="button" onclick="downloadPeachIconPng()"
+              class="w-full py-2 mb-4 rounded-2xl text-xs font-bold border transition hover:opacity-85 flex items-center justify-center gap-1.5"
+              style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+        <span>🍑</span><span>Download Peach App Icon (PNG)</span>
+      </button>
+
       <button type="button" onclick="handleLogout()"
               class="w-full py-2.5 rounded-2xl text-xs font-bold text-rose-500 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
         Sign Out
       </button>
 
       <div class="text-[11px] text-center mt-4 pt-3 border-t font-semibold" style="color: var(--text-muted); border-color: var(--border-soft);">
-        Developed by Choi Jeehyun · <span class="app-version-text">v1.2</span>
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.6</span>
       </div>
     </div>
   </div>
+
+  <!-- MODAL: PRINT / EXPORT DAILY SHEET -->
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-display text-lg font-bold">🖨️ Print Daily Sheet</h2>
+        <button type="button" onclick="closeModal('print-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+
+      <p class="text-xs font-semibold mb-3" style="color: var(--text-muted);" id="print-modal-date-label">2026. 12. 25 (Fri)</p>
+
+      <!-- Paper Size Selector -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold" style="color: var(--text-muted);">Paper Size</span>
+          <span id="print-size-spec" class="text-[10.5px] font-bold" style="color: var(--accent);">A4 Portrait · 210 × 297 mm</span>
+        </div>
+        <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <button type="button" onclick="setPrintSize('a4')" data-print-size="a4" class="py-1.5 rounded-xl text-[10.5px] font-bold transition">A4</button>
+          <button type="button" onclick="setPrintSize('b5')" data-print-size="b5" class="py-1.5 rounded-xl text-[10.5px] font-bold transition">B5</button>
+          <button type="button" onclick="setPrintSize('a5')" data-print-size="a5" class="py-1.5 rounded-xl text-[10.5px] font-bold transition">A5</button>
+          <button type="button" onclick="setPrintSize('memo')" data-print-size="memo" class="py-1.5 rounded-xl text-[10.5px] font-bold transition">Memo</button>
+          <button type="button" onclick="setPrintSize('twoup')" data-print-size="twoup" class="py-1.5 rounded-xl text-[10.5px] font-bold transition">2-Up</button>
+        </div>
+      </div>
+
+      <!-- Stationery Finish Toggle -->
+      <div class="flex items-center justify-between mb-3 px-3 py-2 rounded-2xl border"
+           style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+        <span class="text-xs font-bold" style="color: var(--text-main);">🎀 Washi Tape & Binder Holes</span>
+        <button type="button" onclick="togglePrintFinish()" id="btn-print-finish"
+                class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition"
+                style="background-color: var(--bar-primary); color: var(--bar-text);">ON</button>
+      </div>
+
+      <div class="rounded-2xl border p-2.5 mb-4 flex items-center justify-center overflow-hidden" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+        <canvas id="print-preview-canvas" class="max-h-[340px] w-auto max-w-full rounded-xl shadow-sm block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="triggerBrowserPrint()"
+                class="py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-sm transition hover:opacity-90 flex items-center justify-center gap-1.5"
+                style="background-color: var(--bar-primary); color: var(--bar-text);">
+          <span>🖨️</span><span>Print Sheet</span>
+        </button>
+        <button type="button" onclick="downloadDailySheetPng()"
+                class="py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition hover:opacity-85 flex items-center justify-center gap-1.5"
+                style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+          <span>🖼️</span><span>Save PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAILY ROUTINE TEMPLATES -->
+  <div id="routine-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-sm rounded-3xl p-5 animate-pop max-h-[88dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-display text-lg font-bold">✨ Daily Routines</h2>
+        <button type="button" onclick="closeModal('routine-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
+      </div>
+      <p class="text-xs mb-3" style="color: var(--text-muted);">Save your favorite study schedule and apply it to any day in one tap.</p>
+
+      <form onsubmit="saveCurrentAsRoutine(event)" class="flex items-center gap-1.5 mb-4">
+        <input type="text" id="routine-name-input" placeholder="Save today as (e.g. LEET Day)" required maxlength="28"
+               class="flex-1 min-w-0 px-3 py-2 rounded-xl border text-xs font-semibold focus:outline-none"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-extrabold shrink-0 transition hover:opacity-90"
+                style="background-color: var(--bar-primary); color: var(--bar-text);">Save</button>
+      </form>
+
+      <div id="routine-list" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE PAPER SHEET (Rendered for @media print) -->
+  <div id="print-sheet"></div>
 
   <!-- =========================================================
        APPLICATION SCRIPT (Firebase v11.6.1 Modular SDK)
@@ -706,15 +1069,193 @@
     // =========================================================
     // CONSTANTS & DEFAULTS
     // =========================================================
-    const APP_VERSION = 'v1.2';
+    const APP_VERSION = 'v1.6';
+    const CUSTOM_CFG_KEY = 'peach_planner_custom_fb_cfg_v1';
     const PINNED_LEET = { id: 'leet-2027', title: 'LEET', date: '2027-07-18', pinned: true };
+    const DEFAULT_HABIT_LABELS = ['💧 Water', '📖 Review', '🌙 Sleep'];
 
-    const THEME_ICONS = { peach: '🍑', lavender: '🫐', butter: '🍋', sky: '☁️' };
-    const HL_COLORS = ['none', 'peach', 'lavender', 'butter', 'sky', 'rose'];
-    const TODO_COLORS = ['peach', 'lavender', 'butter', 'sky', 'rose'];
-    const STICKERS = ['🍑', '🍭', '🌷', '🧸', '🍓', '🎀', '☁️', '🌙', '📚', '✨', '☕', '🍀'];
     const HOURS = Array.from({ length: 19 }, (_, i) => i + 6); // 06:00 ~ 24:00
     const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const HL_COLORS = ['none', 'peach', 'lavender', 'butter', 'sky', 'rose'];
+    const TODO_COLORS = ['peach', 'lavender', 'butter', 'sky', 'rose'];
+    const HL_HEX = {
+      none: 'transparent',
+      peach: '#FFE8E1',
+      lavender: '#EDE9FE',
+      butter: '#FEF3C7',
+      sky: '#E0F2FE',
+      rose: '#FFE4EC'
+    };
+    const DOT_HEX = {
+      none: '#CBBABA',
+      peach: '#FDBA9A',
+      lavender: '#C4B5FD',
+      butter: '#FDE047',
+      sky: '#7DD3FC',
+      rose: '#FDA4AF'
+    };
+    const THEME_ICONS = {
+      peach: '🍑',
+      lavender: '🔮',
+      butter: '🧈',
+      sky: '☁️'
+    };
+    const THEME_META_COLORS = {
+      peach: '#FFF6F4',
+      lavender: '#F8F5FF',
+      butter: '#FFFDF3',
+      sky: '#F3F9FF'
+    };
+    const STICKERS = ['🍑', '🍭', '🌷', '🧸', '🍰', '🫧', '🍓', '☁️', '✨', '🍀', '🎀', '☕'];
+
+    const PAPER_SIZES = {
+      a4: {
+        label: 'A4',
+        spec: 'A4 Portrait · 210 × 297 mm',
+        cssSize: 'A4 portrait',
+        cssMargin: '9mm',
+        sheetMaxW: '190mm',
+        w: 1240,
+        h: 1754,
+        twoup: false,
+        compact: false
+      },
+      b5: {
+        label: 'B5',
+        spec: 'B5 Study · 176 × 250 mm',
+        cssSize: 'B5 portrait',
+        cssMargin: '8mm',
+        sheetMaxW: '158mm',
+        w: 1040,
+        h: 1476,
+        twoup: false,
+        compact: false
+      },
+      a5: {
+        label: 'A5',
+        spec: 'A5 Binder · 148 × 210 mm',
+        cssSize: 'A5 portrait',
+        cssMargin: '7mm',
+        sheetMaxW: '132mm',
+        w: 960,
+        h: 1360,
+        twoup: false,
+        compact: true
+      },
+      memo: {
+        label: 'Memo Pad',
+        spec: 'Memo Pad · 100 × 148 mm',
+        cssSize: '100mm 148mm',
+        cssMargin: '4mm',
+        sheetMaxW: '92mm',
+        w: 840,
+        h: 1240,
+        twoup: false,
+        compact: true
+      },
+      twoup: {
+        label: '2-Up Cut',
+        spec: 'A4 Landscape · 2× A5 Sheets (✂ Cut)',
+        cssSize: 'A4 landscape',
+        cssMargin: '7mm',
+        sheetMaxW: '280mm',
+        w: 1754,
+        h: 1240,
+        twoup: true,
+        compact: true
+      }
+    };
+
+    const DECOR_STICKERS = [
+      {
+        key: 'svg-peach',
+        label: 'Peach',
+        emoji: '🍑',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><path d="M32 18 C22 18 14 26 14 37 C14 49 23 55 32 58 C41 55 50 49 50 37 C50 26 42 18 32 18 Z" fill="#FFA69E"/><ellipse cx="23" cy="30" rx="4" ry="6" fill="#FFD6CE" opacity="0.8"/><path d="M32 18 C32 12 34 9 37 8" stroke="#9C6E58" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33 14 C40 8 48 11 46 17 C41 20 35 18 33 14 Z" fill="#94D3A2"/><circle cx="25" cy="38" r="2" fill="#594343"/><circle cx="39" cy="38" r="2" fill="#594343"/><path d="M29 41 Q32 44 35 41" stroke="#594343" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        key: 'svg-ribbon',
+        label: 'Ribbon',
+        emoji: '🎀',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><path d="M32 30 C22 18 10 20 12 32 C14 42 24 40 32 32 Z" fill="#FFB3C1"/><path d="M32 30 C42 18 54 20 52 32 C50 42 40 40 32 32 Z" fill="#FFB3C1"/><path d="M28 34 L20 52 L28 48 L32 36 Z" fill="#FF99AC"/><path d="M36 34 L44 52 L36 48 L32 36 Z" fill="#FF99AC"/><circle cx="32" cy="32" r="5" fill="#FF85A1"/></svg>`
+      },
+      {
+        key: 'svg-heart',
+        label: 'Heart',
+        emoji: '💗',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M32 54 C14 42 10 30 14 21 C18 13 27 14 32 22 C37 14 46 13 50 21 C54 30 50 42 32 54 Z" fill="#FF9EB5"/><ellipse cx="22" cy="24" rx="3.5" ry="2.2" transform="rotate(-30 22 24)" fill="#FFE3EB" opacity="0.85"/></svg>`
+      },
+      {
+        key: 'svg-tulip',
+        label: 'Tulip',
+        emoji: '🌷',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><path d="M32 36 L32 56" stroke="#85C794" stroke-width="3.5" stroke-linecap="round"/><path d="M32 48 C22 46 18 40 20 36 C25 38 29 42 32 48 Z" fill="#9BD8A9"/><path d="M20 20 C20 34 25 40 32 40 C39 40 44 34 44 20 L38 26 L32 16 L26 26 Z" fill="#FFA6B8"/></svg>`
+      },
+      {
+        key: 'svg-milktea',
+        label: 'Milk Tea',
+        emoji: '🧋',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><rect x="29" y="8" width="5" height="16" rx="2" fill="#F6A6A6"/><path d="M18 22 L46 22 L42 54 C41.5 56 39.5 58 37 58 L27 58 C24.5 58 22.5 56 22 54 Z" fill="#F7DFC4" stroke="#E5C19B" stroke-width="2"/><rect x="16" y="19" width="32" height="5" rx="2.5" fill="#FFFDFB" stroke="#E5C19B" stroke-width="1.5"/><circle cx="27" cy="49" r="3" fill="#6E4E42"/><circle cx="35" cy="51" r="3" fill="#6E4E42"/><circle cx="32" cy="44" r="2.8" fill="#6E4E42"/></svg>`
+      },
+      {
+        key: 'svg-book',
+        label: 'Study Book',
+        emoji: '📖',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><rect x="12" y="16" width="20" height="34" rx="4" fill="#E3D7FA" stroke="#B8A1E8" stroke-width="2"/><rect x="32" y="16" width="20" height="34" rx="4" fill="#F2ECFE" stroke="#B8A1E8" stroke-width="2"/><line x1="17" y1="25" x2="27" y2="25" stroke="#9576E0" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="31" x2="27" y2="31" stroke="#9576E0" stroke-width="2" stroke-linecap="round"/><line x1="37" y1="25" x2="47" y2="25" stroke="#9576E0" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        key: 'svg-clover',
+        label: 'Clover',
+        emoji: '🍀',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="25" cy="24" r="9" fill="#9BD8A9"/><circle cx="39" cy="24" r="9" fill="#9BD8A9"/><circle cx="25" cy="38" r="9" fill="#85C794"/><circle cx="39" cy="38" r="9" fill="#85C794"/><path d="M32 38 Q32 52 25 56" stroke="#6EB07E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        key: 'svg-sparkle',
+        label: 'Sparkle',
+        emoji: '✨',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M26 10 C28 24 30 26 44 28 C30 30 28 32 26 46 C24 32 22 30 8 28 C22 26 24 24 26 10 Z" fill="#FFD97D"/><path d="M48 34 C49 41 50 42 57 43 C50 44 49 45 48 52 C47 45 46 44 39 43 C46 42 47 41 48 34 Z" fill="#FFB5C5"/><circle cx="48" cy="18" r="3" fill="#B8A1E8"/></svg>`
+      },
+      {
+        key: 'svg-washi',
+        label: 'Washi Tape',
+        emoji: '🎀',
+        svg: `<svg viewBox="0 0 96 32" width="76" height="26"><path d="M4 4 L92 4 L89 10 L93 16 L89 22 L92 28 L4 28 L7 22 L3 16 L7 10 Z" fill="#FFD6DC" opacity="0.92"/><rect x="16" y="4" width="10" height="24" fill="#FFF3F5" opacity="0.65"/><rect x="38" y="4" width="10" height="24" fill="#FFF3F5" opacity="0.65"/><rect x="60" y="4" width="10" height="24" fill="#FFF3F5" opacity="0.65"/><rect x="80" y="4" width="6" height="24" fill="#FFF3F5" opacity="0.65"/></svg>`
+      },
+      {
+        key: 'svg-goodjob',
+        label: 'Good Job',
+        emoji: '🌟',
+        svg: `<svg viewBox="0 0 84 44" width="66" height="34"><rect x="3" y="3" width="78" height="38" rx="19" fill="#FFF2CC" stroke="#F0B85A" stroke-width="2.5" stroke-dasharray="4 3"/><text x="42" y="26" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="700" font-size="11.5" fill="#7D5618">GOOD JOB!</text></svg>`
+      },
+      {
+        key: 'svg-fighting',
+        label: 'Fighting',
+        emoji: '💪',
+        svg: `<svg viewBox="0 0 84 44" width="66" height="34"><rect x="3" y="3" width="78" height="38" rx="14" fill="#FFE4EA" stroke="#F493A7" stroke-width="2.5"/><text x="42" y="26" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="700" font-size="11.5" fill="#B54860">FIGHTING!</text></svg>`
+      },
+      {
+        key: 'svg-leetpass',
+        label: 'LEET Pass',
+        emoji: '🍀',
+        svg: `<svg viewBox="0 0 84 44" width="66" height="34"><rect x="3" y="3" width="78" height="38" rx="14" fill="#E8F8EC" stroke="#82C992" stroke-width="2.5"/><text x="42" y="26" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="700" font-size="11" fill="#3B7A4A">LEET PASS</text></svg>`
+      },
+      {
+        key: 'svg-paw',
+        label: 'Cat Paw',
+        emoji: '🐾',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><ellipse cx="32" cy="40" rx="14" ry="11" fill="#FFD1DC"/><circle cx="17" cy="26" r="5.5" fill="#FFB7C8"/><circle cx="27" cy="18" r="5.5" fill="#FFB7C8"/><circle cx="39" cy="18" r="5.5" fill="#FFB7C8"/><circle cx="48" cy="26" r="5.5" fill="#FFB7C8"/><ellipse cx="32" cy="41" rx="8" ry="6" fill="#FF99B2"/></svg>`
+      },
+      { key: 'em-trophy', label: 'Win', emoji: '🏆', svg: null },
+      { key: 'em-cake', label: 'Cake', emoji: '🍰', svg: null },
+      { key: 'em-bear', label: 'Bear', emoji: '🧸', svg: null },
+      { key: 'em-berry', label: 'Berry', emoji: '🍓', svg: null },
+      { key: 'em-cherry', label: 'Blossom', emoji: '🌸', svg: null },
+      { key: 'em-fire', label: 'Focus', emoji: '🔥', svg: null }
+    ];
 
     // =========================================================
     // APP STATE
@@ -729,12 +1270,26 @@
     let editingTodoId = null;
     let scheduleTargetTodoId = null;
 
-    // Move Day modal state
+    // Sticker Decorating State
+    let decorateMode = false;
+    let selectedStickerId = null;
+
+    // Calendar & Move Day State
+    let calendarState = {
+      view: 'month',
+      anchorDate: getTodayKey()
+    };
     let moveState = {
-      mode: 'move', // move | copy | swap
-      targetDate: '',
+      mode: 'move',
+      targetDate: shiftDateKey(getTodayKey(), 1),
       sections: { timetable: true, todos: true, note: true, study: false },
-      conflict: 'merge' // merge | replace
+      conflict: 'merge'
+    };
+
+    // Print Options State
+    let printOptions = {
+      size: 'a4',
+      stationeryFinish: true
     };
 
     // Undo state (8-second toast window)
@@ -818,6 +1373,8 @@
         todos: [],       // [{ id, text, done, color, priority }]
         memo: '',
         sticker: '🍑',
+        habits: [false, false, false],
+        decorStickers: [], // [{ id, key, x, y, scale, rot }]
         studySeconds: 0,
         updatedAt: 0
       };
@@ -826,6 +1383,7 @@
     function normalizeDay(raw) {
       const base = createEmptyDay();
       if (!raw || typeof raw !== 'object') return base;
+      const rawHabits = Array.isArray(raw.habits) ? raw.habits : [];
       return {
         timetable: raw.timetable && typeof raw.timetable === 'object' ? deepClone(raw.timetable) : {},
         todos: Array.isArray(raw.todos) ? raw.todos.map(t => ({
@@ -837,6 +1395,15 @@
         })) : [],
         memo: typeof raw.memo === 'string' ? raw.memo : '',
         sticker: typeof raw.sticker === 'string' && raw.sticker ? raw.sticker : '🍑',
+        habits: [Boolean(rawHabits[0]), Boolean(rawHabits[1]), Boolean(rawHabits[2])],
+        decorStickers: Array.isArray(raw.decorStickers) ? raw.decorStickers.map(s => ({
+          id: String(s.id || generateId()),
+          key: String(s.key || 'svg-peach'),
+          x: Number.isFinite(Number(s.x)) ? Math.min(94, Math.max(6, Number(s.x))) : 50,
+          y: Number.isFinite(Number(s.y)) ? Math.min(94, Math.max(6, Number(s.y))) : 50,
+          scale: Number.isFinite(Number(s.scale)) ? Math.min(2.0, Math.max(0.5, Number(s.scale))) : 1,
+          rot: Number.isFinite(Number(s.rot)) ? Number(s.rot) : 0
+        })) : [],
         studySeconds: Number.isFinite(Number(raw.studySeconds)) ? Math.max(0, Math.floor(Number(raw.studySeconds))) : 0,
         updatedAt: Number(raw.updatedAt) || 0
       };
@@ -848,6 +1415,8 @@
           theme: 'peach',
           ddays: [deepClone(PINNED_LEET)],
           activeDdayId: PINNED_LEET.id,
+          habitLabels: [...DEFAULT_HABIT_LABELS],
+          routines: [],
           updatedAt: 0
         },
         days: {}
@@ -869,10 +1438,23 @@
       if (!raw || typeof raw !== 'object') return def;
       const ddays = ensurePinnedDday(raw.ddays);
       const validActive = ddays.some(d => d.id === raw.activeDdayId) ? raw.activeDdayId : PINNED_LEET.id;
+      const labels = Array.isArray(raw.habitLabels) && raw.habitLabels.length === 3
+        ? raw.habitLabels.map((l, idx) => String(l || DEFAULT_HABIT_LABELS[idx]))
+        : [...DEFAULT_HABIT_LABELS];
+      const routines = Array.isArray(raw.routines)
+        ? raw.routines.filter(r => r && r.name).map(r => ({
+            id: String(r.id || generateId()),
+            name: String(r.name),
+            timetable: r.timetable && typeof r.timetable === 'object' ? deepClone(r.timetable) : {},
+            todos: Array.isArray(r.todos) ? deepClone(r.todos) : []
+          }))
+        : [];
       return {
         theme: THEME_ICONS[raw.theme] ? raw.theme : 'peach',
         ddays,
         activeDdayId: validActive,
+        habitLabels: labels,
+        routines,
         updatedAt: Number(raw.updatedAt) || 0
       };
     }
@@ -1096,6 +1678,13 @@
     }
 
     function getFirebaseConfig() {
+      if (!customConfigInMemory) {
+        try {
+          const saved = localStorage.getItem(CUSTOM_CFG_KEY);
+          if (saved) customConfigInMemory = JSON.parse(saved);
+        } catch (e) {}
+      }
+
       if (customConfigInMemory && customConfigInMemory.apiKey && customConfigInMemory.projectId) {
         return {
           config: customConfigInMemory,
@@ -1391,6 +1980,7 @@
           return;
         }
         customConfigInMemory = parsed;
+        try { localStorage.setItem(CUSTOM_CFG_KEY, JSON.stringify(parsed)); } catch (e) {}
         initFirebaseSync();
         showToast('Cloud config applied', '☁️');
       } catch (e) {
@@ -1400,6 +1990,7 @@
 
     function resetCustomFirebaseConfig() {
       customConfigInMemory = null;
+      try { localStorage.removeItem(CUSTOM_CFG_KEY); } catch (e) {}
       const input = document.getElementById('custom-firebase-input');
       if (input) input.value = '';
       initFirebaseSync();
@@ -1424,230 +2015,158 @@
     window.addEventListener('pageshow', (e) => {
       if (isLoggedIn && e.persisted && fbConnected) pullFreshFromServer();
     });
-          setTimeout(resolve, 3500);
-        });
 
-        updateConnectionUI(true);
-        attachRealtimeListeners();
-        await pullFreshFromServer(true);
-      } catch (err) {
-        console.warn('Cloud sync unavailable (falling back to local):', err);
-        updateConnectionUI(false);
-      }
+    // =========================================================
+    // PWA PEACH ICON GENERATOR (iOS Home Screen & Android)
+    // =========================================================
+    function drawPeachIconToCanvas(canvas) {
+      const s = canvas.width;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, s, s);
+
+      // Soft pastel cream-peach background
+      const grad = ctx.createRadialGradient(s * 0.5, s * 0.45, s * 0.08, s * 0.5, s * 0.5, s * 0.65);
+      grad.addColorStop(0, '#FFF6F4');
+      grad.addColorStop(1, '#FFE3DE');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, s, s);
+
+      // Soft decorative sparkles
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      ctx.arc(s * 0.2, s * 0.24, s * 0.03, 0, Math.PI * 2);
+      ctx.arc(s * 0.82, s * 0.28, s * 0.022, 0, Math.PI * 2);
+      ctx.arc(s * 0.78, s * 0.78, s * 0.028, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute peach body
+      ctx.save();
+      ctx.shadowColor = 'rgba(220, 130, 125, 0.28)';
+      ctx.shadowBlur = s * 0.06;
+      ctx.shadowOffsetY = s * 0.03;
+
+      const bodyGrad = ctx.createLinearGradient(s * 0.25, s * 0.25, s * 0.78, s * 0.85);
+      bodyGrad.addColorStop(0, '#FFB9B0');
+      bodyGrad.addColorStop(0.55, '#FF9E96');
+      bodyGrad.addColorStop(1, '#F58582');
+      ctx.fillStyle = bodyGrad;
+
+      ctx.beginPath();
+      ctx.moveTo(s * 0.5, s * 0.30);
+      ctx.bezierCurveTo(s * 0.30, s * 0.26, s * 0.17, s * 0.42, s * 0.20, s * 0.59);
+      ctx.bezierCurveTo(s * 0.23, s * 0.75, s * 0.39, s * 0.83, s * 0.50, s * 0.88);
+      ctx.bezierCurveTo(s * 0.61, s * 0.83, s * 0.77, s * 0.75, s * 0.80, s * 0.59);
+      ctx.bezierCurveTo(s * 0.83, s * 0.42, s * 0.70, s * 0.26, s * 0.50, s * 0.30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Glossy highlight
+      ctx.fillStyle = 'rgba(255, 240, 236, 0.62)';
+      ctx.beginPath();
+      ctx.ellipse(s * 0.34, s * 0.45, s * 0.065, s * 0.105, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle center crease
+      ctx.strokeStyle = 'rgba(224, 110, 106, 0.45)';
+      ctx.lineWidth = s * 0.022;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(s * 0.50, s * 0.32);
+      ctx.quadraticCurveTo(s * 0.44, s * 0.52, s * 0.50, s * 0.72);
+      ctx.stroke();
+
+      // Stem
+      ctx.strokeStyle = '#9C6E58';
+      ctx.lineWidth = s * 0.032;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(s * 0.50, s * 0.30);
+      ctx.quadraticCurveTo(s * 0.51, s * 0.21, s * 0.55, s * 0.17);
+      ctx.stroke();
+
+      // Mint pastel leaf
+      ctx.fillStyle = '#92D39F';
+      ctx.beginPath();
+      ctx.moveTo(s * 0.52, s * 0.25);
+      ctx.quadraticCurveTo(s * 0.64, s * 0.12, s * 0.76, s * 0.21);
+      ctx.quadraticCurveTo(s * 0.67, s * 0.34, s * 0.52, s * 0.25);
+      ctx.closePath();
+      ctx.fill();
+
+      // Kawaii face: eyes, cheeks, smile
+      ctx.fillStyle = '#594343';
+      ctx.beginPath();
+      ctx.arc(s * 0.38, s * 0.57, s * 0.028, 0, Math.PI * 2);
+      ctx.arc(s * 0.62, s * 0.57, s * 0.028, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 118, 134, 0.58)';
+      ctx.beginPath();
+      ctx.ellipse(s * 0.31, s * 0.62, s * 0.044, s * 0.024, 0, 0, Math.PI * 2);
+      ctx.ellipse(s * 0.69, s * 0.62, s * 0.044, s * 0.024, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#594343';
+      ctx.lineWidth = s * 0.022;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(s * 0.50, s * 0.59, s * 0.045, 0.2 * Math.PI, 0.8 * Math.PI);
+      ctx.stroke();
     }
 
-    function isUserActivelyEditing() {
-      const el = document.activeElement;
-      if (!el) return false;
-      const tag = el.tagName;
-      return (tag === 'INPUT' || tag === 'TEXTAREA') && !el.readOnly && !el.disabled;
-    }
-
-    function attachRealtimeListeners() {
-      if (!fbDb) return;
-
-      unsubMeta = onSnapshot(getMetaDocRef(), (snap) => {
-        if (!snap.exists()) return;
-        const remote = normalizeMeta(snap.data());
-        if (remote.updatedAt > (store.meta.updatedAt || 0)) {
-          isRemoteApplying = true;
-          store.meta = remote;
-          saveCache();
-          applyThemeToDom(store.meta.theme);
-          renderDdayUI();
-          renderSettingsDdayList();
-          isRemoteApplying = false;
-        }
-      }, () => {});
-
-      unsubDays = onSnapshot(getDaysColRef(), (querySnap) => {
-        let changed = false;
-        querySnap.forEach((docSnap) => {
-          const key = docSnap.id;
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
-          const remote = normalizeDay(docSnap.data());
-          const local = store.days[key];
-          if (!local || remote.updatedAt > (local.updatedAt || 0)) {
-            store.days[key] = remote;
-            changed = true;
-          }
-        });
-        if (changed) {
-          saveCache();
-          if (!isUserActivelyEditing()) {
-            renderAll();
-          } else {
-            renderHome();
-            renderDdayUI();
-          }
-        }
-      }, () => {});
-    }
-
-    async function pullFreshFromServer(allowMigration = false) {
-      if (!fbDb || !fbConnected) return;
+    function generatePeachAppIcons() {
       try {
-        let metaSnap;
-        try { metaSnap = await getDocFromServer(getMetaDocRef()); }
-        catch { metaSnap = await getDoc(getMetaDocRef()); }
+        const c180 = document.createElement('canvas');
+        c180.width = 180;
+        c180.height = 180;
+        drawPeachIconToCanvas(c180);
+        const png180 = c180.toDataURL('image/png');
 
-        if (metaSnap.exists()) {
-          const remoteMeta = normalizeMeta(metaSnap.data());
-          if (remoteMeta.updatedAt >= (store.meta.updatedAt || 0)) {
-            store.meta = remoteMeta;
-            applyThemeToDom(store.meta.theme);
-          } else if (allowMigration && store.meta.updatedAt > 0) {
-            await setDoc(getMetaDocRef(), store.meta, { merge: true });
-          }
-        } else if (allowMigration) {
-          store.meta.updatedAt = Date.now();
-          await setDoc(getMetaDocRef(), store.meta, { merge: true });
-        }
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        if (appleLink) appleLink.href = png180;
 
-        let daysSnap;
-        try { daysSnap = await getDocsFromServer(getDaysColRef()); }
-        catch { daysSnap = await getDocs(getDaysColRef()); }
+        const c512 = document.createElement('canvas');
+        c512.width = 512;
+        c512.height = 512;
+        drawPeachIconToCanvas(c512);
+        const png512 = c512.toDataURL('image/png');
 
-        const remoteIds = new Set();
-        daysSnap.forEach((docSnap) => {
-          const key = docSnap.id;
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
-          remoteIds.add(key);
-          const remote = normalizeDay(docSnap.data());
-          const local = store.days[key];
-          if (!local || remote.updatedAt >= (local.updatedAt || 0)) {
-            store.days[key] = remote;
-          }
-        });
-
-        // One-time safe migration for local-only dates
-        if (allowMigration && !hasMigratedLocal) {
-          hasMigratedLocal = true;
-          const toUpload = {};
-          for (const [key, day] of Object.entries(store.days)) {
-            if (!remoteIds.has(key) && !isDayEmpty(day)) {
-              day.updatedAt = day.updatedAt || Date.now();
-              toUpload[key] = day;
-            }
-          }
-          if (Object.keys(toUpload).length > 0) {
-            await writeDaysBatchToCloud(toUpload);
-          }
-        }
-
-        saveCache();
-        if (!isUserActivelyEditing()) renderAll();
-      } catch (err) {
-        console.warn('Pull from server skipped:', err);
-      }
-    }
-
-    async function forceRefreshFromServer() {
-      if (!fbConnected) {
-        showToast('Local mode active', '💾');
-        return;
-      }
-      await pullFreshFromServer(false);
-      renderAll();
-      showToast('Refreshed', '↻');
-    }
-
-    function scheduleMetaSave(immediate = false) {
-      if (isRemoteApplying) return;
-      store.meta.updatedAt = Date.now();
-      saveCache();
-      clearTimeout(metaWriteTimer);
-      const run = async () => {
-        if (!fbDb || !fbConnected) return;
-        try {
-          await setDoc(getMetaDocRef(), store.meta, { merge: true });
-        } catch (e) {
-          console.warn('Meta write error:', e);
-        }
-      };
-      if (immediate) run();
-      else metaWriteTimer = setTimeout(run, 350);
-    }
-
-    function scheduleDaySave(dateKey = currentDate, immediate = false) {
-      if (isRemoteApplying) return;
-      const day = getDay(dateKey);
-      day.updatedAt = Date.now();
-      saveCache();
-
-      clearTimeout(dayWriteTimers[dateKey]);
-      const run = async () => {
-        if (!fbDb || !fbConnected) return;
-        try {
-          await setDoc(getDayDocRef(dateKey), deepClone(getDay(dateKey)));
-        } catch (e) {
-          console.warn('Day write error:', e);
-        }
-      };
-      if (immediate) run();
-      else dayWriteTimers[dateKey] = setTimeout(run, 400);
-    }
-
-    function flushDayNow(dateKey) {
-      const target = dateKey || currentDate;
-      clearTimeout(dayWriteTimers[target]);
-      scheduleDaySave(target, true);
-    }
-
-    async function writeDaysBatchToCloud(dayMap) {
-      if (!fbDb || !fbConnected) return;
-      try {
-        const batch = writeBatch(fbDb);
-        for (const [key, data] of Object.entries(dayMap)) {
-          batch.set(getDayDocRef(key), deepClone(data));
-        }
-        await batch.commit();
+        const manifest = {
+          name: 'My Peach Planner',
+          short_name: 'Peach Planner',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FFF6F4',
+          theme_color: '#F6A6A6',
+          icons: [
+            { src: png180, sizes: '180x180', type: 'image/png', purpose: 'any maskable' },
+            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
       } catch (e) {
-        console.warn('Batch write error:', e);
+        console.warn('Icon generation skipped:', e);
       }
     }
 
-    function saveCustomFirebaseConfig() {
-      const input = document.getElementById('custom-firebase-input');
-      const raw = (input?.value || '').trim();
-      if (!raw) {
-        showToast('Paste Firebase JSON config first', '⚠️');
-        return;
-      }
+    function downloadPeachIconPng() {
       try {
-        const parsed = JSON.parse(raw);
-        if (!parsed.apiKey || !parsed.projectId) {
-          showToast('apiKey and projectId are required', '⚠️');
-          return;
-        }
-        localStorage.setItem(CUSTOM_CFG_KEY, JSON.stringify(parsed));
-        initFirebaseSync();
-        showToast('Cloud config saved', '☁️');
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        drawPeachIconToCanvas(c);
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = 'my-peach-planner-icon.png';
+        a.click();
+        showToast('Peach icon saved!', '🍑');
       } catch (e) {
-        showToast('Invalid JSON format', '⚠️');
+        showToast('Could not save icon', '⚠️');
       }
     }
-
-    function resetCustomFirebaseConfig() {
-      try { localStorage.removeItem(CUSTOM_CFG_KEY); } catch (e) {}
-      const input = document.getElementById('custom-firebase-input');
-      if (input) input.value = '';
-      initFirebaseSync();
-      showToast('Cloud config reset', '🔄');
-    }
-
-    // Mobile Safari wake-up sync
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && fbConnected) {
-        pullFreshFromServer(false);
-      }
-    });
-    window.addEventListener('focus', () => {
-      if (fbConnected) pullFreshFromServer(false);
-    });
-    window.addEventListener('pageshow', (e) => {
-      if (e.persisted && fbConnected) pullFreshFromServer(false);
-    });
 
     // =========================================================
     // THEME & NAVIGATION
@@ -1655,6 +2174,8 @@
     function applyThemeToDom(theme) {
       const safe = THEME_ICONS[theme] ? theme : 'peach';
       document.documentElement.setAttribute('data-theme', safe);
+      const metaCol = document.getElementById('meta-theme-color');
+      if (metaCol) metaCol.setAttribute('content', THEME_META_COLORS[safe] || '#FFF6F4');
       const brand = document.getElementById('brand-icon');
       if (brand) brand.textContent = THEME_ICONS[safe];
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
@@ -1673,13 +2194,18 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['home', 'timetable', 'todo', 'timer', 'stats'].forEach(t => {
+      if (tab !== 'home' && decorateMode) {
+        decorateMode = false;
+        selectedStickerId = null;
+        updateDecorateUI();
+      }
+      ['home', 'calendar', 'timetable', 'todo', 'timer', 'stats'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         if (sec) sec.classList.toggle('hidden', t !== tab);
       });
 
       const dateBar = document.getElementById('shared-date-bar');
-      if (dateBar) dateBar.classList.toggle('hidden', tab === 'timer' || tab === 'stats');
+      if (dateBar) dateBar.classList.toggle('hidden', tab === 'calendar' || tab === 'timer' || tab === 'stats');
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab-btn') === tab;
@@ -1688,6 +2214,10 @@
       });
 
       if (tab === 'home') renderHome();
+      if (tab === 'calendar') {
+        calendarState.anchorDate = currentDate;
+        renderCalendar();
+      }
       if (tab === 'timetable') renderTimetable();
       if (tab === 'todo') renderTodoTab();
       if (tab === 'timer') renderTimer();
@@ -1775,6 +2305,48 @@
     // =========================================================
     // TAB 1: HOME (AT-A-GLANCE)
     // =========================================================
+    function getCurrentHourKeyIfToday() {
+      if (currentDate !== getTodayKey()) return null;
+      const h = new Date().getHours();
+      if (h < 6 || h > 24) return null;
+      return `${String(h).padStart(2, '0')}:00`;
+    }
+
+    function toggleHabit(idx) {
+      const day = getDay(currentDate);
+      if (!Array.isArray(day.habits)) day.habits = [false, false, false];
+      day.habits[idx] = !day.habits[idx];
+      scheduleDaySave(currentDate, true);
+      renderHome();
+    }
+
+    function saveHabitLabels() {
+      const labels = [0, 1, 2].map(i => {
+        const val = (document.getElementById(`habit-label-${i}`)?.value || '').trim();
+        return val || DEFAULT_HABIT_LABELS[i];
+      });
+      store.meta.habitLabels = labels;
+      scheduleMetaSave(true);
+      renderHome();
+      showToast('Habit stamps updated', '✨');
+    }
+
+    function triggerPastelConfetti() {
+      const colors = ['#F6A6A6', '#B8A1E8', '#F2C96B', '#8DC6F2', '#FFA8C5', '#94D3A2'];
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.width = `${6 + Math.random() * 6}px`;
+        p.style.height = `${8 + Math.random() * 6}px`;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.setProperty('--dur', `${1.6 + Math.random() * 1.2}s`);
+        p.style.animationDelay = `${Math.random() * 0.25}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3100);
+      }
+    }
+
     function renderHome() {
       const day = getDay(currentDate);
       renderDdayUI();
@@ -1795,8 +2367,28 @@
       const studyEl = document.getElementById('home-study-time');
       if (studyEl) studyEl.textContent = formatStudyHm(day.studySeconds);
 
+      // Daily Mini Habit Stamps
+      const habitBar = document.getElementById('home-habit-bar');
+      if (habitBar) {
+        const labels = store.meta.habitLabels || DEFAULT_HABIT_LABELS;
+        const states = Array.isArray(day.habits) ? day.habits : [false, false, false];
+        habitBar.innerHTML = [0, 1, 2].map(i => {
+          const active = Boolean(states[i]);
+          return `
+            <button type="button" onclick="toggleHabit(${i})"
+                    class="py-1 px-1 rounded-xl border text-[9.5px] sm:text-[10.5px] font-bold truncate transition active:scale-95"
+                    style="background-color: ${active ? 'var(--bar-primary)' : 'var(--bg-paper)'};
+                           border-color: ${active ? 'var(--bar-primary)' : 'var(--border-soft)'};
+                           color: ${active ? 'var(--bar-text)' : 'var(--text-muted)'};">
+              ${escapeHtml(labels[i] || DEFAULT_HABIT_LABELS[i])}
+            </button>
+          `;
+        }).join('');
+      }
+
       // Compact Timetable (Left Column)
       const ttEl = document.getElementById('home-timetable-list');
+      const nowHourKey = getCurrentHourKeyIfToday();
       if (ttEl) {
         ttEl.innerHTML = HOURS.map(h => {
           const k00 = `${String(h).padStart(2, '0')}:00`;
@@ -1805,13 +2397,16 @@
           const s30 = day.timetable[k30] || { text: '', color: 'none' };
           const combinedText = [s00.text, s30.text].filter(Boolean).join(' / ');
           const hl = (s00.color && s00.color !== 'none') ? s00.color : (s30.color || 'none');
+          const isNow = k00 === nowHourKey;
 
           return `
             <div onclick="openTimetableAt('${k00}')"
                  class="flex items-center border-b cursor-pointer transition hover:brightness-95 hl-${hl}"
-                 style="border-color: var(--border-line); min-height: 25px;">
-              <span class="w-10 sm:w-12 text-[10px] sm:text-[11px] font-bold text-center py-1 border-r shrink-0"
-                    style="color: var(--text-muted); border-color: var(--border-line);">${k00}</span>
+                 style="border-color: var(--border-line); min-height: 25px; ${isNow ? 'box-shadow: inset 3px 0 0 var(--accent);' : ''}">
+              <span class="w-11 sm:w-12 text-[10px] sm:text-[11px] font-bold text-center py-1 border-r shrink-0 flex items-center justify-center gap-0.5"
+                    style="color: ${isNow ? 'var(--accent)' : 'var(--text-muted)'}; border-color: var(--border-line);">
+                ${isNow ? '<span class="now-dot"></span>' : ''}${k00}
+              </span>
               <span class="flex-1 px-1.5 sm:px-2 py-0.5 text-[10.5px] sm:text-xs truncate font-semibold"
                     style="color: var(--text-main);">${escapeHtml(combinedText)}</span>
             </div>
@@ -1859,149 +2454,1408 @@
       if (memoPrev) {
         memoPrev.textContent = day.memo && day.memo.trim() ? day.memo.trim() : 'Write a daily note...';
       }
-    }
 
-    function openTimetableAt(slotKey) {
-      switchTab('timetable');
-      setTimeout(() => {
-        const input = document.getElementById(`tt-input-${slotKey.replace(':', '')}`);
-        if (input) {
-          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          input.focus();
-        }
-      }, 60);
+      // Freeform Decor Stickers
+      renderDecorStickers();
     }
 
     // =========================================================
-    // TAB 2: TIMETABLE
+    // FREEFORM STICKER DECORATING STUDIO
     // =========================================================
-    function renderHlPalette() {
-      const el = document.getElementById('hl-palette');
+    function getStickerDef(key) {
+      return DECOR_STICKERS.find(s => s.key === key) || DECOR_STICKERS[0];
+    }
+
+    function renderStickerPaletteGrid() {
+      const el = document.getElementById('sticker-palette-grid');
       if (!el) return;
-      el.innerHTML = `<span class="text-[11px] font-bold mr-0.5" style="color: var(--text-muted);">Highlight:</span>` +
-        HL_COLORS.map(c => {
-          const active = selectedHlColor === c;
-          return `
-            <button type="button" onclick="selectHlColor('${c}')"
-                    class="w-6 h-6 rounded-full dot-${c} transition-transform hover:scale-110"
-                    style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: 1.5px;"
-                    title="${c === 'none' ? 'Clear' : c}"></button>
-          `;
-        }).join('');
+      el.innerHTML = DECOR_STICKERS.map(s => `
+        <button type="button" onclick="addDecorSticker('${s.key}')"
+                class="w-11 h-11 rounded-xl border bg-white flex items-center justify-center shrink-0 transition hover:scale-110 active:scale-95"
+                style="border-color: var(--border-soft);" title="${s.label}">
+          ${s.svg ? `<span class="w-8 h-8 flex items-center justify-center">${s.svg}</span>` : `<span class="text-2xl leading-none">${s.emoji}</span>`}
+        </button>
+      `).join('');
     }
 
-    function selectHlColor(color) {
-      selectedHlColor = color;
-      renderHlPalette();
-    }
+    function updateDecorateUI() {
+      const btn = document.getElementById('btn-decorate-mode');
+      const label = document.getElementById('btn-decorate-label');
+      const hint = document.getElementById('decorate-hint');
+      const drawer = document.getElementById('sticker-studio-drawer');
+      const layer = document.getElementById('home-sticker-layer');
+      const selCtrls = document.getElementById('sticker-selected-controls');
 
-    function toggleHalfHourMode() {
-      halfHourMode = !halfHourMode;
-      const btn = document.getElementById('btn-half-hour');
-      if (btn) btn.textContent = `30m Split: ${halfHourMode ? 'ON' : 'OFF'}`;
-      renderTimetable();
-    }
-
-    function togglePaintMode() {
-      paintMode = !paintMode;
-      const btn = document.getElementById('btn-paint-mode');
       if (btn) {
-        btn.textContent = `Paint: ${paintMode ? 'ON' : 'OFF'}`;
-        btn.style.backgroundColor = paintMode ? 'var(--bar-primary)' : 'var(--bg-paper)';
-        btn.style.color = paintMode ? 'var(--bar-text)' : 'var(--text-muted)';
+        btn.style.backgroundColor = decorateMode ? 'var(--bar-primary)' : 'var(--bg-subtle)';
+        btn.style.color = decorateMode ? 'var(--bar-text)' : 'var(--text-main)';
+        btn.style.borderColor = decorateMode ? 'var(--bar-primary)' : 'var(--border-soft)';
       }
-      renderTimetable();
+      if (label) label.textContent = decorateMode ? 'Done' : 'Decorate';
+      if (hint) hint.classList.toggle('hidden', !decorateMode);
+      if (drawer) drawer.classList.toggle('hidden', !decorateMode);
+      if (layer) layer.classList.toggle('decorate-active', decorateMode);
+      if (selCtrls) selCtrls.classList.toggle('hidden', !decorateMode || !selectedStickerId);
     }
 
-    function getActiveSlotKeys() {
-      const keys = [];
-      for (const h of HOURS) {
-        const hh = String(h).padStart(2, '0');
-        keys.push(`${hh}:00`);
-        if (halfHourMode && h < 24) keys.push(`${hh}:30`);
+    function toggleDecorateMode() {
+      decorateMode = !decorateMode;
+      if (decorateMode) {
+        renderStickerPaletteGrid();
+      } else {
+        selectedStickerId = null;
       }
-      return keys;
+      updateDecorateUI();
+      renderDecorStickers();
     }
 
-    function computePlannedHours(day) {
-      let mins = 0;
-      for (const h of HOURS) {
-        const hh = String(h).padStart(2, '0');
-        const s00 = day.timetable[`${hh}:00`];
-        const s30 = day.timetable[`${hh}:30`];
-        const has00 = s00 && ((s00.text && s00.text.trim()) || (s00.color && s00.color !== 'none'));
-        const has30 = s30 && ((s30.text && s30.text.trim()) || (s30.color && s30.color !== 'none'));
-        if (has00 && has30) mins += 60;
-        else if (has00) mins += halfHourMode ? 30 : 60;
-        else if (has30) mins += 30;
-      }
-      const hPart = Math.floor(mins / 60);
-      const mPart = mins % 60;
-      return mPart > 0 ? `${hPart}h ${mPart}m planned` : `${hPart}h planned`;
-    }
-
-    function renderTimetable() {
+    function addDecorSticker(key) {
       const day = getDay(currentDate);
-      const chip = document.getElementById('timetable-hours-chip');
-      if (chip) chip.textContent = computePlannedHours(day);
+      if (!Array.isArray(day.decorStickers)) day.decorStickers = [];
+      const offset = (day.decorStickers.length % 5) * 6;
+      const newSticker = {
+        id: generateId(),
+        key,
+        x: Math.min(82, 42 + offset),
+        y: Math.min(82, 34 + offset),
+        scale: 1,
+        rot: Math.round((Math.random() - 0.5) * 18)
+      };
+      day.decorStickers.push(newSticker);
+      selectedStickerId = newSticker.id;
+      scheduleDaySave(currentDate, true);
+      updateDecorateUI();
+      renderDecorStickers();
+    }
 
-      const list = document.getElementById('timetable-list');
-      if (!list) return;
-      const keys = getActiveSlotKeys();
+    function renderDecorStickers() {
+      const layer = document.getElementById('home-sticker-layer');
+      if (!layer) return;
+      const day = getDay(currentDate);
+      const list = Array.isArray(day.decorStickers) ? day.decorStickers : [];
 
-      list.innerHTML = keys.map(k => {
-        const slot = day.timetable[k] || { text: '', color: 'none' };
-        const isHalf = k.endsWith(':30');
-        const safeId = `tt-input-${k.replace(':', '')}`;
+      if (selectedStickerId && !list.some(s => s.id === selectedStickerId)) {
+        selectedStickerId = null;
+      }
+      updateDecorateUI();
 
+      layer.innerHTML = list.map(st => {
+        const def = getStickerDef(st.key);
+        const isSel = decorateMode && selectedStickerId === st.id;
+        const inner = def.svg ? def.svg : `<span style="font-size:38px; line-height:1;">${def.emoji}</span>`;
         return `
-          <div class="flex items-center border-b transition hl-${slot.color || 'none'}"
-               style="border-color: var(--border-line);"
-               onclick="${paintMode ? `paintSlot('${k}')` : ''}">
-            <div class="w-14 sm:w-16 text-center py-2.5 text-xs font-bold border-r shrink-0 select-none"
-                 style="color: ${isHalf ? 'var(--text-muted)' : 'var(--text-main)'}; border-color: var(--border-line); opacity: ${isHalf ? '0.7' : '1'};">
-              ${k}
-            </div>
-            <input type="text" id="${safeId}" value="${escapeHtml(slot.text || '')}"
-                   placeholder="${paintMode ? 'Tap to highlight' : ''}"
-                   ${paintMode ? 'readonly' : ''}
-                   oninput="updateSlotText('${k}', this.value)"
-                   onblur="flushDayNow(currentDate)"
-                   class="flex-1 bg-transparent px-3 py-2 focus:outline-none min-w-0 font-semibold ${paintMode ? 'cursor-pointer' : ''}"
-                   style="color: var(--text-main);" />
-            <button type="button" onclick="event.stopPropagation(); paintSlot('${k}')"
-                    class="w-6 h-6 mr-2 rounded-full dot-${slot.color || 'none'} shrink-0 transition-transform hover:scale-110"
-                    title="Apply selected highlight"></button>
+          <div class="placed-sticker ${isSel ? 'selected' : ''}"
+               data-sticker-id="${st.id}"
+               onpointerdown="startStickerDrag(event, '${st.id}')"
+               onclick="event.stopPropagation(); selectDecorSticker('${st.id}')"
+               style="left: ${st.x}%; top: ${st.y}%; transform: translate(-50%, -50%) scale(${st.scale}) rotate(${st.rot}deg);">
+            ${inner}
           </div>
         `;
       }).join('');
     }
 
-    function updateSlotText(slotKey, val) {
-      const day = getDay(currentDate);
-      if (!day.timetable[slotKey]) day.timetable[slotKey] = { text: '', color: 'none' };
-      day.timetable[slotKey].text = val;
-      if (!val.trim() && day.timetable[slotKey].color === 'none') {
-        delete day.timetable[slotKey];
+    function selectDecorSticker(id) {
+      if (!decorateMode) return;
+      selectedStickerId = id;
+      updateDecorateUI();
+      renderDecorStickers();
+    }
+
+    function deselectDecorSticker(e) {
+      if (!decorateMode) return;
+      if (e.target.id === 'home-sticker-layer') {
+        selectedStickerId = null;
+        updateDecorateUI();
+        renderDecorStickers();
       }
+    }
+
+    function adjustSelectedSticker(prop, delta) {
+      if (!selectedStickerId) return;
+      const day = getDay(currentDate);
+      const st = (day.decorStickers || []).find(s => s.id === selectedStickerId);
+      if (!st) return;
+      if (prop === 'scale') {
+        st.scale = Math.round(Math.min(2.0, Math.max(0.5, st.scale + delta)) * 100) / 100;
+      } else if (prop === 'rot') {
+        st.rot = (st.rot + delta) % 360;
+      }
+      scheduleDaySave(currentDate, true);
+      renderDecorStickers();
+    }
+
+    function deleteSelectedSticker() {
+      if (!selectedStickerId) return;
+      const day = getDay(currentDate);
+      day.decorStickers = (day.decorStickers || []).filter(s => s.id !== selectedStickerId);
+      selectedStickerId = null;
+      scheduleDaySave(currentDate, true);
+      updateDecorateUI();
+      renderDecorStickers();
+    }
+
+    function clearAllDecorStickers() {
+      const day = getDay(currentDate);
+      if (!day.decorStickers || day.decorStickers.length === 0) return;
+      day.decorStickers = [];
+      selectedStickerId = null;
+      scheduleDaySave(currentDate, true);
+      updateDecorateUI();
+      renderDecorStickers();
+      showToast('Stickers cleared', '🎀');
+    }
+
+    function startStickerDrag(e, stickerId) {
+      if (!decorateMode) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      selectedStickerId = stickerId;
+      updateDecorateUI();
+
+      const layer = document.getElementById('home-sticker-layer');
+      const day = getDay(currentDate);
+      const st = (day.decorStickers || []).find(s => s.id === stickerId);
+      if (!layer || !st) return;
+
+      const el = layer.querySelector(`[data-sticker-id="${stickerId}"]`);
+      layer.querySelectorAll('.placed-sticker').forEach(node => {
+        node.classList.toggle('selected', node.getAttribute('data-sticker-id') === stickerId);
+      });
+
+      const rect = layer.getBoundingClientRect();
+      let moved = false;
+
+      const onMove = (ev) => {
+        moved = true;
+        const xPct = ((ev.clientX - rect.left) / rect.width) * 100;
+        const yPct = ((ev.clientY - rect.top) / rect.height) * 100;
+        st.x = Math.round(Math.min(94, Math.max(6, xPct)) * 10) / 10;
+        st.y = Math.round(Math.min(94, Math.max(6, yPct)) * 10) / 10;
+        if (el) {
+          el.style.left = `${st.x}%`;
+          el.style.top = `${st.y}%`;
+        }
+      };
+
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (moved) scheduleDaySave(currentDate, true);
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    // =========================================================
+    // TAB 2: CALENDAR (MONTH & WEEK VIEW + DAY DETAIL)
+    // =========================================================
+    function setCalendarView(view) {
+      calendarState.view = view;
+      renderCalendar();
+    }
+
+    function shiftCalendarPeriod(delta) {
+      const d = parseDateKey(calendarState.anchorDate);
+      if (calendarState.view === 'month') {
+        d.setDate(1);
+        d.setMonth(d.getMonth() + delta);
+      } else {
+        d.setDate(d.getDate() + delta * 7);
+      }
+      calendarState.anchorDate = formatDateKey(d);
+      renderCalendar();
+    }
+
+    function goCalendarToday() {
+      const today = getTodayKey();
+      calendarState.anchorDate = today;
+      currentDate = today;
+      renderCalendar();
+      renderDateBar();
+    }
+
+    function selectCalendarDate(dateKey) {
+      currentDate = dateKey;
+      calendarState.anchorDate = dateKey;
+      renderDateBar();
+      renderCalendar();
+    }
+
+    function getDaySummaryBadges(dateKey) {
+      const day = store.days[dateKey];
+      if (!day) return { hasData: false, slots: 0, done: 0, total: 0, sticker: '', colors: [] };
+      const slotEntries = Object.values(day.timetable || {}).filter(s => s && ((s.text && s.text.trim()) || (s.color && s.color !== 'none')));
+      const todos = Array.isArray(day.todos) ? day.todos : [];
+      const done = todos.filter(t => t.done).length;
+      const colors = [];
+      slotEntries.forEach(s => { if (s.color && s.color !== 'none' && !colors.includes(s.color)) colors.push(s.color); });
+      todos.forEach(t => { if (t.color && !colors.includes(t.color)) colors.push(t.color); });
+      const hasData = slotEntries.length > 0 || todos.length > 0 || Boolean(day.memo && day.memo.trim()) || (day.studySeconds || 0) > 0;
+      return {
+        hasData,
+        slots: slotEntries.length,
+        done,
+        total: todos.length,
+        sticker: hasData ? (day.sticker || '🍑') : '',
+        colors: colors.slice(0, 4)
+      };
+    }
+
+    function getDdaysOnDate(dateKey) {
+      return ensurePinnedDday(store.meta.ddays).filter(d => d.date === dateKey);
+    }
+
+    function renderCalendar() {
+      const isMonth = calendarState.view === 'month';
+      const btnM = document.getElementById('cal-btn-month');
+      const btnW = document.getElementById('cal-btn-week');
+      if (btnM) {
+        btnM.style.backgroundColor = isMonth ? 'var(--bar-primary)' : 'transparent';
+        btnM.style.color = isMonth ? 'var(--bar-text)' : 'var(--text-muted)';
+      }
+      if (btnW) {
+        btnW.style.backgroundColor = !isMonth ? 'var(--bar-primary)' : 'transparent';
+        btnW.style.color = !isMonth ? 'var(--bar-text)' : 'var(--text-muted)';
+      }
+
+      document.getElementById('calendar-month-view')?.classList.toggle('hidden', !isMonth);
+      document.getElementById('calendar-week-view')?.classList.toggle('hidden', isMonth);
+
+      if (isMonth) renderMonthCalendar();
+      else renderWeekCalendar();
+
+      renderCalendarDayDetail();
+    }
+
+    function renderMonthCalendar() {
+      const anchor = parseDateKey(calendarState.anchorDate);
+      const year = anchor.getFullYear();
+      const month = anchor.getMonth();
+      const titleEl = document.getElementById('calendar-period-title');
+      if (titleEl) titleEl.textContent = `${MONTH_NAMES[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = firstDay.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+      const todayKey = getTodayKey();
+
+      const cells = [];
+      for (let i = 0; i < totalCells; i++) {
+        const cellDate = new Date(year, month, 1 - startOffset + i);
+        const key = formatDateKey(cellDate);
+        const inMonth = cellDate.getMonth() === month;
+        const isToday = key === todayKey;
+        const isSelected = key === currentDate;
+        const info = getDaySummaryBadges(key);
+        const ddaysHere = getDdaysOnDate(key);
+        const dow = cellDate.getDay();
+
+        cells.push(`
+          <button type="button" onclick="selectCalendarDate('${key}')"
+                  class="cal-cell rounded-2xl p-1 sm:p-1.5 border text-left flex flex-col justify-between relative overflow-hidden"
+                  style="background-color: ${isSelected ? 'var(--accent-soft)' : (inMonth ? 'var(--bg-paper)' : 'var(--bg-subtle)')};
+                         border-color: ${isSelected ? 'var(--bar-primary)' : 'var(--border-soft)'};
+                         border-width: ${isSelected ? '2px' : '1px'};
+                         opacity: ${inMonth ? '1' : '0.48'};">
+            <div class="flex items-center justify-between w-full gap-0.5">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10.5px] sm:text-xs font-extrabold"
+                    style="background-color: ${isToday ? 'var(--bar-primary)' : 'transparent'};
+                           color: ${isToday ? 'var(--bar-text)' : (dow === 0 ? '#F43F5E' : dow === 6 ? '#38BDF8' : 'var(--text-main)')};">
+                ${cellDate.getDate()}
+              </span>
+              ${info.sticker ? `<span class="text-xs sm:text-sm leading-none">${info.sticker}</span>` : ''}
+            </div>
+
+            <div class="w-full mt-0.5 space-y-0.5">
+              ${ddaysHere.length > 0 ? `
+                <div class="text-[8.5px] sm:text-[9.5px] font-extrabold px-1 py-0.2 rounded truncate"
+                     style="background-color: var(--bar-primary); color: var(--bar-text);">
+                  📌 ${escapeHtml(ddaysHere[0].title)}
+                </div>
+              ` : ''}
+              ${info.hasData ? `
+                <div class="flex items-center gap-0.5 flex-wrap">
+                  ${info.colors.map(c => `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full dot-${c}"></span>`).join('')}
+                  ${info.total > 0 ? `<span class="text-[8.5px] sm:text-[9.5px] font-bold ml-auto" style="color: var(--text-muted);">${info.done}/${info.total}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </button>
+        `);
+      }
+
+      const grid = document.getElementById('calendar-month-grid');
+      if (grid) grid.innerHTML = cells.join('');
+    }
+
+    function renderWeekCalendar() {
+      const anchor = parseDateKey(calendarState.anchorDate);
+      const startOfWeek = new Date(anchor);
+      startOfWeek.setDate(anchor.getDate() - anchor.getDay());
+      const endOfWeek = new Date(startOfWeek);
+      endOfWeek.setDate(startOfWeek.getDate() + 6);
+
+      const titleEl = document.getElementById('calendar-period-title');
+      if (titleEl) {
+        const sMonth = MONTH_NAMES[startOfWeek.getMonth()].slice(0, 3);
+        const eMonth = MONTH_NAMES[endOfWeek.getMonth()].slice(0, 3);
+        titleEl.textContent = `${sMonth} ${startOfWeek.getDate()} – ${eMonth} ${endOfWeek.getDate()}, ${endOfWeek.getFullYear()}`;
+      }
+
+      const todayKey = getTodayKey();
+      const cols = [];
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        const key = formatDateKey(d);
+        const day = store.days[key] || createEmptyDay();
+        const isToday = key === todayKey;
+        const isSelected = key === currentDate;
+        const ddaysHere = getDdaysOnDate(key);
+
+        const filledSlots = Object.entries(day.timetable || {})
+          .filter(([, v]) => v && v.text && v.text.trim())
+          .sort(([a], [b]) => a.localeCompare(b));
+        const todos = day.todos || [];
+        const doneCount = todos.filter(t => t.done).length;
+
+        cols.push(`
+          <div onclick="selectCalendarDate('${key}')"
+               class="rounded-2xl p-2.5 border cursor-pointer transition flex flex-col gap-1.5"
+               style="background-color: ${isSelected ? 'var(--accent-soft)' : 'var(--bg-paper)'};
+                      border-color: ${isSelected ? 'var(--bar-primary)' : 'var(--border-soft)'};
+                      border-width: ${isSelected ? '2px' : '1px'};">
+            <div class="flex items-center justify-between pb-1.5 border-b" style="border-color: var(--border-soft);">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold ${i === 0 ? 'text-rose-400' : i === 6 ? 'text-sky-400' : ''}"
+                      style="${i !== 0 && i !== 6 ? 'color: var(--text-muted);' : ''}">${DAY_NAMES[i]}</span>
+                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold"
+                      style="background-color: ${isToday ? 'var(--bar-primary)' : 'transparent'};
+                             color: ${isToday ? 'var(--bar-text)' : 'var(--text-main)'};">
+                  ${d.getDate()}
+                </span>
+              </div>
+              <span class="text-sm">${!isDayEmpty(day) ? (day.sticker || '🍑') : ''}</span>
+            </div>
+
+            ${ddaysHere.map(dd => `
+              <div class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg truncate"
+                   style="background-color: var(--bar-primary); color: var(--bar-text);">📌 ${escapeHtml(dd.title)}</div>
+            `).join('')}
+
+            ${filledSlots.length > 0 ? `
+              <div class="space-y-1">
+                ${filledSlots.slice(0, 4).map(([slotK, slotV]) => `
+                  <div class="text-[10px] px-1.5 py-0.5 rounded-lg truncate font-semibold hl-${slotV.color || 'peach'}">
+                    <span class="opacity-65 mr-1">${slotK.slice(0, 2)}h</span>${escapeHtml(slotV.text)}
+                  </div>
+                `).join('')}
+                ${filledSlots.length > 4 ? `<div class="text-[9.5px] font-bold pl-1" style="color: var(--text-muted);">+${filledSlots.length - 4} more</div>` : ''}
+              </div>
+            ` : ''}
+
+            ${todos.length > 0 ? `
+              <div class="space-y-0.5 pt-1 border-t" style="border-color: var(--border-soft);">
+                ${todos.slice(0, 3).map(t => `
+                  <div class="text-[10px] flex items-center gap-1 truncate ${t.done ? 'line-through opacity-50' : ''}">
+                    <span class="w-1.5 h-1.5 rounded-full dot-${t.color} shrink-0"></span>
+                    <span class="truncate">${escapeHtml(t.text)}</span>
+                  </div>
+                `).join('')}
+                <div class="text-[9.5px] font-bold pt-0.5" style="color: var(--accent);">✅ ${doneCount}/${todos.length} done</div>
+              </div>
+            ` : ''}
+
+            ${filledSlots.length === 0 && todos.length === 0 && ddaysHere.length === 0 ? `
+              <div class="text-[10px] py-3 text-center opacity-50" style="color: var(--text-muted);">No plans</div>
+            ` : ''}
+          </div>
+        `);
+      }
+
+      const grid = document.getElementById('calendar-week-grid');
+      if (grid) grid.innerHTML = cols.join('');
+    }
+
+    function renderCalendarDayDetail() {
+      const mount = document.getElementById('calendar-day-detail');
+      if (!mount) return;
+      const day = getDay(currentDate);
+      const filledSlots = Object.entries(day.timetable || {})
+        .filter(([, v]) => v && ((v.text && v.text.trim()) || (v.color && v.color !== 'none')))
+        .sort(([a], [b]) => a.localeCompare(b));
+      const todos = day.todos || [];
+      const doneCount = todos.filter(t => t.done).length;
+
+      mount.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${day.sticker || '🍑'}</span>
+            <div>
+              <div class="font-display text-sm sm:text-base font-bold">${formatDisplayDate(currentDate)}</div>
+              <div class="text-[11px] font-semibold" style="color: var(--text-muted);">
+                ${filledSlots.length} slot(s) · ${doneCount}/${todos.length} To do · ⏱️ ${formatStudyHm(day.studySeconds)}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="switchTab('home')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition hover:opacity-90"
+                    style="background-color: var(--bar-primary); color: var(--bar-text);">Open Day</button>
+            <button type="button" onclick="switchTab('timetable')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">Timetable</button>
+            <button type="button" onclick="switchTab('todo')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">To do</button>
+            <button type="button" onclick="openPrintModal()"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">🖨️</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-extrabold mb-2" style="color: var(--accent);">🕒 Timetable</div>
+            ${filledSlots.length === 0 ? `
+              <div class="text-xs py-3 text-center" style="color: var(--text-muted);">No timetable plans yet</div>
+            ` : `
+              <div class="space-y-1 max-h-48 overflow-y-auto pr-1">
+                ${filledSlots.map(([k, v]) => `
+                  <div class="flex items-center gap-2 px-2 py-1 rounded-xl text-xs font-semibold hl-${v.color || 'none'} border" style="border-color: var(--border-soft);">
+                    <span class="font-bold opacity-70 shrink-0">${k}</span>
+                    <span class="truncate">${escapeHtml(v.text || '(Highlighted)')}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <div class="p-3 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-extrabold mb-2" style="color: var(--accent);">✅ To do</div>
+            ${todos.length === 0 ? `
+              <div class="text-xs py-3 text-center" style="color: var(--text-muted);">No To do items yet</div>
+            ` : `
+              <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                ${todos.map(t => `
+                  <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input type="checkbox" class="paper-checkbox paper-checkbox-sm" ${t.done ? 'checked' : ''}
+                           onchange="toggleTodoDone('${t.id}'); renderCalendar();" />
+                    <span class="w-2 h-2 rounded-full dot-${t.color} shrink-0"></span>
+                    <span class="truncate ${t.done ? 'line-through opacity-50' : ''}">${t.priority ? '⭐ ' : ''}${escapeHtml(t.text)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            `}
+            ${day.memo && day.memo.trim() ? `
+              <div class="mt-2.5 pt-2 border-t text-[11px] italic" style="border-color: var(--border-soft); color: var(--text-muted);">
+                ✍️ ${escapeHtml(day.memo)}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // DAILY SCHEDULE PRINT & HIGH-RES PNG SHEET EXPORTER
+    // =========================================================
+    function openPrintModal() {
+      const label = document.getElementById('print-modal-date-label');
+      if (label) label.textContent = formatDisplayDate(currentDate);
+      refreshPrintModalControls();
+      buildPrintSheetHtml();
+      renderDailySheetToCanvas();
+      document.getElementById('print-modal').classList.remove('hidden');
+    }
+
+    function setPrintSize(sizeKey) {
+      if (!PAPER_SIZES[sizeKey]) return;
+      printOptions.size = sizeKey;
+      refreshPrintModalControls();
+      buildPrintSheetHtml();
+      renderDailySheetToCanvas();
+    }
+
+    function togglePrintFinish() {
+      printOptions.stationeryFinish = !printOptions.stationeryFinish;
+      refreshPrintModalControls();
+      buildPrintSheetHtml();
+      renderDailySheetToCanvas();
+    }
+
+    function refreshPrintModalControls() {
+      const cfg = PAPER_SIZES[printOptions.size] || PAPER_SIZES.a4;
+      const specEl = document.getElementById('print-size-spec');
+      if (specEl) specEl.textContent = cfg.spec;
+
+      document.querySelectorAll('[data-print-size]').forEach(btn => {
+        const active = btn.getAttribute('data-print-size') === printOptions.size;
+        btn.style.backgroundColor = active ? 'var(--bar-primary)' : 'transparent';
+        btn.style.color = active ? 'var(--bar-text)' : 'var(--text-muted)';
+      });
+
+      const finBtn = document.getElementById('btn-print-finish');
+      if (finBtn) {
+        finBtn.textContent = printOptions.stationeryFinish ? 'ON' : 'OFF';
+        finBtn.style.backgroundColor = printOptions.stationeryFinish ? 'var(--bar-primary)' : 'var(--bg-paper)';
+        finBtn.style.color = printOptions.stationeryFinish ? 'var(--bar-text)' : 'var(--text-muted)';
+      }
+
+      const pageStyle = document.getElementById('dynamic-print-page-style');
+      if (pageStyle) {
+        pageStyle.textContent = `@media print { @page { size: ${cfg.cssSize}; margin: ${cfg.cssMargin}; } }`;
+      }
+    }
+
+    function buildSinglePrintCardHtml(compact, showFinish) {
+      const day = getDay(currentDate);
+      const activeDday = getActiveDday();
+      const ddayText = calcDdayText(activeDday.date, currentDate);
+      const styles = getComputedStyle(document.documentElement);
+      const barPrimary = styles.getPropertyValue('--bar-primary').trim() || '#F6A6A6';
+      const barSecondary = styles.getPropertyValue('--bar-secondary').trim() || '#FAD2D2';
+      const barText = styles.getPropertyValue('--bar-text').trim() || '#FFFFFF';
+      const borderSoft = styles.getPropertyValue('--border-soft').trim() || '#F5DFDF';
+      const bgSubtle = styles.getPropertyValue('--bg-subtle').trim() || '#FFF0EE';
+      const habitLabels = store.meta.habitLabels || DEFAULT_HABIT_LABELS;
+      const habitStates = Array.isArray(day.habits) ? day.habits : [false, false, false];
+
+      const rowMinH = compact ? 18 : 26;
+      const fontSz = compact ? 9.5 : 11.5;
+
+      const timetableRows = HOURS.map(h => {
+        const k00 = `${String(h).padStart(2, '0')}:00`;
+        const k30 = `${String(h).padStart(2, '0')}:30`;
+        const s00 = day.timetable[k00] || { text: '', color: 'none' };
+        const s30 = day.timetable[k30] || { text: '', color: 'none' };
+        const combined = [s00.text, s30.text].filter(Boolean).join(' / ');
+        const hl = (s00.color && s00.color !== 'none') ? s00.color : (s30.color || 'none');
+        return `
+          <div style="display:flex; align-items:center; border-bottom:1px solid ${borderSoft}; min-height:${rowMinH}px; background:${HL_HEX[hl] || 'transparent'};">
+            <div style="width:${compact ? 38 : 50}px; text-align:center; font-size:${compact ? 8.5 : 10.5}px; font-weight:700; color:#8A7070; border-right:1px solid ${borderSoft}; padding:2px 0;">${k00}</div>
+            <div style="flex:1; padding:2px 6px; font-size:${fontSz}px; font-weight:600; color:#4A3838; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(combined)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const todoRows = [];
+      const minTodoRows = Math.max(compact ? 10 : 12, day.todos.length);
+      for (let i = 0; i < minTodoRows; i++) {
+        const t = day.todos[i];
+        todoRows.push(`
+          <div style="display:flex; align-items:center; gap:6px; border-bottom:1px solid ${borderSoft}; min-height:${rowMinH}px; padding:2px 4px;">
+            <span style="width:${compact ? 11 : 13}px; height:${compact ? 11 : 13}px; border-radius:3.5px; border:1.5px solid ${barPrimary}; display:inline-flex; align-items:center; justify-content:center; font-size:9px; background:${t && t.done ? barPrimary : '#FFFFFF'}; color:${barText}; flex-shrink:0;">
+              ${t && t.done ? '✓' : ''}
+            </span>
+            ${t ? `<span style="width:6px; height:6px; border-radius:99px; background:${DOT_HEX[t.color] || barPrimary}; flex-shrink:0;"></span>` : ''}
+            <span style="font-size:${fontSz}px; font-weight:600; color:#4A3838; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; ${t && t.done ? 'text-decoration:line-through; opacity:0.55;' : ''}">
+              ${t ? `${t.priority ? '⭐ ' : ''}${escapeHtml(t.text)}` : ''}
+            </span>
+          </div>
+        `);
+      }
+
+      const stickerOverlays = (day.decorStickers || []).map(st => {
+        const def = getStickerDef(st.key);
+        const sFactor = compact ? st.scale * 0.72 : st.scale;
+        const inner = def.svg ? def.svg : `<span style="font-size:${compact ? 26 : 36}px;">${def.emoji}</span>`;
+        return `
+          <div style="position:absolute; left:${st.x}%; top:${st.y}%; transform:translate(-50%,-50%) scale(${sFactor}) rotate(${st.rot}deg); pointer-events:none; opacity:0.9;">
+            ${inner}
+          </div>
+        `;
+      }).join('');
+
+      const binderHoles = showFinish ? `
+        <div style="position:absolute; left:6px; top:16%; bottom:16%; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none;">
+          ${[0,1,2,3,4,5].map(() => `<span style="width:8px; height:8px; border-radius:99px; border:1.5px solid ${borderSoft}; background:#FFFFFF;"></span>`).join('')}
+        </div>
+      ` : '';
+
+      const washiHtml = showFinish ? `
+        <div style="position:absolute; top:-6px; left:24px; width:56px; height:14px; background:${barSecondary}; opacity:0.85; transform:rotate(-3deg); border-radius:2px;"></div>
+        <div style="position:absolute; top:-6px; right:24px; width:56px; height:14px; background:${barSecondary}; opacity:0.85; transform:rotate(3deg); border-radius:2px;"></div>
+      ` : '';
+
+      return `
+        <div style="position:relative; border:2px solid ${borderSoft}; border-radius:18px; padding:${compact ? '12px 12px 12px 20px' : '18px 18px 18px 26px'}; background:#FFFDFB; font-family:'Nunito',sans-serif; overflow:hidden; box-sizing:border-box;">
+          ${washiHtml}
+          ${binderHoles}
+          ${stickerOverlays}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:${compact ? 8 : 12}px; padding-bottom:${compact ? 6 : 8}px; border-bottom:1.8px solid ${borderSoft};">
+            <div style="font-family:'Quicksand',sans-serif; font-size:${compact ? 14 : 19}px; font-weight:700; color:#594343;">🍑 My Peach Planner</div>
+            <div style="font-size:${compact ? 10 : 12.5}px; font-weight:700; color:#8A7070;">${formatDisplayDate(currentDate)}</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:${compact ? 10 : 16}px;">
+            <div>
+              <div style="background:${barPrimary}; color:${barText}; border-radius:8px; padding:${compact ? '4px 8px' : '6px 12px'}; font-weight:700; font-size:${compact ? 10.5 : 12.5}px; margin-bottom:4px;">Timetable</div>
+              <div style="border-top:1px solid ${borderSoft};">${timetableRows}</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:${compact ? 8 : 11}px;">
+              <div style="background:${bgSubtle}; border:1px solid ${borderSoft}; border-radius:12px; padding:${compact ? '7px 9px' : '11px 13px'};">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:${compact ? 9 : 10.5}px; font-weight:700; color:#8A7070;">Today is · ${escapeHtml(activeDday.title)}</div>
+                    <div style="font-family:'Quicksand',sans-serif; font-size:${compact ? 22 : 32}px; font-weight:700; color:${barPrimary}; line-height:1.1;">${ddayText}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:${compact ? 20 : 26}px;">${day.sticker || '🍑'}</div>
+                    <div style="font-size:${compact ? 9 : 10.5}px; font-weight:700; color:#8A7070; margin-top:2px;">⏱️ ${formatStudyHm(day.studySeconds)}</div>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:6px; padding-top:6px; border-top:1px solid ${borderSoft};">
+                  ${[0,1,2].map(i => `
+                    <div style="text-align:center; font-size:${compact ? 8 : 9.5}px; font-weight:700; padding:2px 3px; border-radius:6px; border:1px solid ${habitStates[i] ? barPrimary : borderSoft}; background:${habitStates[i] ? barPrimary : '#FFFFFF'}; color:${habitStates[i] ? barText : '#8A7070'};">
+                      ${escapeHtml(habitLabels[i] || DEFAULT_HABIT_LABELS[i])}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div style="background:${barPrimary}; color:${barText}; border-radius:8px; padding:${compact ? '4px 8px' : '6px 12px'}; font-weight:700; font-size:${compact ? 10.5 : 12.5}px; margin-bottom:4px;">To do</div>
+                <div style="border-top:1px solid ${borderSoft};">${todoRows.join('')}</div>
+              </div>
+
+              <div style="background:${bgSubtle}; border:1px solid ${borderSoft}; border-radius:10px; padding:${compact ? '6px 8px' : '9px 11px'}; min-height:${compact ? 42 : 62}px;">
+                <div style="font-size:${compact ? 9 : 10.5}px; font-weight:700; color:#8A7070; margin-bottom:3px;">✍️ Note</div>
+                <div style="font-size:${fontSz}px; color:#594343; white-space:pre-wrap;">${escapeHtml(day.memo || '')}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildPrintSheetHtml() {
+      const mount = document.getElementById('print-sheet');
+      if (!mount) return;
+      const cfg = PAPER_SIZES[printOptions.size] || PAPER_SIZES.a4;
+
+      if (cfg.twoup) {
+        const card = buildSinglePrintCardHtml(true, printOptions.stationeryFinish);
+        mount.innerHTML = `
+          <div style="display:grid; grid-template-columns:1fr 16px 1fr; align-items:stretch; width:100%;">
+            <div>${card}</div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; color:#B09A9A; font-size:11px;">
+              <div style="flex:1; border-left:1.5px dashed #D8C4C4;"></div>
+              <span style="margin:4px 0;">✂</span>
+              <div style="flex:1; border-left:1.5px dashed #D8C4C4;"></div>
+            </div>
+            <div>${card}</div>
+          </div>
+        `;
+      } else {
+        mount.innerHTML = `
+          <div style="max-width:${cfg.sheetMaxW}; margin:0 auto;">
+            ${buildSinglePrintCardHtml(cfg.compact, printOptions.stationeryFinish)}
+          </div>
+        `;
+      }
+    }
+
+    function drawSheetCardOnCanvas(ctx, ox, oy, W, H, showFinish) {
+      const styles = getComputedStyle(document.documentElement);
+      const bgPaper = styles.getPropertyValue('--bg-paper').trim() || '#FFFDFB';
+      const bgSubtle = styles.getPropertyValue('--bg-subtle').trim() || '#FFF0EE';
+      const barPrimary = styles.getPropertyValue('--bar-primary').trim() || '#F6A6A6';
+      const barSecondary = styles.getPropertyValue('--bar-secondary').trim() || '#FAD2D2';
+      const barText = styles.getPropertyValue('--bar-text').trim() || '#FFFFFF';
+      const borderLine = styles.getPropertyValue('--border-line').trim() || '#F0E0E0';
+      const textMain = styles.getPropertyValue('--text-main').trim() || '#594343';
+      const textMuted = styles.getPropertyValue('--text-muted').trim() || '#A68A8A';
+
+      const day = getDay(currentDate);
+      const activeDday = getActiveDday();
+      const ddayText = calcDdayText(activeDday.date, currentDate);
+      const habitLabels = store.meta.habitLabels || DEFAULT_HABIT_LABELS;
+      const habitStates = Array.isArray(day.habits) ? day.habits : [false, false, false];
+      const sc = W / 1240; // proportional scale factor
+
+      ctx.save();
+      ctx.translate(ox, oy);
+
+      // Card fill & outer stationery border
+      const pad = 32 * sc;
+      ctx.fillStyle = bgPaper;
+      drawRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 32 * sc);
+      ctx.fill();
+      ctx.strokeStyle = borderLine;
+      ctx.lineWidth = Math.max(2, 4 * sc);
+      ctx.stroke();
+
+      // Optional Stationery Finish: Washi Tape & 6-Ring Binder Holes
+      if (showFinish) {
+        ctx.save();
+        ctx.fillStyle = barSecondary;
+        ctx.globalAlpha = 0.85;
+        ctx.translate(pad + 95 * sc, pad + 2 * sc);
+        ctx.rotate(-0.06);
+        drawRoundRect(ctx, -65 * sc, -14 * sc, 130 * sc, 28 * sc, 4 * sc);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.fillStyle = barSecondary;
+        ctx.globalAlpha = 0.85;
+        ctx.translate(W - pad - 95 * sc, pad + 2 * sc);
+        ctx.rotate(0.05);
+        drawRoundRect(ctx, -65 * sc, -14 * sc, 130 * sc, 28 * sc, 4 * sc);
+        ctx.fill();
+        ctx.restore();
+
+        // 6 Binder punch holes along left edge
+        const holeX = pad + 22 * sc;
+        for (let i = 0; i < 6; i++) {
+          const holeY = H * (0.14 + i * 0.144);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = borderLine;
+          ctx.lineWidth = Math.max(1.5, 2.5 * sc);
+          ctx.beginPath();
+          ctx.arc(holeX, holeY, 10 * sc, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      const innerLeft = pad + (showFinish ? 54 : 38) * sc;
+      const innerRight = W - pad - 38 * sc;
+      const innerW = innerRight - innerLeft;
+
+      // Header
+      ctx.fillStyle = textMain;
+      ctx.font = `700 ${Math.round(38 * sc)}px Quicksand, Nunito, sans-serif`;
+      ctx.fillText('🍑 My Peach Planner', innerLeft, pad + 74 * sc);
+
+      ctx.fillStyle = textMuted;
+      ctx.font = `700 ${Math.round(24 * sc)}px Nunito, sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.fillText(formatDisplayDate(currentDate), innerRight, pad + 72 * sc);
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = borderLine;
+      ctx.lineWidth = Math.max(1.5, 3 * sc);
+      ctx.beginPath();
+      ctx.moveTo(innerLeft, pad + 98 * sc);
+      ctx.lineTo(innerRight, pad + 98 * sc);
+      ctx.stroke();
+
+      // Columns
+      const colGap = 36 * sc;
+      const colW = (innerW - colGap) / 2;
+      const leftX = innerLeft;
+      const rightX = leftX + colW + colGap;
+      const topY = pad + 124 * sc;
+      const barH = 48 * sc;
+
+      // Left Header Bar: Timetable
+      ctx.fillStyle = barPrimary;
+      drawRoundRect(ctx, leftX, topY, colW, barH, 14 * sc);
+      ctx.fill();
+      ctx.fillStyle = barText;
+      ctx.font = `700 ${Math.round(23 * sc)}px Quicksand, Nunito, sans-serif`;
+      ctx.fillText('Timetable', leftX + 18 * sc, topY + 32 * sc);
+
+      // Timetable Rows (06:00 ~ 24:00)
+      const availH = H - pad * 2 - 230 * sc;
+      const rowH = availH / HOURS.length;
+      let curY = topY + barH + 10 * sc;
+      HOURS.forEach(h => {
+        const k00 = `${String(h).padStart(2, '0')}:00`;
+        const k30 = `${String(h).padStart(2, '0')}:30`;
+        const s00 = day.timetable[k00] || { text: '', color: 'none' };
+        const s30 = day.timetable[k30] || { text: '', color: 'none' };
+        const combined = [s00.text, s30.text].filter(Boolean).join(' / ');
+        const hl = (s00.color && s00.color !== 'none') ? s00.color : (s30.color || 'none');
+
+        if (hl !== 'none' && HL_HEX[hl]) {
+          ctx.fillStyle = HL_HEX[hl];
+          ctx.fillRect(leftX, curY, colW, rowH);
+        }
+
+        ctx.strokeStyle = borderLine;
+        ctx.lineWidth = Math.max(1, 2 * sc);
+        ctx.beginPath();
+        ctx.moveTo(leftX, curY + rowH);
+        ctx.lineTo(leftX + colW, curY + rowH);
+        ctx.moveTo(leftX + 94 * sc, curY);
+        ctx.lineTo(leftX + 94 * sc, curY + rowH);
+        ctx.stroke();
+
+        ctx.fillStyle = textMuted;
+        ctx.font = `700 ${Math.round(19 * sc)}px Nunito, sans-serif`;
+        ctx.fillText(k00, leftX + 16 * sc, curY + rowH * 0.64);
+
+        if (combined) {
+          ctx.fillStyle = textMain;
+          ctx.font = `600 ${Math.round(20 * sc)}px Nunito, sans-serif`;
+          ctx.fillText(truncateCanvasText(ctx, combined, colW - 114 * sc), leftX + 106 * sc, curY + rowH * 0.64);
+        }
+        curY += rowH;
+      });
+
+      // Right Top Card: Today is / D-Day + Habits
+      const topCardH = 226 * sc;
+      ctx.fillStyle = bgSubtle;
+      drawRoundRect(ctx, rightX, topY, colW, topCardH, 22 * sc);
+      ctx.fill();
+      ctx.strokeStyle = borderLine;
+      ctx.lineWidth = Math.max(1, 2 * sc);
+      ctx.stroke();
+
+      ctx.fillStyle = textMuted;
+      ctx.font = `700 ${Math.round(20 * sc)}px Nunito, sans-serif`;
+      ctx.fillText(`Today is · ${activeDday.title}`, rightX + 22 * sc, topY + 40 * sc);
+
+      ctx.fillStyle = barPrimary;
+      ctx.font = `700 ${Math.round(68 * sc)}px Quicksand, Nunito, sans-serif`;
+      ctx.fillText(ddayText, rightX + 20 * sc, topY + 118 * sc);
+
+      ctx.font = `${Math.round(50 * sc)}px sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.fillText(day.sticker || '🍑', rightX + colW - 24 * sc, topY + 84 * sc);
+      ctx.fillStyle = textMuted;
+      ctx.font = `700 ${Math.round(19 * sc)}px Nunito, sans-serif`;
+      ctx.fillText(`⏱️ ${formatStudyHm(day.studySeconds)}`, rightX + colW - 22 * sc, topY + 132 * sc);
+      ctx.textAlign = 'left';
+
+      // 3 Mini Habit Pills inside Top Card
+      const hPillGap = 10 * sc;
+      const hPillW = (colW - 44 * sc - hPillGap * 2) / 3;
+      const hPillY = topY + 160 * sc;
+      for (let i = 0; i < 3; i++) {
+        const px = rightX + 22 * sc + i * (hPillW + hPillGap);
+        const on = Boolean(habitStates[i]);
+        ctx.fillStyle = on ? barPrimary : bgPaper;
+        drawRoundRect(ctx, px, hPillY, hPillW, 44 * sc, 12 * sc);
+        ctx.fill();
+        ctx.strokeStyle = on ? barPrimary : borderLine;
+        ctx.stroke();
+
+        ctx.fillStyle = on ? barText : textMuted;
+        ctx.font = `700 ${Math.round(16 * sc)}px Nunito, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(truncateCanvasText(ctx, habitLabels[i] || DEFAULT_HABIT_LABELS[i], hPillW - 10 * sc), px + hPillW / 2, hPillY + 28 * sc);
+      }
+      ctx.textAlign = 'left';
+
+      // Right Middle: To do
+      const todoTop = topY + topCardH + 20 * sc;
+      ctx.fillStyle = barPrimary;
+      drawRoundRect(ctx, rightX, todoTop, colW, barH, 14 * sc);
+      ctx.fill();
+      ctx.fillStyle = barText;
+      ctx.font = `700 ${Math.round(23 * sc)}px Quicksand, Nunito, sans-serif`;
+      ctx.fillText('To do', rightX + 18 * sc, todoTop + 32 * sc);
+
+      const noteH = 156 * sc;
+      const todoAreaH = (H - pad - 48 * sc) - (todoTop + barH + 12 * sc) - noteH - 18 * sc;
+      const maxTodoRows = 12;
+      const todoRowH = Math.max(40 * sc, todoAreaH / maxTodoRows);
+      let ty = todoTop + barH + 10 * sc;
+
+      for (let i = 0; i < maxTodoRows; i++) {
+        const t = day.todos[i];
+        ctx.strokeStyle = borderLine;
+        ctx.lineWidth = Math.max(1, 2 * sc);
+        ctx.beginPath();
+        ctx.moveTo(rightX, ty + todoRowH);
+        ctx.lineTo(rightX + colW, ty + todoRowH);
+        ctx.stroke();
+
+        // Checkbox
+        const cb = 22 * sc;
+        const cbY = ty + (todoRowH - cb) / 2;
+        ctx.strokeStyle = barPrimary;
+        ctx.lineWidth = Math.max(1.5, 2.8 * sc);
+        drawRoundRect(ctx, rightX + 10 * sc, cbY, cb, cb, 6 * sc);
+        if (t && t.done) {
+          ctx.fillStyle = barPrimary;
+          ctx.fill();
+          ctx.fillStyle = barText;
+          ctx.font = `700 ${Math.round(16 * sc)}px sans-serif`;
+          ctx.fillText('✓', rightX + 15 * sc, cbY + 17 * sc);
+        } else {
+          ctx.stroke();
+        }
+
+        if (t) {
+          ctx.fillStyle = DOT_HEX[t.color] || barPrimary;
+          ctx.beginPath();
+          ctx.arc(rightX + 46 * sc, ty + todoRowH / 2, 5.5 * sc, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = t.done ? textMuted : textMain;
+          ctx.font = `600 ${Math.round(19.5 * sc)}px Nunito, sans-serif`;
+          const label = `${t.priority ? '⭐ ' : ''}${t.text}`;
+          ctx.fillText(truncateCanvasText(ctx, label, colW - 72 * sc), rightX + 60 * sc, ty + todoRowH * 0.63);
+        }
+        ty += todoRowH;
+      }
+
+      // Right Bottom: Daily Note
+      const noteTop = ty + 16 * sc;
+      const finalNoteH = Math.max(96 * sc, H - pad - 44 * sc - noteTop);
+      ctx.fillStyle = bgSubtle;
+      drawRoundRect(ctx, rightX, noteTop, colW, finalNoteH, 20 * sc);
+      ctx.fill();
+      ctx.strokeStyle = borderLine;
+      ctx.lineWidth = Math.max(1, 2 * sc);
+      ctx.stroke();
+
+      ctx.fillStyle = textMuted;
+      ctx.font = `700 ${Math.round(18 * sc)}px Nunito, sans-serif`;
+      ctx.fillText('✍️ Note', rightX + 20 * sc, noteTop + 32 * sc);
+
+      if (day.memo && day.memo.trim()) {
+        ctx.fillStyle = textMain;
+        ctx.font = `600 ${Math.round(18.5 * sc)}px Nunito, sans-serif`;
+        const lines = day.memo.split('\n').slice(0, 3);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(truncateCanvasText(ctx, ln, colW - 40 * sc), rightX + 20 * sc, noteTop + (64 + idx * 27) * sc);
+        });
+      }
+
+      // Placed Stickers on Sheet
+      (day.decorStickers || []).forEach(st => {
+        const def = getStickerDef(st.key);
+        ctx.save();
+        ctx.translate((st.x / 100) * W, (st.y / 100) * H);
+        ctx.rotate((st.rot * Math.PI) / 180);
+        ctx.scale(st.scale * sc, st.scale * sc);
+        ctx.font = '60px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = 0.86;
+        ctx.fillText(def.emoji || '🍑', 0, 0);
+        ctx.restore();
+      });
+
+      // Subtle footer
+      ctx.fillStyle = textMuted;
+      ctx.font = `600 ${Math.round(16 * sc)}px Nunito, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('My Peach Planner · Developed by Choi Jeehyun', W / 2, H - pad - 14 * sc);
+      ctx.restore();
+    }
+
+    function renderDailySheetToCanvas() {
+      const canvas = document.getElementById('print-preview-canvas');
+      if (!canvas) return;
+      const cfg = PAPER_SIZES[printOptions.size] || PAPER_SIZES.a4;
+      canvas.width = cfg.w;
+      canvas.height = cfg.h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, cfg.w, cfg.h);
+
+      if (cfg.twoup) {
+        const halfW = cfg.w / 2;
+        drawSheetCardOnCanvas(ctx, 0, 0, halfW, cfg.h, printOptions.stationeryFinish);
+        drawSheetCardOnCanvas(ctx, halfW, 0, halfW, cfg.h, printOptions.stationeryFinish);
+        // Dashed Scissor Cut Line down the middle
+        ctx.save();
+        ctx.strokeStyle = '#D5BFBF';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(halfW, 24);
+        ctx.lineTo(halfW, cfg.h - 24);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(halfW - 18, cfg.h / 2 - 20, 36, 40);
+        ctx.fillStyle = '#A68A8A';
+        ctx.font = '700 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✂', halfW, cfg.h / 2);
+        ctx.restore();
+      } else {
+        drawSheetCardOnCanvas(ctx, 0, 0, cfg.w, cfg.h, printOptions.stationeryFinish);
+      }
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function truncateCanvasText(ctx, text, maxW) {
+      const str = String(text || '');
+      if (ctx.measureText(str).width <= maxW) return str;
+      let out = str;
+      while (out.length > 0 && ctx.measureText(out + '…').width > maxW) {
+        out = out.slice(0, -1);
+      }
+      return out ? `${out}…` : '';
+    }
+
+    function triggerBrowserPrint() {
+      refreshPrintModalControls();
+      buildPrintSheetHtml();
+      closeModal('print-modal');
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    function downloadDailySheetPng() {
+      try {
+        renderDailySheetToCanvas();
+        const canvas = document.getElementById('print-preview-canvas');
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `peach-planner-${currentDate}-${printOptions.size}.png`;
+        a.click();
+        showToast(`${PAPER_SIZES[printOptions.size]?.label || 'Sheet'} PNG saved!`, '🖼️');
+      } catch (e) {
+        showToast('Could not save image', '⚠️');
+      }
+    }
+
+    // =========================================================
+    // DAILY ROUTINE TEMPLATES (SAVE & ONE-TAP APPLY)
+    // =========================================================
+    function openRoutineModal() {
+      renderRoutineList();
+      document.getElementById('routine-modal').classList.remove('hidden');
+    }
+
+    function renderRoutineList() {
+      const mount = document.getElementById('routine-list');
+      if (!mount) return;
+      const list = Array.isArray(store.meta.routines) ? store.meta.routines : [];
+
+      if (list.length === 0) {
+        mount.innerHTML = `
+          <div class="p-4 rounded-2xl border text-center space-y-2.5" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-semibold" style="color: var(--text-muted);">No saved routines yet.</div>
+            <button type="button" onclick="loadSampleLeetRoutine()"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition hover:opacity-85"
+                    style="background-color: var(--bg-paper); border-color: var(--bar-primary); color: var(--accent);">
+              + Add Starter "LEET Study Day"
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      mount.innerHTML = list.map(r => {
+        const slotCount = Object.values(r.timetable || {}).filter(s => s && s.text && s.text.trim()).length;
+        const todoCount = (r.todos || []).length;
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2"
+               style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold truncate">✨ ${escapeHtml(r.name)}</div>
+              <div class="text-[10.5px] font-semibold" style="color: var(--text-muted);">${slotCount} slot(s) · ${todoCount} To do(s)</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="applyRoutine('${r.id}')"
+                      class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:opacity-90"
+                      style="background-color: var(--bar-primary); color: var(--bar-text);">Apply</button>
+              <button type="button" onclick="deleteRoutine('${r.id}')"
+                      class="w-7 h-7 rounded-xl text-xs text-rose-400 hover:bg-rose-50">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveCurrentAsRoutine(e) {
+      e.preventDefault();
+      const input = document.getElementById('routine-name-input');
+      const name = (input?.value || '').trim();
+      if (!name) return;
+
+      const day = getDay(currentDate);
+      const hasSlots = Object.values(day.timetable || {}).some(s => s && ((s.text && s.text.trim()) || (s.color && s.color !== 'none')));
+      if (!hasSlots && day.todos.length === 0) {
+        showToast('Add some plans today first', '📝');
+        return;
+      }
+
+      if (!Array.isArray(store.meta.routines)) store.meta.routines = [];
+      store.meta.routines.push({
+        id: generateId(),
+        name,
+        timetable: deepClone(day.timetable || {}),
+        todos: (day.todos || []).map(t => ({ text: t.text, color: t.color, priority: t.priority, done: false }))
+      });
+      input.value = '';
+      scheduleMetaSave(true);
+      renderRoutineList();
+      showToast(`Saved "${name}"`, '✨');
+    }
+
+    function loadSampleLeetRoutine() {
+      if (!Array.isArray(store.meta.routines)) store.meta.routines = [];
+      store.meta.routines.push({
+        id: generateId(),
+        name: 'LEET Study Day',
+        timetable: {
+          '08:00': { text: 'Warm-up Reading', color: 'peach' },
+          '09:00': { text: 'Verbal Reasoning (Timed)', color: 'peach' },
+          '10:00': { text: 'Verbal Review & Notes', color: 'peach' },
+          '11:00': { text: 'Logic & Reasoning Drill', color: 'lavender' },
+          '13:00': { text: 'Past Exam Set Practice', color: 'sky' },
+          '14:00': { text: 'Past Exam Set Practice', color: 'sky' },
+          '15:00': { text: 'Mistake Analysis', color: 'butter' },
+          '19:00': { text: 'Essay Outline Practice', color: 'rose' },
+          '21:00': { text: 'Daily Wrap-up & Vocab', color: 'lavender' }
+        },
+        todos: [
+          { text: 'Verbal 3 passages timed', color: 'peach', priority: true, done: false },
+          { text: 'Logic 15 questions + review', color: 'lavender', priority: true, done: false },
+          { text: 'Update error notebook', color: 'butter', priority: false, done: false }
+        ]
+      });
+      scheduleMetaSave(true);
+      renderRoutineList();
+      showToast('Starter routine added!', '🍑');
+    }
+
+    function applyRoutine(routineId) {
+      const routine = (store.meta.routines || []).find(r => r.id === routineId);
+      if (!routine) return;
+
+      const day = getDay(currentDate);
+      undoSnapshot = {
+        returnDate: currentDate,
+        days: { [currentDate]: deepClone(day) }
+      };
+
+      for (const [k, v] of Object.entries(routine.timetable || {})) {
+        const existing = day.timetable[k];
+        if (!existing || (!existing.text?.trim() && (!existing.color || existing.color === 'none'))) {
+          day.timetable[k] = deepClone(v);
+        }
+      }
+      (routine.todos || []).forEach(t => {
+        day.todos.push({
+          id: generateId(),
+          text: t.text,
+          done: false,
+          color: t.color || 'peach',
+          priority: Boolean(t.priority)
+        });
+      });
+
+      scheduleDaySave(currentDate, true);
+      closeModal('routine-modal');
+      renderAll();
+      showToast(`Applied "${routine.name}"`, '✨', true);
+    }
+
+    function deleteRoutine(routineId) {
+      store.meta.routines = (store.meta.routines || []).filter(r => r.id !== routineId);
+      scheduleMetaSave(true);
+      renderRoutineList();
+    }
+
+    // =========================================================
+    // TAB 3: TIMETABLE (06:00~24:00, 30m SPLIT, HIGHLIGHTER)
+    // =========================================================
+    function openTimetableAt(slotKey) {
+      switchTab('timetable');
+      setTimeout(() => {
+        const inputId = `tt-input-${slotKey.replace(':', '-')}`;
+        const el = document.getElementById(inputId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.focus();
+        }
+      }, 60);
+    }
+
+    function getActiveSlotKeys() {
+      const keys = [];
+      HOURS.forEach(h => {
+        const hh = String(h).padStart(2, '0');
+        keys.push(`${hh}:00`);
+        if (halfHourMode && h < 24) keys.push(`${hh}:30`);
+      });
+      return keys;
+    }
+
+    function toggleHalfHourMode() {
+      halfHourMode = !halfHourMode;
+      renderTimetable();
+    }
+
+    function togglePaintMode() {
+      paintMode = !paintMode;
+      renderTimetable();
+    }
+
+    function renderHlPalette() {
+      const el = document.getElementById('hl-palette');
+      if (!el) return;
+      el.innerHTML = `
+        <span class="text-[11px] font-bold mr-1" style="color: var(--text-muted);">Highlighter:</span>
+        ${HL_COLORS.map(c => {
+          const active = selectedHlColor === c;
+          return `
+            <button type="button" onclick="selectHlColor('${c}')"
+                    class="w-6 h-6 rounded-full dot-${c} transition-transform hover:scale-110"
+                    style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: ${active ? '1.5px' : '0'};"
+                    title="${c === 'none' ? 'Eraser' : c}" aria-label="${c}"></button>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function selectHlColor(color) {
+      if (!HL_COLORS.includes(color)) return;
+      selectedHlColor = color;
+      renderHlPalette();
+    }
+
+    function updateTimetableHoursChip() {
+      const day = getDay(currentDate);
       const chip = document.getElementById('timetable-hours-chip');
-      if (chip) chip.textContent = computePlannedHours(day);
+      if (!chip) return;
+      let totalHours = 0;
+      HOURS.forEach(h => {
+        const k00 = `${String(h).padStart(2, '0')}:00`;
+        const k30 = `${String(h).padStart(2, '0')}:30`;
+        const s00 = day.timetable[k00];
+        const s30 = day.timetable[k30];
+        const has00 = Boolean(s00 && ((s00.text && s00.text.trim()) || (s00.color && s00.color !== 'none')));
+        const has30 = Boolean(s30 && ((s30.text && s30.text.trim()) || (s30.color && s30.color !== 'none')));
+        if (halfHourMode || has30) {
+          if (has00) totalHours += 0.5;
+          if (has30) totalHours += 0.5;
+        } else if (has00) {
+          totalHours += 1;
+        }
+      });
+      const label = Number.isInteger(totalHours) ? `${totalHours}h` : `${totalHours.toFixed(1)}h`;
+      chip.textContent = `${label} planned`;
+    }
+
+    function updateSlotText(slotKey, text) {
+      const day = getDay(currentDate);
+      if (!day.timetable[slotKey]) {
+        day.timetable[slotKey] = { text: '', color: 'none' };
+      }
+      day.timetable[slotKey].text = text;
+      updateTimetableHoursChip();
       scheduleDaySave(currentDate, false);
     }
 
     function paintSlot(slotKey) {
       const day = getDay(currentDate);
-      if (!day.timetable[slotKey]) day.timetable[slotKey] = { text: '', color: 'none' };
-      day.timetable[slotKey].color = day.timetable[slotKey].color === selectedHlColor ? 'none' : selectedHlColor;
-      if (!day.timetable[slotKey].text.trim() && day.timetable[slotKey].color === 'none') {
-        delete day.timetable[slotKey];
+      if (!day.timetable[slotKey]) {
+        day.timetable[slotKey] = { text: '', color: 'none' };
       }
+      const prev = day.timetable[slotKey].color || 'none';
+      day.timetable[slotKey].color = (selectedHlColor !== 'none' && prev === selectedHlColor) ? 'none' : selectedHlColor;
       scheduleDaySave(currentDate, true);
       renderTimetable();
+      renderHome();
+    }
+
+    function extendSlotDown(slotKey) {
+      const keys = getActiveSlotKeys();
+      const idx = keys.indexOf(slotKey);
+      if (idx === -1 || idx >= keys.length - 1) return;
+      const nextKey = keys[idx + 1];
+      const day = getDay(currentDate);
+      const src = day.timetable[slotKey];
+      if (!src || (!src.text?.trim() && (!src.color || src.color === 'none'))) return;
+      day.timetable[nextKey] = { text: src.text || '', color: src.color || 'none' };
+      scheduleDaySave(currentDate, true);
+      renderTimetable();
+      renderHome();
+      showToast(`Extended to ${nextKey}`, '↓');
+    }
+
+    function renderTimetable() {
+      const day = getDay(currentDate);
+      const halfBtn = document.getElementById('btn-half-hour');
+      if (halfBtn) {
+        halfBtn.textContent = halfHourMode ? '30m Split: ON' : '30m Split: OFF';
+        halfBtn.style.backgroundColor = halfHourMode ? '#FFFFFF' : 'rgba(255,255,255,0.28)';
+        halfBtn.style.color = halfHourMode ? 'var(--accent)' : 'var(--bar-text)';
+      }
+
+      const paintBtn = document.getElementById('btn-paint-mode');
+      if (paintBtn) {
+        paintBtn.textContent = paintMode ? 'Paint: ON' : 'Paint: OFF';
+        paintBtn.style.backgroundColor = paintMode ? 'var(--bar-primary)' : 'var(--bg-paper)';
+        paintBtn.style.color = paintMode ? 'var(--bar-text)' : 'var(--text-muted)';
+        paintBtn.style.borderColor = paintMode ? 'var(--bar-primary)' : 'var(--border-soft)';
+      }
+
+      updateTimetableHoursChip();
+
+      const listEl = document.getElementById('timetable-list');
+      if (!listEl) return;
+      const keys = getActiveSlotKeys();
+      const nowHourKey = getCurrentHourKeyIfToday();
+
+      listEl.innerHTML = keys.map((k, idx) => {
+        const slot = day.timetable[k] || { text: '', color: 'none' };
+        const hl = slot.color || 'none';
+        const isHalf = k.endsWith(':30');
+        const inputId = `tt-input-${k.replace(':', '-')}`;
+        const isNow = nowHourKey && k.startsWith(nowHourKey.slice(0, 3));
+        const hasContent = Boolean((slot.text && slot.text.trim()) || hl !== 'none');
+
+        return `
+          <div ${paintMode ? `onclick="paintSlot('${k}')"` : ''}
+               class="flex items-center border-b transition hl-${hl} ${paintMode ? 'cursor-pointer hover:brightness-95' : ''}"
+               style="border-color: var(--border-line); border-bottom-style: ${isHalf ? 'solid' : (halfHourMode ? 'dashed' : 'solid')}; min-height: 38px; ${isNow ? 'box-shadow: inset 3.5px 0 0 var(--accent);' : ''}">
+            <button type="button" onclick="event.stopPropagation(); paintSlot('${k}')"
+                    class="w-16 sm:w-20 text-xs font-bold text-center py-2 border-r shrink-0 hover:bg-black/5 transition flex items-center justify-center gap-1"
+                    style="color: ${isNow ? 'var(--accent)' : 'var(--text-muted)'}; border-color: var(--border-line);"
+                    title="Tap to highlight">
+              ${isNow ? '<span class="now-dot"></span>' : ''}${k}
+            </button>
+            ${paintMode ? `
+              <div class="flex-1 px-3 py-2 text-sm font-semibold min-h-[38px] flex items-center"
+                   style="color: var(--text-main);">
+                ${slot.text ? escapeHtml(slot.text) : '<span class="opacity-30 text-xs">Tap to paint</span>'}
+              </div>
+            ` : `
+              <input type="text" id="${inputId}" value="${escapeHtml(slot.text || '')}"
+                     oninput="updateSlotText('${k}', this.value)"
+                     onblur="flushDayNow(currentDate)"
+                     placeholder=""
+                     class="flex-1 bg-transparent px-3 py-1.5 text-sm font-semibold focus:outline-none min-w-0"
+                     style="color: var(--text-main);" autocomplete="off" />
+              ${hasContent && idx < keys.length - 1 ? `
+                <button type="button" onclick="extendSlotDown('${k}')"
+                        class="w-7 h-7 mr-1.5 rounded-lg text-xs font-extrabold opacity-45 hover:opacity-100 hover:bg-black/5 transition shrink-0"
+                        style="color: var(--text-muted);" title="Repeat to next slot">↓</button>
+              ` : ''}
+            `}
+          </div>
+        `;
+      }).join('');
     }
 
     // =========================================================
-    // TAB 3: TO DO (INLINE EDIT + DRAG & DROP + ▲▼ REORDER)
+    // TAB 4: TO DO (ADD, INLINE EDIT, REORDER, ROLLOVER)
     // =========================================================
     function renderNewTodoColors() {
       const el = document.getElementById('new-todo-colors');
@@ -2011,12 +3865,14 @@
         return `
           <button type="button" onclick="selectNewTodoColor('${c}')"
                   class="w-5 h-5 rounded-full dot-${c} transition-transform hover:scale-110"
-                  style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: 1.5px;"></button>
+                  style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: ${active ? '1.5px' : '0'};"
+                  aria-label="${c}"></button>
         `;
       }).join('');
     }
 
     function selectNewTodoColor(color) {
+      if (!TODO_COLORS.includes(color)) return;
       newTodoColor = color;
       renderNewTodoColors();
     }
@@ -2024,7 +3880,10 @@
     function toggleNewTodoPriority() {
       newTodoPriority = !newTodoPriority;
       const btn = document.getElementById('todo-priority-btn');
-      if (btn) btn.style.opacity = newTodoPriority ? '1' : '0.4';
+      if (btn) {
+        btn.classList.toggle('opacity-100', newTodoPriority);
+        btn.classList.toggle('opacity-40', !newTodoPriority);
+      }
     }
 
     function addTodo(e) {
@@ -2045,21 +3904,19 @@
       input.value = '';
       newTodoPriority = false;
       const pBtn = document.getElementById('todo-priority-btn');
-      if (pBtn) pBtn.style.opacity = '0.4';
+      if (pBtn) {
+        pBtn.classList.remove('opacity-100');
+        pBtn.classList.add('opacity-40');
+      }
 
       scheduleDaySave(currentDate, true);
       renderTodoTab();
       renderHome();
-    }
-
-    function toggleTodoDone(id) {
-      const day = getDay(currentDate);
-      const item = day.todos.find(t => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      scheduleDaySave(currentDate, true);
-      renderTodoTab();
-      renderHome();
+      if (currentTab === 'calendar') renderCalendar();
+      if (!prevAllDone && nowAllDone) {
+        triggerPastelConfetti();
+        showToast('100% Complete! Amazing work!', '🍑');
+      }
     }
 
     function toggleTodoPriority(id) {
@@ -2080,26 +3937,26 @@
       renderHome();
     }
 
-    function moveTodoOrder(index, dir) {
+    function moveTodoOrder(idx, delta) {
       const day = getDay(currentDate);
-      const target = index + dir;
+      const target = idx + delta;
       if (target < 0 || target >= day.todos.length) return;
-      const [moved] = day.todos.splice(index, 1);
-      day.todos.splice(target, 0, moved);
+      const [item] = day.todos.splice(idx, 1);
+      day.todos.splice(target, 0, item);
       scheduleDaySave(currentDate, true);
       renderTodoTab();
       renderHome();
     }
 
-    function startInlineEdit(id, context = 'todo') {
-      editingTodoId = `${context}_${id}`;
-      if (context === 'home') renderHome();
+    function startInlineEdit(id, scope) {
+      editingTodoId = `${scope}_${id}`;
+      if (scope === 'home') renderHome();
       else renderTodoTab();
       setTimeout(() => {
-        const input = document.getElementById(`inline-edit-${context}-${id}`);
-        if (input) {
-          input.focus();
-          input.setSelectionRange(input.value.length, input.value.length);
+        const el = document.getElementById(`inline-edit-${scope}-${id}`);
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
         }
       }, 20);
     }
@@ -2830,6 +4687,11 @@
     // =========================================================
     function openSettingsModal() {
       renderSettingsDdayList();
+      const labels = store.meta.habitLabels || DEFAULT_HABIT_LABELS;
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById(`habit-label-${i}`);
+        if (el) el.value = labels[i] || DEFAULT_HABIT_LABELS[i];
+      });
       updateConnectionUI(fbConnected, fbConnected ? '' : undefined);
       document.getElementById('settings-modal').classList.remove('hidden');
     }
@@ -2958,6 +4820,7 @@
     function renderAll() {
       renderDateBar();
       renderHome();
+      if (currentTab === 'calendar') renderCalendar();
       if (currentTab === 'timetable') renderTimetable();
       if (currentTab === 'todo') renderTodoTab();
       if (currentTab === 'timer') renderTimer();
@@ -2965,7 +4828,7 @@
     }
 
     // Close modals when clicking backdrop
-    ['move-day-modal', 'schedule-modal', 'settings-modal'].forEach(id => {
+    ['move-day-modal', 'schedule-modal', 'settings-modal', 'print-modal', 'routine-modal'].forEach(id => {
       document.getElementById(id)?.addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -2985,13 +4848,40 @@
       goToday,
       toggleStickerPicker,
       selectSticker,
+      toggleHabit,
+      saveHabitLabels,
       openTimetableAt,
+      toggleDecorateMode,
+      addDecorSticker,
+      selectDecorSticker,
+      deselectDecorSticker,
+      adjustSelectedSticker,
+      deleteSelectedSticker,
+      clearAllDecorStickers,
+      startStickerDrag,
+      setCalendarView,
+      shiftCalendarPeriod,
+      goCalendarToday,
+      selectCalendarDate,
+      renderCalendar,
+      openPrintModal,
+      setPrintSize,
+      togglePrintFinish,
+      triggerBrowserPrint,
+      downloadDailySheetPng,
+      downloadPeachIconPng,
+      openRoutineModal,
+      saveCurrentAsRoutine,
+      loadSampleLeetRoutine,
+      applyRoutine,
+      deleteRoutine,
       toggleHalfHourMode,
       togglePaintMode,
       selectHlColor,
       updateSlotText,
       flushDayNow,
       paintSlot,
+      extendSlotDown,
       selectNewTodoColor,
       toggleNewTodoPriority,
       addTodo,
@@ -3034,6 +4924,7 @@
     // Boot cleanly on Login screen with empty fields
     window.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.app-version-text').forEach(el => { el.textContent = APP_VERSION; });
+      generatePeachAppIcons();
       applyThemeToDom('peach');
       clearLoginInputs();
     });
