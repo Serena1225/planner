@@ -7,81 +7,50 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Peach Planner" />
-  <meta name="theme-color" content="#fff6f3" />
+  <meta name="theme-color" content="#fff5f2" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fff6f3;
-      --bg-dot: #f7d9d3;
-      --surface: #ffffff;
-      --surface-soft: #fffaf8;
-      --primary: #f4a49c;
-      --primary-deep: #e2837a;
-      --primary-soft: #fde8e5;
-      --border: #f3dcd8;
-      --text: #5b4340;
-      --text-soft: #9c7e7a;
-      --tape: rgba(244, 164, 156, 0.42);
-      --shadow: 0 10px 28px rgba(186, 120, 112, 0.12);
+      --dot: rgba(244, 168, 160, 0.22);
+      --card: #ffffff;
+      --soft: #fff0ec;
+      --accent: #f3a69e;
+      --accent-dark: #de827a;
+      --accent-light: #fde2de;
+      --text: #4c3b3a;
+      --muted: #9b8482;
+      --line: #f3dedb;
+      --washi: rgba(243, 166, 158, 0.42);
+      --shadow: 0 8px 24px rgba(188, 128, 122, 0.11);
+      --radius: 20px;
     }
-    [data-theme="lavender"] {
-      --bg: #f8f5ff;
-      --bg-dot: #e3d7fb;
-      --surface: #ffffff;
-      --surface-soft: #fcfaff;
-      --primary: #b69df8;
-      --primary-deep: #9174e8;
-      --primary-soft: #efe9ff;
-      --border: #e5dcf9;
-      --text: #4c4166;
-      --text-soft: #8d80aa;
-      --tape: rgba(182, 157, 248, 0.38);
-      --shadow: 0 10px 28px rgba(124, 102, 186, 0.12);
+    body[data-theme="lavender"] {
+      --bg: #f7f4ff; --dot: rgba(180,162,235,0.22); --soft: #f0ebff;
+      --accent: #b7a4ea; --accent-dark: #8e78d4; --accent-light: #e7dffd;
+      --text: #3f3852; --muted: #8a82a1; --line: #e5ddf7; --washi: rgba(183,164,234,0.42);
     }
-    [data-theme="butter"] {
-      --bg: #fffcf0;
-      --bg-dot: #f3e4b5;
-      --surface: #ffffff;
-      --surface-soft: #fffdf6;
-      --primary: #ecc168;
-      --primary-deep: #d4a13f;
-      --primary-soft: #fdf3d7;
-      --border: #f0e4c3;
-      --text: #5c4d34;
-      --text-soft: #9c8a6b;
-      --tape: rgba(236, 193, 104, 0.4);
-      --shadow: 0 10px 28px rgba(176, 145, 78, 0.12);
+    body[data-theme="butter"] {
+      --bg: #fffcf0; --dot: rgba(235,200,110,0.24); --soft: #fff7dc;
+      --accent: #f0ca72; --accent-dark: #d1a33f; --accent-light: #fdefc6;
+      --text: #4d422d; --muted: #988b6d; --line: #f1e6c8; --washi: rgba(240,202,114,0.45);
     }
-    [data-theme="sky"] {
-      --bg: #f2f9ff;
-      --bg-dot: #d0e7fb;
-      --surface: #ffffff;
-      --surface-soft: #f8fcff;
-      --primary: #8cc4f4;
-      --primary-deep: #5fa4e2;
-      --primary-soft: #e3f2ff;
-      --border: #d7e9f8;
-      --text: #3c5268;
-      --text-soft: #7994ae;
-      --tape: rgba(140, 196, 244, 0.4);
-      --shadow: 0 10px 28px rgba(96, 145, 192, 0.12);
+    body[data-theme="sky"] {
+      --bg: #f2f9ff; --dot: rgba(135,190,240,0.24); --soft: #e6f3ff;
+      --accent: #8ec5f4; --accent-dark: #5fa0db; --accent-light: #d7ecfe;
+      --text: #324354; --muted: #7a8fa3; --line: #d6e7f7; --washi: rgba(142,197,244,0.42);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      color: var(--text);
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
       background-size: 18px 18px;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      color: var(--text);
     }
-    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     .hidden { display: none !important; }
 
@@ -90,555 +59,1851 @@
       min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .login-card {
-      width: 100%; max-width: 380px; background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 28px; padding: 34px 26px 26px; box-shadow: var(--shadow); text-align: center;
-      position: relative;
+      width: 100%; max-width: 360px; background: var(--card); border-radius: 28px;
+      padding: 36px 28px 28px; box-shadow: var(--shadow); border: 1.5px solid var(--line);
+      text-align: center; position: relative;
     }
     .login-card::before {
       content: ""; position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
-      width: 104px; height: 22px; background: var(--tape); border-radius: 4px;
+      width: 110px; height: 22px; background: var(--washi); border-radius: 4px;
     }
-    .login-logo { font-size: 46px; line-height: 1; margin-bottom: 10px; }
-    .login-title { font-family: 'Quicksand', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 22px; }
-    .field { position: relative; margin-bottom: 12px; text-align: left; }
-    .field label { display: block; font-size: 12px; font-weight: 800; color: var(--text-soft); margin: 0 0 5px 4px; }
+    .peach-emblem { width: 64px; height: 64px; margin: 0 auto 12px; display: block; }
+    .login-title { margin: 0 0 22px; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .field { position: relative; margin-bottom: 12px; }
     .field input {
       width: 100%; padding: 13px 42px 13px 15px; border-radius: 14px;
-      border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 15px; outline: none;
+      border: 1.5px solid var(--line); background: var(--soft); font-size: 15px; outline: none;
     }
-    .field input:focus { border-color: var(--primary); background: #fff; }
+    .field input:focus { border-color: var(--accent-dark); background: #fff; }
     .eye-btn {
-      position: absolute; right: 10px; bottom: 9px; width: 32px; height: 32px;
-      display: grid; place-items: center; border-radius: 8px; color: var(--text-soft); font-size: 16px;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      padding: 6px; font-size: 15px; opacity: 0.7;
     }
-    .btn-primary {
-      width: 100%; padding: 13px; border-radius: 14px; background: var(--primary); color: #fff;
-      font-size: 15px; font-weight: 800; margin-top: 6px; box-shadow: 0 6px 14px rgba(226, 131, 122, 0.25);
+    .primary-btn {
+      width: 100%; padding: 13px; border-radius: 14px; background: var(--accent);
+      color: #fff; font-weight: 700; font-size: 15px; margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(222, 130, 122, 0.25); transition: transform .1s, background .15s;
     }
-    .btn-primary:active { transform: scale(0.98); }
-    .login-err { min-height: 18px; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: #d95b5b; }
-    .credit { margin-top: 18px; font-size: 11.5px; color: var(--text-soft); font-weight: 700; }
+    .primary-btn:hover { background: var(--accent-dark); }
+    .primary-btn:active { transform: scale(0.98); }
+    .login-err { color: #d9534f; font-size: 12.5px; min-height: 18px; margin-top: 8px; }
+    .credit { margin-top: 18px; font-size: 11.5px; color: var(--muted); }
 
-    /* Shell */
-    #app-shell {
-      max-width: 960px; margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom));
-    }
-    .top-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
+    /* Main Shell */
+    #app { max-width: 980px; margin: 0 auto; padding: 12px 12px 86px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 8px; }
-    .brand-icon {
-      width: 36px; height: 36px; border-radius: 12px; background: var(--primary-soft);
-      display: grid; place-items: center; font-size: 20px; border: 1.5px solid var(--border);
+    .brand-icon { width: 32px; height: 32px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .ver-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-light); color: var(--accent-dark);
     }
-    .brand-name { font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; }
-    .ver-badge {
-      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary-deep); border: 1px solid var(--border);
-    }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     .theme-dots {
-      display: flex; align-items: center; gap: 5px; background: var(--surface);
-      padding: 5px 8px; border-radius: 999px; border: 1.5px solid var(--border);
+      display: flex; gap: 5px; background: var(--card); padding: 5px 8px;
+      border-radius: 999px; border: 1.5px solid var(--line);
     }
-    .theme-dot { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; }
-    .theme-dot.active { border-color: var(--text); transform: scale(1.1); }
+    .t-dot { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; }
+    .t-dot.active { border-color: var(--text); transform: scale(1.1); }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 12px; background: var(--surface);
-      border: 1.5px solid var(--border); display: grid; place-items: center; font-size: 16px;
+      width: 34px; height: 34px; border-radius: 50%; background: var(--card);
+      border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 16px;
     }
 
     /* Date Bar */
-    .date-bar {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 9px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    .datebar {
+      background: var(--accent); color: #fff; border-radius: 16px; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 14px; flex-wrap: wrap;
     }
     .date-nav { display: flex; align-items: center; gap: 6px; }
-    .date-arrow {
-      width: 30px; height: 30px; border-radius: 10px; background: var(--primary-soft);
-      color: var(--primary-deep); font-weight: 900; font-size: 14px;
+    .date-nav button {
+      color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 10px;
+      background: rgba(255,255,255,0.2); font-size: 13px;
     }
-    .date-label { font-size: 14.5px; font-weight: 800; padding: 4px 8px; border-radius: 10px; }
-    .date-label:hover { background: var(--primary-soft); }
-    .pill-btn {
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: var(--primary-soft); color: var(--primary-deep); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; gap: 4px;
+    .date-label { font-weight: 800; font-size: 14.5px; cursor: pointer; padding: 3px 6px; border-radius: 8px; }
+    .date-label:hover { background: rgba(255,255,255,0.18); }
+    .date-tools { display: flex; align-items: center; gap: 6px; }
+    .date-tools button {
+      color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px;
+      border-radius: 10px; background: rgba(255,255,255,0.22);
     }
-    .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .quick-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    /* Cards */
+    /* Cards & Washi */
     .paper-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px;
-      padding: 16px; box-shadow: var(--shadow); position: relative;
+      background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--line);
+      box-shadow: var(--shadow); padding: 14px; position: relative;
     }
-    .paper-card.has-tape::before {
-      content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-1deg);
-      width: 112px; height: 20px; background: var(--tape); border-radius: 4px; pointer-events: none;
+    .paper-card.washi::before {
+      content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-1deg);
+      width: 96px; height: 18px; background: var(--washi); border-radius: 3px; pointer-events: none;
     }
     .section-bar {
-      background: var(--primary); color: #fff; border-radius: 11px; padding: 6px 11px;
-      font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 10px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 12.5px;
+      padding: 6px 11px; border-radius: 10px; display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 8px;
     }
-    .section-bar button {
-      background: rgba(255,255,255,0.26); color: #fff; font-size: 11px; font-weight: 800;
-      padding: 3px 8px; border-radius: 999px;
+    .mini-btn {
+      background: rgba(255,255,255,0.24); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 8px;
     }
+    .pill-btn {
+      background: var(--soft); border: 1px solid var(--line); color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    }
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Home Split Grid */
-    .home-sheet { position: relative; overflow: visible; }
-    .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 12px; align-items: start; }
-    @media (max-width: 440px) {
-      .home-grid { gap: 8px; }
-      .paper-card { padding: 12px 10px; }
+    /* Home Spread */
+    .home-toolbar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 8px; }
+    .home-spread {
+      display: grid; grid-template-columns: 1fr 1.12fr; gap: 12px; position: relative;
     }
-    .mini-tt { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface-soft); }
-    .mini-tt-row {
-      display: grid; grid-template-columns: 36px 1fr; align-items: stretch;
-      border-bottom: 1px solid var(--border); min-height: 25px; cursor: pointer;
+    @media (max-width: 520px) {
+      .home-spread { grid-template-columns: 0.94fr 1.06fr; gap: 8px; }
+      .paper-card { padding: 10px; }
     }
-    .mini-tt-row:last-child { border-bottom: none; }
-    .mini-tt-row.is-now { box-shadow: inset 3px 0 0 var(--primary-deep); }
-    .mini-tt-hr {
-      font-size: 10.5px; font-weight: 800; color: var(--text-soft); display: flex; align-items: center;
-      justify-content: center; border-right: 1px solid var(--border); background: rgba(255,255,255,0.6);
-      position: relative;
+    .tt-mini-row {
+      display: grid; grid-template-columns: 38px 1fr; border-bottom: 1px solid var(--line);
+      min-height: 27px; font-size: 11.5px; cursor: pointer; align-items: center; position: relative;
     }
-    .now-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--primary-deep);
-      position: absolute; left: 3px; top: 50%; transform: translateY(-50%);
+    .tt-mini-row.is-now::after {
+      content: "NOW"; position: absolute; right: 3px; top: 2px; font-size: 8.5px; font-weight: 800;
+      background: var(--accent-dark); color: #fff; padding: 1px 4px; border-radius: 4px;
     }
-    .mini-tt-body { padding: 3px 6px; font-size: 11.5px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; gap: 1px; word-break: break-word; }
-    .mini-tt-sub { font-size: 10.5px; line-height: 1.25; padding: 1px 3px; border-radius: 4px; }
+    .tt-mini-hr {
+      font-size: 10.5px; color: var(--muted); font-weight: 700; text-align: center;
+      border-right: 1px solid var(--line); height: 100%; display: flex; align-items: center; justify-content: center;
+    }
+    .tt-mini-cell { padding: 3px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; height: 100%; display: flex; align-items: center; }
 
-    /* Home Right */
+    /* D-Day & Habits */
     .dday-box {
-      background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 16px;
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 16px;
       padding: 11px; margin-bottom: 10px;
     }
     .dday-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .dday-title { font-size: 11px; font-weight: 900; color: var(--primary-deep); }
-    .dday-num { font-family: 'Quicksand', sans-serif; font-size: 30px; font-weight: 700; color: var(--primary-deep); line-height: 1.05; }
-    .ring-wrap { position: relative; width: 50px; height: 50px; flex-shrink: 0; }
-    .ring-wrap svg { transform: rotate(-90deg); width: 50px; height: 50px; }
-    .ring-pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 900; }
-    .dday-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 6px; flex-wrap: wrap; }
-    .mood-btn {
-      display: inline-flex; align-items: center; gap: 5px; background: var(--surface);
-      border: 1.5px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800;
+    .dday-label { font-size: 11.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .dday-num { font-size: 28px; font-weight: 900; color: var(--accent-dark); line-height: 1.1; cursor: pointer; }
+    .ring-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
+    .ring-wrap svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+    .ring-pct {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 800;
     }
-    .study-chip {
-      font-size: 11px; font-weight: 800; background: var(--primary-soft); color: var(--primary-deep);
-      padding: 4px 9px; border-radius: 999px;
+    .dday-sub {
+      display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 6px; flex-wrap: wrap;
     }
-    .habit-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
-    .habit-btn {
-      padding: 5px 4px; border-radius: 10px; border: 1.5px dashed var(--border);
-      background: var(--surface); font-size: 10.5px; font-weight: 800; color: var(--text-soft); text-align: center;
+    .sticker-chip {
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 3px 9px; font-size: 14px; display: inline-flex; align-items: center; gap: 4px;
     }
-    .habit-btn.done { border-style: solid; border-color: var(--primary); background: var(--primary-soft); color: var(--primary-deep); }
+    .time-chip {
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 9px; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .habits-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+    .habit-pill {
+      background: #fff; border: 1.5px dashed var(--line); border-radius: 10px;
+      padding: 5px 4px; font-size: 10.5px; font-weight: 700; text-align: center;
+      color: var(--muted); transition: all .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .habit-pill.done {
+      background: var(--accent-light); border-style: solid; border-color: var(--accent); color: var(--accent-dark);
+    }
 
-    /* Todo */
+    /* To do list */
     .todo-item {
-      display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 12px;
-      background: var(--surface-soft); border: 1px solid var(--border); margin-bottom: 6px;
+      display: flex; align-items: center; gap: 7px; padding: 6px 4px;
+      border-bottom: 1px solid var(--line); font-size: 12.5px;
     }
-    .todo-item.done .todo-text { text-decoration: line-through; opacity: 0.52; }
-    .todo-check {
-      width: 19px; height: 19px; border-radius: 6px; border: 2px solid var(--primary);
-      display: grid; place-items: center; flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff;
+    .todo-chk {
+      width: 17px; height: 17px; border-radius: 5px; border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 11px; color: #fff;
     }
-    .todo-check.checked { background: var(--primary); }
+    .todo-chk.done { background: var(--accent); }
     .todo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .todo-text { flex: 1; font-size: 12.5px; font-weight: 700; min-width: 0; word-break: break-word; cursor: text; }
-    .inline-edit {
-      flex: 1; font-size: 12.5px; font-weight: 700; padding: 3px 6px; border-radius: 8px;
-      border: 1.5px solid var(--primary); background: #fff; outline: none; width: 100%;
+    .todo-txt { flex: 1; min-width: 0; word-break: break-word; cursor: text; }
+    .todo-txt.done { text-decoration: line-through; color: var(--muted); }
+    .todo-inline {
+      flex: 1; min-width: 0; font-size: 12.5px; padding: 3px 6px;
+      border: 1.5px solid var(--accent); border-radius: 8px; background: #fff; outline: none;
     }
+    .todo-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .todo-actions button { font-size: 12px; padding: 3px 4px; border-radius: 6px; color: var(--muted); }
+    .todo-actions button:hover { background: var(--soft); color: var(--text); }
+
     .note-box {
-      width: 100%; min-height: 54px; margin-top: 8px; padding: 9px 10px; border-radius: 13px;
-      border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 12px; resize: vertical; outline: none;
+      width: 100%; border: 1.5px solid var(--line); background: var(--soft); border-radius: 12px;
+      padding: 8px 10px; font-size: 12px; margin-top: 8px; outline: none; resize: none;
     }
-    .note-box:focus { border-color: var(--primary); background: #fff; }
 
     /* Decor Stickers */
-    .decor-bar {
-      background: var(--surface-soft); border: 1.5px dashed var(--primary); border-radius: 16px;
-      padding: 10px; margin-bottom: 10px;
+    #home-decor-layer { position: absolute; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; border-radius: var(--radius); }
+    .decor-item {
+      position: absolute; pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
+      transform-origin: center;
     }
-    .decor-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .decor-item.selected { outline: 2px dashed var(--accent-dark); border-radius: 10px; }
+    .decor-ctrl {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 3px; background: #fff; border: 1px solid var(--line);
+      border-radius: 999px; padding: 2px 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); white-space: nowrap;
+    }
+    .decor-ctrl button { font-size: 11px; padding: 1px 4px; font-weight: 700; }
+    #decor-bar {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 10px; margin-bottom: 10px; display: flex; gap: 8px; overflow-x: auto; align-items: center;
+    }
     .decor-pick {
-      padding: 5px 8px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+      flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: var(--soft);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
     }
-    .decor-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; border-radius: 24px; }
-    .decor-item { position: absolute; transform: translate(-50%, -50%); user-select: none; touch-action: none; pointer-events: none; }
-    .decor-mode .decor-item { pointer-events: auto; cursor: grab; }
-    .decor-item.selected { outline: 2px dashed var(--primary-deep); outline-offset: 4px; border-radius: 10px; }
-    .decor-controls { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; }
 
-    /* Full Timetable */
-    .hl-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
-    .hl-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); }
-    .hl-swatch.active { border-color: var(--text); transform: scale(1.12); }
-    .tt-row { display: grid; grid-template-columns: 54px 1fr auto; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--border); }
-    .tt-row:last-child { border-bottom: none; }
-    .tt-time { font-size: 12px; font-weight: 800; color: var(--text-soft); text-align: center; }
-    .tt-inputs { display: flex; flex-direction: column; gap: 4px; }
-    .tt-input { width: 100%; border: 1px solid transparent; border-radius: 9px; padding: 6px 9px; font-size: 13px; font-weight: 700; outline: none; background: transparent; }
-    .tt-input:focus { border-color: var(--primary); background: #fff; }
-    .tt-acts { display: flex; gap: 4px; }
-    .mini-act { padding: 4px 7px; border-radius: 8px; background: var(--primary-soft); color: var(--primary-deep); font-size: 11px; font-weight: 800; }
+    /* Timetable Full */
+    .tt-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .hl-palette { display: flex; align-items: center; gap: 5px; }
+    .hl-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--line); }
+    .hl-dot.active { box-shadow: 0 0 0 2px var(--text); transform: scale(1.1); }
+    .tt-row {
+      display: grid; grid-template-columns: 54px 1fr 28px 28px; align-items: center;
+      border-bottom: 1px solid var(--line); min-height: 38px;
+    }
+    .tt-hr { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; border-right: 1px solid var(--line); height: 100%; display: flex; align-items: center; justify-content: center; }
+    .tt-input {
+      width: 100%; height: 100%; min-height: 36px; border: none; background: transparent;
+      padding: 6px 10px; font-size: 13.5px; outline: none;
+    }
+    .tt-paint, .tt-ext { font-size: 13px; color: var(--muted); height: 100%; }
 
-    /* Full Todo */
-    .todo-add-row { display: flex; gap: 7px; margin-bottom: 10px; }
-    .todo-add-row input { flex: 1; padding: 11px 13px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 13.5px; outline: none; }
-    .todo-add-row input:focus { border-color: var(--primary); background: #fff; }
-    .btn-sm { padding: 9px 14px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 800; }
-    .todo-acts { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-    .todo-act-btn { width: 26px; height: 26px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 11.5px; display: grid; place-items: center; }
-    .drag-handle { cursor: grab; color: var(--text-soft); font-weight: 900; padding: 0 3px; }
+    /* Todo Full */
+    .todo-add-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .todo-add-row input {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: var(--soft); font-size: 14px; outline: none;
+    }
+    .todo-add-btn { background: var(--accent); color: #fff; font-weight: 700; padding: 0 16px; border-radius: 12px; font-size: 13.5px; }
+    .color-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+    .c-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; }
+    .c-dot.active { border-color: var(--text); transform: scale(1.12); }
 
     /* Calendar */
-    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-dow { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-soft); padding-bottom: 4px; }
+    .cal-dow { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 0; }
     .cal-cell {
-      min-height: 68px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--surface-soft); padding: 5px; display: flex; flex-direction: column;
-      justify-content: space-between; cursor: pointer; text-align: left;
+      min-height: 64px; background: var(--soft); border: 1.5px solid var(--line); border-radius: 12px;
+      padding: 5px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .cal-cell.other { opacity: 0.35; }
-    .cal-cell.today { border-color: var(--primary-deep); }
-    .cal-cell.selected { background: var(--primary-soft); border-color: var(--primary-deep); }
-    .cal-day-num { font-size: 11.5px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
-    .cal-dots { display: flex; gap: 2px; flex-wrap: wrap; }
-    .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .cal-badge { font-size: 9.5px; font-weight: 800; color: var(--primary-deep); }
-    .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
-    .week-card { border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft); padding: 8px; cursor: pointer; }
-    .week-card.selected { background: var(--primary-soft); border-color: var(--primary-deep); }
+    .cal-cell.other { opacity: 0.4; }
+    .cal-cell.selected { border-color: var(--accent-dark); background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .cal-cell.today .cal-num { background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 6px; }
+    .cal-num { font-size: 11.5px; font-weight: 800; align-self: flex-start; }
+    .cal-meta { font-size: 10px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+    .week-grid { display: grid; grid-template-columns: repeat(7, minmax(110px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .week-col { background: var(--soft); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px; cursor: pointer; }
+    .week-col.selected { border-color: var(--accent-dark); background: #fff; }
 
-    /* Timer & Stats */
-    .timer-box { text-align: center; padding: 18px 10px; }
-    .timer-modes, .timer-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .timer-display { font-family: 'Quicksand', sans-serif; font-size: 56px; font-weight: 700; color: var(--primary-deep); letter-spacing: 2px; margin: 14px 0 18px; }
+    /* Timer */
+    .timer-card { text-align: center; padding: 26px 16px; }
+    .timer-digits { font-size: 54px; font-weight: 900; letter-spacing: 2px; color: var(--accent-dark); margin: 16px 0; font-variant-numeric: tabular-nums; }
+    .timer-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .timer-btns button { padding: 10px 20px; border-radius: 14px; font-weight: 700; font-size: 14px; }
+
+    /* Stats */
     .stat-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .kpi-card { background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; }
-    .kpi-val { font-family: 'Quicksand', sans-serif; font-size: 20px; font-weight: 700; color: var(--primary-deep); }
-    .kpi-lbl { font-size: 11px; font-weight: 800; color: var(--text-soft); margin-top: 2px; }
-    .bar-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 140px; padding: 12px 4px 4px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
-    .bar-fill { width: 100%; max-width: 30px; background: var(--primary); border-radius: 9px 9px 4px 4px; min-height: 4px; }
-    .bar-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-soft); }
-    .heat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
-    .heat-cell { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border); display: grid; place-items: center; font-size: 10px; font-weight: 800; color: var(--text-soft); }
+    .kpi { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+    .kpi-v { font-size: 20px; font-weight: 900; color: var(--accent-dark); }
+    .kpi-l { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 130px; padding: 10px 4px 0; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 32px; background: var(--accent); border-radius: 8px 8px 3px 3px; min-height: 4px; }
+    .heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .hm-cell { aspect-ratio: 1; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); font-size: 9px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 
     /* Bottom Nav */
     .bottom-nav {
-      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
-      border-top: 1.5px solid var(--border); padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; z-index: 40;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--line); display: flex; justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
-    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 13px; color: var(--text-soft); font-size: 10.5px; font-weight: 800; }
+    .nav-btn {
+      flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; padding: 5px 2px; border-radius: 12px; color: var(--muted); font-size: 10.5px; font-weight: 700;
+    }
     .nav-btn span:first-child { font-size: 17px; }
-    .nav-btn.active { background: var(--primary-soft); color: var(--primary-deep); }
+    .nav-btn.active { background: var(--soft); color: var(--accent-dark); }
 
     /* Modals & Toast */
-    .modal-bg { position: fixed; inset: 0; background: rgba(65, 42, 40, 0.36); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
-    .modal-box { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(65, 42, 40, 0.22); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 900; }
-    .modal-section { padding: 12px; border-radius: 15px; background: var(--surface-soft); border: 1px solid var(--border); margin-bottom: 10px; }
-    .modal-section h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 900; color: var(--primary-deep); }
-    .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .input-sm { padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; outline: none; }
-    .toast {
-      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-      background: var(--text); color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.2); z-index: 100;
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(45,30,30,0.36); z-index: 80;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
-    .toast button { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900; }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .dot-ok { background: #58c07a; }
-    .dot-wait { background: #f0b44c; }
-    .dot-err { background: #e26d6d; }
-    .print-preview-wrap { text-align: center; background: #f4efee; padding: 10px; border-radius: 14px; margin: 10px 0; }
-    .print-preview-wrap canvas { max-width: 100%; max-height: 360px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); background: #fff; }
-    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
-    #print-only { display: none; }
+    .modal {
+      width: 100%; max-width: 440px; max-height: 88dvh; overflow-y: auto;
+      background: var(--card); border-radius: 22px; padding: 18px;
+      border: 1.5px solid var(--line); box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    }
+    .modal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-h h3 { margin: 0; font-size: 16px; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-row input, .form-row select {
+      width: 100%; padding: 9px 11px; border-radius: 11px; border: 1.5px solid var(--line);
+      background: var(--soft); font-size: 13.5px; outline: none;
+    }
+    .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg-group button {
+      flex: 1; padding: 8px 6px; border-radius: 10px; border: 1.5px solid var(--line);
+      background: var(--soft); font-size: 12px; font-weight: 700;
+    }
+    .seg-group button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    #toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: #4c3b3a; color: #fff; padding: 9px 15px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    #toast button { color: #ffd4ce; font-weight: 800; text-decoration: underline; font-size: 12.5px; }
+    .confetti-piece {
+      position: fixed; top: -12px; width: 9px; height: 9px; border-radius: 3px; z-index: 150;
+      pointer-events: none; animation: fall 1.8s ease-out forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(520deg); opacity: 0; } }
+    #print-area { display: none; }
     @media print {
-      body > *:not(#print-only) { display: none !important; }
-      #print-only { display: block !important; margin: 0; padding: 0; }
-      #print-only img { width: 100%; height: auto; display: block; }
+      body > *:not(#print-area) { display: none !important; }
+      #print-area { display: block !important; margin: 0; padding: 0; }
+      #print-area img { width: 100%; height: auto; display: block; }
     }
   </style>
 </head>
 <body data-theme="peach">
-  <canvas id="confetti-canvas" class="hidden"></canvas>
-  <div id="print-only"></div>
 
   <!-- LOGIN -->
-  <div id="login-screen">
-    <form class="login-card" id="login-form" autocomplete="off">
-      <div class="login-logo">🍑</div>
-      <h1 class="login-title">My Peach Planner</h1>
+  <section id="login-screen">
+    <form class="login-card" onsubmit="handleLogin(event)" autocomplete="off">
+      <svg class="peach-emblem" viewBox="0 0 100 100">
+        <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffc2b8"/><stop offset="100%" stop-color="#f3948a"/></linearGradient></defs>
+        <path d="M50 28 C60 14 86 20 86 48 C86 70 64 84 50 90 C36 84 14 70 14 48 C14 20 40 14 50 28 Z" fill="url(#pg)"/>
+        <path d="M50 28 Q44 42 50 58" fill="none" stroke="#e27a72" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M50 24 Q60 6 77 14 Q70 28 50 24 Z" fill="#8fd4a4"/>
+        <path d="M50 27 L52 13" stroke="#9a6c5c" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="38" cy="54" r="3.4" fill="#543836"/><circle cx="62" cy="54" r="3.4" fill="#543836"/>
+        <ellipse cx="30" cy="60" rx="5" ry="3" fill="#ff7680" opacity="0.55"/><ellipse cx="70" cy="60" rx="5" ry="3" fill="#ff7680" opacity="0.55"/>
+        <path d="M45 58 Q50 64 55 58" fill="none" stroke="#543836" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <h2 class="login-title">My Peach Planner</h2>
       <div class="field">
-        <label for="login-id">ID</label>
-        <input id="login-id" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" required />
+        <input id="login-id" type="text" placeholder="ID" autocomplete="off" autocapitalize="none" spellcheck="false" />
       </div>
       <div class="field">
-        <label for="login-pw">Password</label>
-        <input id="login-pw" type="password" autocomplete="new-password" required />
-        <button type="button" class="eye-btn" id="toggle-pw" aria-label="Toggle password">👁</button>
+        <input id="login-pw" type="password" placeholder="Password" autocomplete="new-password" />
+        <button type="button" class="eye-btn" id="login-eye" onclick="togglePw()" aria-label="Show password">👁</button>
       </div>
-      <button type="submit" class="btn-primary">Sign In</button>
+      <button type="submit" class="primary-btn">Sign In</button>
       <div class="login-err" id="login-err"></div>
       <div class="credit">Developed by Choi Jeehyun · v2.2</div>
     </form>
-  </div>
+  </section>
 
-  <!-- APP -->
-  <div id="app-shell" class="hidden">
-    <header class="top-header">
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+    <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" id="brand-icon">🍑</div>
-        <h1 class="brand-name">My Peach Planner <span class="ver-badge">v2.2</span></h1>
+        <svg class="brand-icon" viewBox="0 0 100 100">
+          <path d="M50 28 C60 14 86 20 86 48 C86 70 64 84 50 90 C36 84 14 70 14 48 C14 20 40 14 50 28 Z" fill="#f7a49a"/>
+          <path d="M50 24 Q60 6 77 14 Q70 28 50 24 Z" fill="#8fd4a4"/>
+          <path d="M50 27 L52 13" stroke="#9a6c5c" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h1>My Peach Planner</h1>
+        <span class="ver-pill">v2.2</span>
       </div>
-      <div class="header-actions">
+      <div class="top-actions">
         <div class="theme-dots">
-          <button class="theme-dot" data-theme="peach" style="background:#f4a49c" title="Peach Milk"></button>
-          <button class="theme-dot" data-theme="lavender" style="background:#b69df8" title="Lavender Jelly"></button>
-          <button class="theme-dot" data-theme="butter" style="background:#ecc168" title="Butter Cream"></button>
-          <button class="theme-dot" data-theme="sky" style="background:#8cc4f4" title="Sky Cotton"></button>
+          <button class="t-dot" data-t="peach" style="background:#f3a69e" onclick="setTheme('peach')" aria-label="Peach"></button>
+          <button class="t-dot" data-t="lavender" style="background:#b7a4ea" onclick="setTheme('lavender')" aria-label="Lavender"></button>
+          <button class="t-dot" data-t="butter" style="background:#f0ca72" onclick="setTheme('butter')" aria-label="Butter"></button>
+          <button class="t-dot" data-t="sky" style="background:#8ec5f4" onclick="setTheme('sky')" aria-label="Sky"></button>
         </div>
-        <button class="icon-btn" id="open-settings" title="Settings">⚙️</button>
+        <button class="icon-btn" onclick="openSettings()" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
-    <div class="date-bar">
+    <div class="datebar">
       <div class="date-nav">
-        <button class="date-arrow" id="prev-day">‹</button>
-        <button class="date-label" id="date-label"></button>
-        <button class="date-arrow" id="next-day">›</button>
-        <button class="pill-btn" id="today-btn">Today</button>
+        <button onclick="shiftDate(-1)">◀</button>
+        <span class="date-label" id="date-label" onclick="document.getElementById('date-picker-hidden').showPicker?.() || document.getElementById('date-picker-hidden').click()"></span>
+        <input id="date-picker-hidden" type="date" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" onchange="jumpToDate(this.value)" />
+        <button onclick="shiftDate(1)">▶</button>
+        <button onclick="goToday()">Today</button>
       </div>
-      <div class="quick-actions">
-        <button class="pill-btn" id="open-move">⇄ Move Day</button>
-        <button class="pill-btn" id="open-routines">✨ Routines</button>
-        <button class="pill-btn" id="toggle-decor">🎀 Decorate</button>
-        <button class="pill-btn" id="open-print">🖨️ Print</button>
+      <div class="date-tools">
+        <button onclick="openMoveModal()">Move Day</button>
+        <button onclick="openPrintModal()">🖨 Print</button>
       </div>
     </div>
 
-    <main id="tab-home"></main>
-    <main id="tab-timetable" class="hidden"></main>
-    <main id="tab-todo" class="hidden"></main>
-    <main id="tab-calendar" class="hidden"></main>
-    <main id="tab-timer" class="hidden"></main>
-    <main id="tab-stats" class="hidden"></main>
+    <!-- HOME TAB -->
+    <section id="tab-home">
+      <div class="home-toolbar">
+        <button class="pill-btn" id="decor-toggle-btn" onclick="toggleDecorMode()">🎀 Decorate</button>
+        <button class="pill-btn" onclick="openRoutinesModal()">✨ Routines</button>
+      </div>
+      <div id="decor-bar" class="hidden"></div>
+      <div class="paper-card washi" id="home-card">
+        <div id="home-decor-layer"></div>
+        <div class="home-spread">
+          <div>
+            <div class="section-bar">
+              <span>Timetable</span>
+              <button class="mini-btn" onclick="switchTab('timetable')">Edit</button>
+            </div>
+            <div id="home-timetable"></div>
+          </div>
+          <div>
+            <div class="section-bar">
+              <span>Today</span>
+              <button class="mini-btn" onclick="openDdayModal()">D-Day</button>
+            </div>
+            <div class="dday-box">
+              <div class="dday-top">
+                <div>
+                  <div class="dday-label" id="home-dday-title" onclick="openDdayModal()"></div>
+                  <div class="dday-num" id="home-dday-num" onclick="openDdayModal()"></div>
+                </div>
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="var(--line)" stroke-width="6" />
+                    <circle id="home-ring-fg" cx="30" cy="30" r="24" fill="none" stroke="var(--accent-dark)" stroke-width="6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                  </svg>
+                  <div class="ring-pct" id="home-ring-pct">0%</div>
+                </div>
+              </div>
+              <div class="dday-sub">
+                <button class="sticker-chip" id="home-sticker-btn" onclick="openStickerModal()">🍑 <span style="font-size:11px;color:var(--muted)">Mood</span></button>
+                <span class="time-chip" id="home-study-time">⏱ 00h 00m</span>
+              </div>
+              <div class="habits-row" id="home-habits"></div>
+            </div>
+
+            <div class="section-bar">
+              <span>To do</span>
+              <button class="mini-btn" onclick="switchTab('todo')">Edit</button>
+            </div>
+            <div id="home-todos"></div>
+
+            <textarea class="note-box" id="home-note" rows="2" placeholder="Today's quick reflection..." oninput="updateNote(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE TAB -->
+    <section id="tab-timetable" class="hidden">
+      <div class="paper-card">
+        <div class="tt-controls">
+          <div class="hl-palette" id="tt-hl-palette"></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="pill-btn" id="tt-planned">0h planned</span>
+            <button class="pill-btn" id="tt-split-btn" onclick="toggleSplitMode()">30m Split</button>
+          </div>
+        </div>
+        <div id="tt-list"></div>
+      </div>
+    </section>
+
+    <!-- TODO TAB -->
+    <section id="tab-todo" class="hidden">
+      <div class="paper-card">
+        <div class="section-bar">
+          <span>To do</span>
+          <button class="mini-btn" onclick="rolloverTodos()">Rollover →</button>
+        </div>
+        <div class="todo-add-row">
+          <input id="todo-input" type="text" placeholder="Add a study task..." onkeydown="if(event.key==='Enter')addTodo()" />
+          <button class="pill-btn" id="todo-star-btn" onclick="toggleNewPriority()" title="Priority">☆</button>
+          <button class="todo-add-btn" onclick="addTodo()">Add</button>
+        </div>
+        <div class="color-row" id="todo-colors"></div>
+        <div id="todo-list"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR TAB -->
+    <section id="tab-calendar" class="hidden">
+      <div class="paper-card">
+        <div class="cal-head">
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="pill-btn" onclick="shiftCal(-1)">◀</button>
+            <strong id="cal-title" style="font-size:15px"></strong>
+            <button class="pill-btn" onclick="shiftCal(1)">▶</button>
+          </div>
+          <div style="display:flex;gap:5px">
+            <button class="pill-btn active" id="cal-mode-month" onclick="setCalMode('month')">Month</button>
+            <button class="pill-btn" id="cal-mode-week" onclick="setCalMode('week')">Week</button>
+          </div>
+        </div>
+        <div id="cal-grid"></div>
+        <div id="cal-preview" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- TIMER TAB -->
+    <section id="tab-timer" class="hidden">
+      <div class="paper-card timer-card">
+        <div class="seg-group" style="max-width:320px;margin:0 auto">
+          <button id="timer-mode-25" class="active" onclick="setTimerMode('25')">25m Focus</button>
+          <button id="timer-mode-50" onclick="setTimerMode('50')">50m Deep</button>
+          <button id="timer-mode-sw" onclick="setTimerMode('sw')">Stopwatch</button>
+        </div>
+        <div class="timer-digits" id="timer-display">25:00</div>
+        <div class="timer-btns">
+          <button class="primary-btn" style="width:auto;padding:10px 26px" id="timer-start-btn" onclick="toggleTimer()">Start</button>
+          <button class="pill-btn" style="padding:10px 18px" onclick="resetTimer()">Reset</button>
+          <button class="pill-btn" style="padding:10px 18px" onclick="saveTimerToToday()">+ Save to Today</button>
+        </div>
+        <div style="margin-top:16px;font-size:13px;color:var(--muted)" id="timer-today-total"></div>
+      </div>
+    </section>
+
+    <!-- STATS TAB -->
+    <section id="tab-stats" class="hidden">
+      <div class="paper-card" id="stats-mount"></div>
+    </section>
   </div>
 
+  <!-- BOTTOM NAV -->
   <nav class="bottom-nav hidden" id="bottom-nav">
-    <button class="nav-btn active" data-tab="home"><span>🏠</span><span>Home</span></button>
-    <button class="nav-btn" data-tab="timetable"><span>🕒</span><span>Timetable</span></button>
-    <button class="nav-btn" data-tab="todo"><span>✅</span><span>To do</span></button>
-    <button class="nav-btn" data-tab="calendar"><span>🗓️</span><span>Calendar</span></button>
-    <button class="nav-btn" data-tab="timer"><span>⏱️</span><span>Timer</span></button>
-    <button class="nav-btn" data-tab="stats"><span>📊</span><span>Stats</span></button>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>🍑</span><span>Home</span></button>
+    <button class="nav-btn" data-tab="timetable" onclick="switchTab('timetable')"><span>🕒</span><span>Timetable</span></button>
+    <button class="nav-btn" data-tab="todo" onclick="switchTab('todo')"><span>✅</span><span>To do</span></button>
+    <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')"><span>🗓</span><span>Calendar</span></button>
+    <button class="nav-btn" data-tab="timer" onclick="switchTab('timer')"><span>⏱</span><span>Timer</span></button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')"><span>📊</span><span>Stats</span></button>
   </nav>
 
-  <div id="modal-root" class="hidden"></div>
-  <div id="toast-root" class="hidden"></div>
+  <!-- MODALS -->
+  <div id="modal-dday" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>D-Day Goals</h3><button onclick="closeModals()">✕</button></div>
+      <div id="dday-list"></div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:12px 0" />
+      <div class="form-row"><label>Add Secondary Goal</label><input id="new-dday-title" placeholder="e.g. TOEIC" /></div>
+      <div class="form-row"><input id="new-dday-date" type="date" /></div>
+      <button class="primary-btn" onclick="addDday()">Add Goal</button>
+    </div>
+  </div>
 
-<script>
-(() => {
-  'use strict';
+  <div id="modal-sticker" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Today's Sticker</h3><button onclick="closeModals()">✕</button></div>
+      <div id="sticker-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center"></div>
+    </div>
+  </div>
 
+  <div id="modal-move" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Move Day Schedule</h3><button onclick="closeModals()">✕</button></div>
+      <div class="form-row">
+        <label>Action</label>
+        <div class="seg-group">
+          <button id="mv-act-move" class="active" onclick="setMoveOpt('action','move')">Move</button>
+          <button id="mv-act-copy" onclick="setMoveOpt('action','copy')">Copy</button>
+          <button id="mv-act-swap" onclick="setMoveOpt('action','swap')">Swap</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Target Date</label>
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <button class="pill-btn" onclick="setMoveQuick(-1)">Yesterday</button>
+          <button class="pill-btn" onclick="setMoveQuick(1)">Tomorrow</button>
+        </div>
+        <input id="mv-target-date" type="date" />
+      </div>
+      <div class="form-row">
+        <label>If Target Has Data</label>
+        <div class="seg-group">
+          <button id="mv-cfl-merge" class="active" onclick="setMoveOpt('conflict','merge')">Merge</button>
+          <button id="mv-cfl-replace" onclick="setMoveOpt('conflict','replace')">Replace</button>
+        </div>
+      </div>
+      <button class="primary-btn" onclick="executeMoveDay()">Apply</button>
+    </div>
+  </div>
 
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbzsTajmMXhDFHaCUw9TbdyC7Z-55Cu05mRD8mv1z7gtWysI0Sva4hfpdyHFq84qzGEh/exec";
+  <div id="modal-print" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Print Daily Sheet</h3><button onclick="closeModals()">✕</button></div>
+      <div class="form-row">
+        <label>Paper Size</label>
+        <div class="seg-group" id="print-size-group"></div>
+      </div>
+      <div class="form-row" style="display:flex;align-items:center;justify-content:space-between">
+        <label style="margin:0">🎀 Washi Tape & Binder Holes</label>
+        <input type="checkbox" id="print-washi" checked onchange="renderPrintPreview()" style="width:auto" />
+      </div>
+      <div style="background:var(--soft);border-radius:14px;padding:8px;text-align:center;margin-bottom:10px">
+        <canvas id="print-canvas" style="max-width:100%;max-height:360px;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,0.1)"></canvas>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="primary-btn" onclick="printDailySheet()">Print Sheet</button>
+        <button class="primary-btn" style="background:var(--accent-dark)" onclick="downloadPrintPng()">Save PNG</button>
+      </div>
+    </div>
+  </div>
 
-  const APP_VERSION = "v2.2";
-  const AUTH_ID = "lena1225";
-  const AUTH_PW = "lena1225";
-  const API_TOKEN = AUTH_ID + ":" + AUTH_PW;
-  const SESSION_KEY = "mpp_session_v22";
-  const CACHE_KEY = "mpp_cache_v22";
+  <div id="modal-routines" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Daily Routines</h3><button onclick="closeModals()">✕</button></div>
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <input id="routine-name" placeholder="Save current day as..." style="flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft)" />
+        <button class="todo-add-btn" onclick="saveCurrentRoutine()">Save</button>
+      </div>
+      <div id="routine-list"></div>
+    </div>
+  </div>
 
-  const HOURS = Array.from({ length: 19 }, (_, i) => String(i + 6).padStart(2, "0") + ":00");
-  const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const THEME_ICONS = { peach: "🍑", lavender: "🍇", butter: "🌼", sky: "☁️" };
-  const THEME_PALETTES = {
-    peach: { bg: "#fff6f3", primary: "#f4a49c", deep: "#e2837a", soft: "#fde8e5", border: "#f3dcd8", text: "#5b4340" },
-    lavender: { bg: "#f8f5ff", primary: "#b69df8", deep: "#9174e8", soft: "#efe9ff", border: "#e5dcf9", text: "#4c4166" },
-    butter: { bg: "#fffcf0", primary: "#ecc168", deep: "#d4a13f", soft: "#fdf3d7", border: "#f0e4c3", text: "#5c4d34" },
-    sky: { bg: "#f2f9ff", primary: "#8cc4f4", deep: "#5fa4e2", soft: "#e3f2ff", border: "#d7e9f8", text: "#3c5268" }
-  };
-  const HL_COLORS = [
-    { id: "none", hex: "transparent", label: "Clear" },
-    { id: "peach", hex: "#ffe0dc", label: "Peach" },
-    { id: "butter", hex: "#fff2c2", label: "Butter" },
-    { id: "mint", hex: "#daf5e3", label: "Mint" },
-    { id: "sky", hex: "#dceeff", label: "Sky" },
-    { id: "lavender", hex: "#ece2ff", label: "Lavender" }
-  ];
-  const TODO_COLORS = ["#f4a49c", "#b69df8", "#88d4a2", "#ecc168", "#8cc4f4"];
-  const MOODS = ["🍭", "🍑", "🌷", "☁️", "🍓", "🎀", "🧸", "✨", "📚", "🔥", "🍀", "🌙"];
-  const DECOR_CATALOG = [
-    { id: "peach", label: "🍑", text: "🍑" },
-    { id: "ribbon", label: "🎀", text: "🎀" },
-    { id: "tulip", label: "🌷", text: "🌷" },
-    { id: "heart", label: "🩷", text: "🩷" },
-    { id: "sparkle", label: "✨", text: "✨" },
-    { id: "clover", label: "🍀", text: "🍀" },
-    { id: "milk", label: "🧋", text: "🧋" },
-    { id: "paw", label: "🐾", text: "🐾" },
-    { id: "book", label: "📖", text: "📖" },
-    { id: "goodjob", label: "GOOD JOB!", badge: true, bg: "#fde8e5", fg: "#d86d64" },
-    { id: "fighting", label: "FIGHTING!", badge: true, bg: "#fdf3d7", fg: "#b8821d" },
-    { id: "leetpass", label: "LEET PASS", badge: true, bg: "#efe9ff", fg: "#7b5cd6" }
-  ];
-  const PAPER_SIZES = {
-    a4: { label: "A4", w: 1240, h: 1754, css: "A4 portrait" },
-    b5: { label: "B5", w: 1120, h: 1584, css: "B5 portrait" },
-    a5: { label: "A5", w: 1000, h: 1414, css: "A5 portrait" },
-    memo: { label: "Memo", w: 1080, h: 1350, css: "120mm 150mm" },
-    twoUp: { label: "2-Up ✂", w: 1754, h: 1240, css: "A4 landscape" }
-  };
+  <div id="modal-assign" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Add to Timetable</h3><button onclick="closeModals()">✕</button></div>
+      <div id="assign-task-title" style="font-size:13px;font-weight:700;margin-bottom:10px"></div>
+      <div class="form-row"><label>Start Hour</label><select id="assign-hour"></select></div>
+      <button class="primary-btn" onclick="confirmAssignTodo()">Place on Timetable</button>
+    </div>
+  </div>
 
-  let lastTs = 0;
-  function nextTs() {
-    const now = Date.now();
-    lastTs = now > lastTs ? now : lastTs + 1;
-    return lastTs;
-  }
+  <div id="modal-settings" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <div class="modal-h"><h3>Settings</h3><button onclick="closeModals()">✕</button></div>
+      <div style="background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:12.5px;font-weight:700"><span class="status-dot" id="sync-dot"></span><span id="sync-text">Ready</span></div>
+        <button class="pill-btn" onclick="syncNow()">Sync Now</button>
+      </div>
+      <div class="form-row">
+        <label>Habit Stamps (3)</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <input id="hab-0" /><input id="hab-1" /><input id="hab-2" />
+        </div>
+        <button class="pill-btn" style="margin-top:6px" onclick="saveHabitLabels()">Save Habits</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">
+        <button class="pill-btn" onclick="exportBackup()">Export JSON</button>
+        <button class="pill-btn" onclick="document.getElementById('import-file').click()">Import JSON</button>
+        <input id="import-file" type="file" accept="application/json" class="hidden" onchange="importBackup(event)" />
+      </div>
+      <button class="primary-btn" style="background:#b99d9b" onclick="handleSignOut()">Sign Out</button>
+      <div class="credit" style="text-align:center">Developed by Choi Jeehyun · v2.2</div>
+    </div>
+  </div>
 
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
+  <div id="toast" class="hidden"></div>
+  <div id="print-area"></div>
 
-  function shiftDate(str, delta) {
-    const [y, m, d] = str.split("-").map(Number);
-    const dt = new Date(y, m - 1, d + delta);
-    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-  }
+  <script>
+    
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzsTajmMXhDFHaCUw9TbdyC7Z-55Cu05mRD8mv1z7gtWysI0Sva4hfpdyHFq84qzGEh/exec";
 
-  function formatDateLabel(str) {
-    const [y, m, d] = str.split("-").map(Number);
-    const dt = new Date(y, m - 1, d);
-    return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")} (${DAY_SHORT[dt.getDay()]})`;
-  }
+    const APP_VERSION = "v2.2";
+    const AUTH_USER = "lena1225";
+    const AUTH_PASS = "lena1225";
+    const API_TOKEN = AUTH_USER + ":" + AUTH_PASS;
+    const LS_AUTH = "mpp_auth_v22";
+    const LS_CACHE = "mpp_cache_v22";
 
-  function calcDDay(targetStr, fromStr) {
-    const [ty, tm, td] = targetStr.split("-").map(Number);
-    const [fy, fm, fd] = fromStr.split("-").map(Number);
-    const diff = Math.round((new Date(ty, tm - 1, td) - new Date(fy, fm - 1, fd)) / 86400000);
-    if (diff === 0) return "D-Day";
-    return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
-  }
+    const HOURS = Array.from({ length: 19 }, (_, i) => String(i + 6).padStart(2, "0") + ":00");
+    const HL_COLORS = [
+      { id: "", bg: "transparent", label: "None" },
+      { id: "#ffe1dc", bg: "#ffe1dc", label: "Peach" },
+      { id: "#e9e0ff", bg: "#e9e0ff", label: "Lavender" },
+      { id: "#fff2c2", bg: "#fff2c2", label: "Butter" },
+      { id: "#d9f0ff", bg: "#d9f0ff", label: "Sky" },
+      { id: "#dcf6e4", bg: "#dcf6e4", label: "Mint" }
+    ];
+    const TODO_COLORS = ["#f3a69e", "#b7a4ea", "#7bc99a", "#f0ca72", "#8ec5f4"];
+    const MOOD_STICKERS = ["🍑","🍭","🌷","🍓","🧸","☁️","✨","📚","🍵","🎀","🍀","🌙"];
+    const DECOR_STICKERS = [
+      { id: "peach", svg: `<svg viewBox="0 0 64 64"><path d="M32 18C39 8 56 13 56 32C56 46 42 54 32 58C22 54 8 46 8 32C8 13 25 8 32 18Z" fill="#ffb1a6"/><path d="M32 16Q39 4 50 10Q45 19 32 16Z" fill="#8fd4a4"/><circle cx="24" cy="35" r="2.5" fill="#543836"/><circle cx="40" cy="35" r="2.5" fill="#543836"/><path d="M29 38Q32 42 35 38" fill="none" stroke="#543836" stroke-width="2" stroke-linecap="round"/></svg>` },
+      { id: "ribbon", svg: `<svg viewBox="0 0 64 64"><path d="M32 32L10 18C6 24 6 38 10 44Z" fill="#f7a8b8"/><path d="M32 32L54 18C58 24 58 38 54 44Z" fill="#f7a8b8"/><path d="M28 34L18 54L26 50L31 38Z" fill="#ef8ba0"/><path d="M36 34L46 54L38 50L33 38Z" fill="#ef8ba0"/><circle cx="32" cy="32" r="7" fill="#ffd1dc"/></svg>` },
+      { id: "tulip", svg: `<svg viewBox="0 0 64 64"><path d="M32 34L32 58" stroke="#85c898" stroke-width="4" stroke-linecap="round"/><path d="M32 48Q20 44 18 36Q28 38 32 48Z" fill="#9cd8ac"/><path d="M20 20C20 34 26 38 32 38C38 38 44 34 44 20L38 26L32 14L26 26Z" fill="#ff9eaa"/></svg>` },
+      { id: "milk", svg: `<svg viewBox="0 0 64 64"><rect x="18" y="20" width="28" height="36" rx="5" fill="#fff" stroke="#f3a69e" stroke-width="3"/><polygon points="18,20 32,8 46,20" fill="#ffd9d4" stroke="#f3a69e" stroke-width="2.5"/><rect x="21" y="34" width="22" height="14" rx="3" fill="#ffe4e8"/><circle cx="32" cy="41" r="4" fill="#ff8a9e"/></svg>` },
+      { id: "goodjob", svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fff0f3" stroke="#f3a69e" stroke-width="3" stroke-dasharray="4 3"/><text x="32" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="#de7670">GOOD</text><text x="32" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#de7670">JOB!</text></svg>` },
+      { id: "leet", svg: `<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="10" fill="#ffe7c2" stroke="#e2a84b" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#9e6414">LEET</text><text x="32" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#c77d19">PASS ★</text></svg>` },
+      { id: "washi", svg: `<svg viewBox="0 0 80 30"><rect x="2" y="4" width="76" height="22" rx="3" fill="#f7b7c2" opacity="0.78"/><line x1="16" y1="4" x2="16" y2="26" stroke="#fff" stroke-width="3" opacity="0.5"/><line x1="34" y1="4" x2="34" y2="26" stroke="#fff" stroke-width="3" opacity="0.5"/><line x1="52" y1="4" x2="52" y2="26" stroke="#fff" stroke-width="3" opacity="0.5"/><line x1="68" y1="4" x2="68" y2="26" stroke="#fff" stroke-width="3" opacity="0.5"/></svg>` },
+      { id: "paw", svg: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="14" ry="11" fill="#ffb8c2"/><circle cx="17" cy="27" r="6" fill="#ffb8c2"/><circle cx="27" cy="19" r="6" fill="#ffb8c2"/><circle cx="39" cy="19" r="6" fill="#ffb8c2"/><circle cx="48" cy="27" r="6" fill="#ffb8c2"/></svg>` },
+      { id: "sparkle", svg: `<svg viewBox="0 0 64 64"><path d="M32 6L37 25L56 30L37 35L32 54L27 35L8 30L27 25Z" fill="#ffd97d"/><circle cx="50" cy="14" r="4" fill="#ffb7c5"/></svg>` },
+      { id: "clover", svg: `<svg viewBox="0 0 64 64"><circle cx="25" cy="24" r="10" fill="#a2dfb3"/><circle cx="39" cy="24" r="10" fill="#8fd4a4"/><circle cx="25" cy="38" r="10" fill="#8fd4a4"/><circle cx="39" cy="38" r="10" fill="#a2dfb3"/><path d="M32 42Q34 54 42 58" fill="none" stroke="#6db884" stroke-width="3.5" stroke-linecap="round"/></svg>` }
+    ];
+    const PAPER_SIZES = [
+      { id: "a4", label: "A4", w: 1240, h: 1754, css: "A4 portrait" },
+      { id: "b5", label: "B5", w: 1080, h: 1528, css: "B5 portrait" },
+      { id: "a5", label: "A5", w: 874, h: 1240, css: "A5 portrait" },
+      { id: "memo", label: "Memo", w: 960, h: 1200, css: "105mm 148mm" },
+      { id: "2up", label: "2-Up ✂", w: 1754, h: 1240, css: "A4 landscape" }
+    ];
 
-  function escapeHtml(s) {
-    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
+    const PINNED_LEET = { id: "leet-2027", title: "LEET", date: "2027-07-18", pinned: true };
 
-  function defaultMeta() {
-    return {
-      theme: "peach",
-      ddays: [{ id: "leet_fixed", title: "LEET", date: "2027-07-18", pinned: true }],
-      activeDdayId: "leet_fixed",
-      habits: ["💧 Water", "📖 Review", "🌙 Sleep"],
-      routines: [
-        {
-          id: "preset_leet",
-          name: "LEET Study Day",
-          timetable: {
-            "09:00": { text: "Verbal Reasoning Practice", color: "peach" },
-            "10:00": { text: "Verbal Passage Analysis", color: "peach" },
-            "11:00": { text: "Logic & Reasoning Set", color: "lavender" },
-            "14:00": { text: "Past Exam Timed Drill", color: "sky" },
-            "16:00": { text: "Wrong Answer Review", color: "butter" }
-          },
-          todos: [
-            { text: "Verbal Reasoning 3 passages", color: "#f4a49c", star: true },
-            { text: "Logic Reasoning 10 Qs", color: "#b69df8", star: true },
-            { text: "Review error notes", color: "#ecc168", star: false }
-          ]
+    // State
+    let state = {
+      meta: {
+        theme: "peach",
+        ddays: [PINNED_LEET],
+        activeDdayId: "leet-2027",
+        habitLabels: ["💧 Water", "📖 Review", "🌙 Sleep"],
+        routines: [],
+        updatedAt: 0
+      },
+      days: {}
+    };
+    let currentDate = todayKey();
+    let currentTab = "home";
+    let activeHL = "#ffe1dc";
+    let splitMode = false;
+    let newTodoColor = TODO_COLORS[0];
+    let newTodoPriority = false;
+    let decorMode = false;
+    let selectedDecorId = null;
+    let calMode = "month";
+    let calCursor = new Date();
+    let calSelected = currentDate;
+    let moveOpts = { action: "move", conflict: "merge" };
+    let printPaper = "a4";
+    let assignTodoId = null;
+    let undoSnapshot = null;
+
+    // Timer state
+    let timerMode = "25", timerSec = 1500, timerRunning = false, timerIv = null, timerAccumSec = 0;
+
+    // Sync state
+    const dirtyDays = new Set();
+    let dirtyMeta = false;
+    let syncTimer = null;
+    let syncInFlight = false;
+    let lastSyncOk = null;
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function dateToKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+    function keyToDate(k) { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); }
+    function todayKey() { return dateToKey(new Date()); }
+    function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+    function isGasConfigured() { return /^https:\/\/script\.google\.com\/macros\/s\//.test(GAS_URL); }
+
+    function emptyDay() {
+      return {
+        timetable: {},
+        todos: [],
+        note: "",
+        sticker: "🍑",
+        studyMinutes: 0,
+        habits: [false, false, false],
+        decors: [],
+        updatedAt: 0
+      };
+    }
+    function getDay(k = currentDate) {
+      if (!state.days[k]) state.days[k] = emptyDay();
+      const d = state.days[k];
+      if (!d.timetable) d.timetable = {};
+      if (!Array.isArray(d.todos)) d.todos = [];
+      if (!Array.isArray(d.habits)) d.habits = [false, false, false];
+      if (!Array.isArray(d.decors)) d.decors = [];
+      return d;
+    }
+
+    function ensurePinnedLeet() {
+      if (!Array.isArray(state.meta.ddays)) state.meta.ddays = [];
+      const others = state.meta.ddays.filter(x => x.id !== "leet-2027");
+      state.meta.ddays = [PINNED_LEET, ...others];
+      if (!state.meta.ddays.some(x => x.id === state.meta.activeDdayId)) {
+        state.meta.activeDdayId = "leet-2027";
+      }
+      if (!Array.isArray(state.meta.habitLabels) || state.meta.habitLabels.length !== 3) {
+        state.meta.habitLabels = ["💧 Water", "📖 Review", "🌙 Sleep"];
+      }
+      if (!Array.isArray(state.meta.routines)) state.meta.routines = [];
+    }
+
+    function saveLocalCache() {
+      try { localStorage.setItem(LS_CACHE, JSON.stringify(state)); } catch (_) {}
+    }
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(LS_CACHE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.meta) state.meta = Object.assign(state.meta, parsed.meta);
+          if (parsed && parsed.days) state.days = parsed.days;
+          ensurePinnedLeet();
         }
-      ],
-      updatedAt: 0
-    };
-  }
+      } catch (_) {}
+    }
 
-  function ensureLeetFixed(meta) {
-    if (!meta || typeof meta !== "object") return defaultMeta();
-    if (!Array.isArray(meta.ddays)) meta.ddays = [];
-    const idx = meta.ddays.findIndex(d => d.id === "leet_fixed");
-    const fixed = { id: "leet_fixed", title: "LEET", date: "2027-07-18", pinned: true };
-    if (idx === -1) meta.ddays.unshift(fixed);
-    else meta.ddays[idx] = fixed;
-    if (!meta.activeDdayId || !meta.ddays.some(d => d.id === meta.activeDdayId)) meta.activeDdayId = "leet_fixed";
-    if (!Array.isArray(meta.habits) || meta.habits.length !== 3) meta.habits = ["💧 Water", "📖 Review", "🌙 Sleep"];
-    if (!Array.isArray(meta.routines)) meta.routines = defaultMeta().routines;
-    if (!THEME_PALETTES[meta.theme]) meta.theme = "peach";
-    return meta;
-  }
+    // ==================== SYNC ENGINE (Google Apps Script) ====================
+    function updateSyncUI(status, msg) {
+      const dot = document.getElementById("sync-dot");
+      const txt = document.getElementById("sync-text");
+      if (!dot || !txt) return;
+      const colors = { ok: "#5ec483", syncing: "#f0b849", err: "#e56b6f", local: "#a89d9b" };
+      dot.style.background = colors[status] || colors.local;
+      txt.textContent = msg;
+    }
 
-  function emptyDay() {
-    return { timetable: {}, splits: {}, todos: [], sticker: "🍭", note: "", studyMinutes: 0, habitsDone: [false, false, false], decor: [], updatedAt: 0 };
-  }
+    function markDayDirty(k = currentDate) {
+      const d = getDay(k);
+      d.updatedAt = Math.max(Date.now(), (d.updatedAt || 0) + 1);
+      dirtyDays.add(k);
+      saveLocalCache();
+      scheduleSync();
+    }
 
-  function normalizeDay(d) {
-    const base = emptyDay();
-    if (!d || typeof d !== "object") return base;
-    return {
-      timetable: d.timetable && typeof d.timetable === "object" ? d.timetable : {},
-      splits: d.splits && typeof d.splits === "object" ? d.splits : {},
-      todos: Array.isArray(d.todos) ? d.todos : [],
-      sticker: d.sticker || "🍭",
-      note: typeof d.note === "string" ? d.note : "",
-      studyMinutes: Number(d.studyMinutes || 0),
-      habitsDone: Array.isArray(d.habitsDone) && d.habitsDone.length === 3 ? d.habitsDone.map(Boolean) : [false, false, false],
-      decor: Array.isArray(d.decor) ? d.decor : [],
-      updatedAt: Number(d.updatedAt || 0)
-    };
-  }
+    function markMetaDirty() {
+      state.meta.updatedAt = Math.max(Date.now(), (state.meta.updatedAt || 0) + 1);
+      dirtyMeta = true;
+      saveLocalCache();
+      scheduleSync();
+    }
 
-  const state = {
-    tab: "home",
-    date: todayStr(),
-    meta: defaultMeta(),
-    days: {},
-    dirtyMeta: false,
-    dirtyDays: new Set(),
-    syncStatus: "idle",
-    lastSyncedAt: "",
-    activeHl: "peach",
-    todoColor: TODO_COLORS[0],
-    todoStar: false,
-    decorMode: false,
-    selectedDecorId: null,
-    calMode: "month",
-    calYear: new Date().getFullYear(),
-    calMonth: new Date().getMonth(),
-    calSelected: todayStr(),
-    printPaper: "a4",
-    printWashi: true,
-    timerMode: "pomo25",
-    timerSec: 1500,
-    timerRunning: false,
-    timerInterval: null,
-    timerAccumSec: 0,
-    toastTimer: null,
-    flushTimer: null,
-    pollTimer: null
-  };
+    function scheduleSync(delay = 700) {
+      if (!isGasConfigured()) {
+        updateSyncUI("local", "GAS URL not set");
+        return;
+      }
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(flushDirty, delay);
+    }
 
-  function getDay(dateKey = state
+    async function postGas(payload, keepalive = false) {
+      const res = await fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ token: API_TOKEN }, payload)),
+        redirect: "follow",
+        keepalive
+      });
+      return res.json();
+    }
+
+    async function flushDirty(force = false) {
+      if (!isGasConfigured() || syncInFlight) return;
+      if (!dirtyMeta && dirtyDays.size === 0) return;
+
+      syncInFlight = true;
+      updateSyncUI("syncing", "Syncing...");
+      const metaSnap = dirtyMeta ? JSON.parse(JSON.stringify(state.meta)) : null;
+      const dayKeys = Array.from(dirtyDays);
+      const daysPayload = {};
+      dayKeys.forEach(k => { daysPayload[k] = JSON.parse(JSON.stringify(getDay(k))); });
+
+      try {
+        const out = await postGas({
+          action: "saveBatch",
+          force,
+          meta: metaSnap,
+          days: daysPayload
+        });
+        if (out && out.ok) {
+          if (metaSnap && state.meta.updatedAt === metaSnap.updatedAt) dirtyMeta = false;
+          dayKeys.forEach(k => {
+            if (state.days[k] && state.days[k].updatedAt === daysPayload[k].updatedAt) dirtyDays.delete(k);
+          });
+          lastSyncOk = new Date();
+          updateSyncUI("ok", "Synced · " + formatHMS(lastSyncOk));
+        } else {
+          updateSyncUI("err", "Sync error");
+        }
+      } catch (e) {
+        updateSyncUI("err", "Offline (will retry)");
+      } finally {
+        syncInFlight = false;
+      }
+    }
+
+    async function pullFromCloud(silent = true) {
+      if (!isGasConfigured()) {
+        updateSyncUI("local", "GAS URL not set");
+        return;
+      }
+      try {
+        if (!silent) updateSyncUI("syncing", "Loading...");
+        const url = GAS_URL + "?action=load&token=" + encodeURIComponent(API_TOKEN) + "&_t=" + Date.now();
+        const res = await fetch(url, { method: "GET", redirect: "follow" });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          updateSyncUI("err", "Sync error");
+          return;
+        }
+        let changed = false;
+        if (data.meta && !dirtyMeta && (data.meta.updatedAt || 0) > (state.meta.updatedAt || 0)) {
+          state.meta = Object.assign(state.meta, data.meta);
+          ensurePinnedLeet();
+          changed = true;
+        }
+        if (data.days && typeof data.days === "object") {
+          Object.keys(data.days).forEach(k => {
+            if (dirtyDays.has(k)) return;
+            const remote = data.days[k];
+            const local = state.days[k];
+            if (!local || (remote.updatedAt || 0) > (local.updatedAt || 0)) {
+              state.days[k] = remote;
+              changed = true;
+            }
+          });
+        }
+        saveLocalCache();
+        lastSyncOk = new Date();
+        updateSyncUI("ok", "Synced · " + formatHMS(lastSyncOk));
+
+        // Do not clobber active text input
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (changed && activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+          applyTheme();
+          renderAll();
+        }
+      } catch (e) {
+        updateSyncUI("err", "Offline");
+      }
+    }
+
+    async function syncNow() {
+      await flushDirty();
+      await pullFromCloud(false);
+      showToast("Synced");
+    }
+
+    function formatHMS(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+
+    // ==================== AUTH ====================
+    function togglePw() {
+      const inp = document.getElementById("login-pw");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById("login-id").value.trim();
+      const pw = document.getElementById("login-pw").value;
+      if (id === AUTH_USER && pw === AUTH_PASS) {
+        localStorage.setItem(LS_AUTH, "1");
+        document.getElementById("login-err").textContent = "";
+        enterApp();
+      } else {
+        document.getElementById("login-err").textContent = "Invalid ID or password.";
+      }
+    }
+    async function handleSignOut() {
+      await flushDirty();
+      localStorage.removeItem(LS_AUTH);
+      closeModals();
+      document.getElementById("app").classList.add("hidden");
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("login-id").value = "";
+      document.getElementById("login-pw").value = "";
+    }
+    function enterApp() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      document.getElementById("bottom-nav").classList.remove("hidden");
+      loadLocalCache();
+      applyTheme();
+      renderAll();
+      pullFromCloud(false);
+    }
+
+    // ==================== THEME & NAVIGATION ====================
+    function applyTheme() {
+      const t = state.meta.theme || "peach";
+      document.body.setAttribute("data-theme", t);
+      document.querySelectorAll(".t-dot").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+    }
+    function setTheme(t) {
+      state.meta.theme = t;
+      applyTheme();
+      markMetaDirty();
+    }
+    function switchTab(tab) {
+      currentTab = tab;
+      ["home","timetable","todo","calendar","timer","stats"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      renderAll();
+    }
+    function shiftDate(delta) {
+      const d = keyToDate(currentDate);
+      d.setDate(d.getDate() + delta);
+      currentDate = dateToKey(d);
+      calSelected = currentDate;
+      renderAll();
+    }
+    function goToday() { currentDate = todayKey(); calSelected = currentDate; renderAll(); }
+    function jumpToDate(val) { if (val) { currentDate = val; calSelected = val; renderAll(); } }
+
+    // ==================== RENDER ALL ====================
+    function renderAll() {
+      const dt = keyToDate(currentDate);
+      const dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      document.getElementById("date-label").textContent = `${dt.getFullYear()}.${pad(dt.getMonth()+1)}.${pad(dt.getDate())} (${dows[dt.getDay()]})`;
+      document.getElementById("date-picker-hidden").value = currentDate;
+
+      if (currentTab === "home") renderHome();
+      if (currentTab === "timetable") renderTimetable();
+      if (currentTab === "todo") renderTodoTab();
+      if (currentTab === "calendar") renderCalendar();
+      if (currentTab === "timer") renderTimer();
+      if (currentTab === "stats") renderStats();
+    }
+
+    // ==================== HOME ====================
+    function renderHome() {
+      const day = getDay();
+      const now = new Date();
+      const isToday = currentDate === todayKey();
+      const nowHr = pad(now.getHours()) + ":00";
+
+      // Mini Timetable
+      document.getElementById("home-timetable").innerHTML = HOURS.map(hr => {
+        const slot = day.timetable[hr] || {};
+        const half = day.timetable[hr.slice(0,2) + ":30"];
+        const text = [slot.text, half && half.text].filter(Boolean).join(" / ");
+        const bg = slot.color || (half && half.color) || "transparent";
+        return `<div class="tt-mini-row ${isToday && hr === nowHr ? 'is-now' : ''}" onclick="openTimetableAt('${hr}')">
+          <div class="tt-mini-hr">${hr.slice(0,2)}</div>
+          <div class="tt-mini-cell" style="background:${bg}">${esc(text)}</div>
+        </div>`;
+      }).join("");
+
+      // D-Day
+      ensurePinnedLeet();
+      const activeD = state.meta.ddays.find(x => x.id === state.meta.activeDdayId) || PINNED_LEET;
+      const diff = Math.round((keyToDate(activeD.date) - keyToDate(todayKey())) / 86400000);
+      document.getElementById("home-dday-title").textContent = (activeD.pinned ? "📌 " : "") + activeD.title + " · " + activeD.date;
+      document.getElementById("home-dday-num").textContent = diff === 0 ? "D-DAY" : (diff > 0 ? "D-" + diff : "D+" + Math.abs(diff));
+
+      // Progress ring
+      const total = day.todos.length;
+      const done = day.todos.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("home-ring-pct").textContent = pct + "%";
+      document.getElementById("home-ring-fg").setAttribute("stroke-dashoffset", String(150.8 * (1 - pct / 100)));
+
+      // Sticker & Study time
+      document.getElementById("home-sticker-btn").innerHTML = `${esc(day.sticker || "🍑")} <span style="font-size:11px;color:var(--muted)">Mood</span>`;
+      const mins = day.studyMinutes || 0;
+      document.getElementById("home-study-time").textContent = `⏱ ${pad(Math.floor(mins/60))}h ${pad(mins%60)}m`;
+
+      // Habits
+      document.getElementById("home-habits").innerHTML = state.meta.habitLabels.map((lbl, i) => `
+        <button class="habit-pill ${day.habits[i] ? 'done' : ''}" onclick="toggleHabit(${i})">${esc(lbl)}</button>
+      `).join("");
+
+      // Home To dos (click text for inline edit)
+      document.getElementById("home-todos").innerHTML = day.todos.length
+        ? day.todos.map(t => `
+          <div class="todo-item">
+            <button class="todo-chk ${t.done ? 'done' : ''}" onclick="toggleTodo('${t.id}')">${t.done ? "✓" : ""}</button>
+            <span class="todo-dot" style="background:${t.color || TODO_COLORS[0]}"></span>
+            <span class="todo-txt ${t.done ? 'done' : ''}" onclick="startInlineEdit(this,'${t.id}')">${t.priority ? "★ " : ""}${esc(t.text)}</span>
+          </div>`).join("")
+        : `<div style="font-size:12px;color:var(--muted);padding:14px 4px;text-align:center">No tasks yet. Tap Edit to add!</div>`;
+
+      // Note
+      const noteEl = document.getElementById("home-note");
+      if (document.activeElement !== noteEl) noteEl.value = day.note || "";
+
+      renderDecorLayer();
+    }
+
+    function openTimetableAt(hr) {
+      switchTab("timetable");
+      setTimeout(() => {
+        const el = document.querySelector(`[data-hr="${hr}"]`);
+        if (el) el.focus();
+      }, 40);
+    }
+    function toggleHabit(idx) {
+      const d = getDay();
+      d.habits[idx] = !d.habits[idx];
+      markDayDirty();
+      renderHome();
+    }
+    function updateNote(val) {
+      getDay().note = val;
+      markDayDirty();
+    }
+
+    // ==================== DECOR STICKERS ====================
+    function toggleDecorMode() {
+      decorMode = !decorMode;
+      selectedDecorId = null;
+      document.getElementById("decor-toggle-btn").classList.toggle("active", decorMode);
+      const bar = document.getElementById("decor-bar");
+      bar.classList.toggle("hidden", !decorMode);
+      if (decorMode) {
+        bar.innerHTML = DECOR_STICKERS.map(s => `<button class="decor-pick" onclick="addDecor('${s.id}')">${s.svg}</button>`).join("");
+      }
+      renderDecorLayer();
+    }
+    function addDecor(typeId) {
+      const d = getDay();
+      const item = { id: uid(), type: typeId, x: 42 + Math.random() * 16, y: 25 + Math.random() * 25, size: 54, rot: 0 };
+      d.decors.push(item);
+      selectedDecorId = item.id;
+      markDayDirty();
+      renderDecorLayer();
+    }
+    function renderDecorLayer() {
+      const layer = document.getElementById("home-decor-layer");
+      const decors = getDay().decors || [];
+      layer.innerHTML = decors.map(dc => {
+        const def = DECOR_STICKERS.find(s => s.id === dc.type) || DECOR_STICKERS[0];
+        const sel = decorMode && selectedDecorId === dc.id;
+        return `<div class="decor-item ${sel ? 'selected' : ''}" data-did="${dc.id}"
+          style="left:${dc.x}%;top:${dc.y}%;width:${dc.size}px;transform:translate(-50%,-50%) rotate(${dc.rot}deg);pointer-events:${decorMode ? 'auto' : 'none'}"
+          onpointerdown="startDragDecor(event,'${dc.id}')">
+          ${sel ? `<div class="decor-ctrl" onpointerdown="event.stopPropagation()">
+            <button onclick="modDecor('${dc.id}','size',-8)">−</button>
+            <button onclick="modDecor('${dc.id}','size',8)">+</button>
+            <button onclick="modDecor('${dc.id}','rot',-15)">↺</button>
+            <button onclick="modDecor('${dc.id}','rot',15)">↻</button>
+            <button onclick="delDecor('${dc.id}')" style="color:#d9534f">✕</button>
+          </div>` : ""}
+          ${def.svg}
+        </div>`;
+      }).join("");
+    }
+    function modDecor(id, prop, delta) {
+      const dc = getDay().decors.find(x => x.id === id);
+      if (!dc) return;
+      dc[prop] = prop === "size" ? Math.max(28, Math.min(120, dc.size + delta)) : dc.rot + delta;
+      markDayDirty(); renderDecorLayer();
+    }
+    function delDecor(id) {
+      const d = getDay();
+      d.decors = d.decors.filter(x => x.id !== id);
+      selectedDecorId = null;
+      markDayDirty(); renderDecorLayer();
+    }
+    function startDragDecor(e, id) {
+      if (!decorMode) return;
+      e.preventDefault();
+      selectedDecorId = id;
+      renderDecorLayer();
+      const card = document.getElementById("home-card").getBoundingClientRect();
+      const dc = getDay().decors.find(x => x.id === id);
+      if (!dc) return;
+      const move = ev => {
+        dc.x = Math.max(5, Math.min(95, ((ev.clientX - card.left) / card.width) * 100));
+        dc.y = Math.max(5, Math.min(95, ((ev.clientY - card.top) / card.height) * 100));
+        const el = document.querySelector(`[data-did="${id}"]`);
+        if (el) { el.style.left = dc.x + "%"; el.style.top = dc.y + "%"; }
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        markDayDirty();
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    }
+
+    // ==================== TIMETABLE ====================
+    function renderTimetable() {
+      const day = getDay();
+      document.getElementById("tt-hl-palette").innerHTML = HL_COLORS.map(c => `
+        <button class="hl-dot ${activeHL === c.id ? 'active' : ''}" style="background:${c.id || '#fff'}" title="${c.label}" onclick="activeHL='${c.id}';renderTimetable()"></button>
+      `).join("");
+      document.getElementById("tt-split-btn").classList.toggle("active", splitMode);
+
+      const slots = [];
+      HOURS.forEach(hr => {
+        slots.push(hr);
+        if (splitMode && hr !== "24:00") slots.push(hr.slice(0,2) + ":30");
+      });
+
+      let filled = 0;
+      document.getElementById("tt-list").innerHTML = slots.map((sl, idx) => {
+        const entry = day.timetable[sl] || { text: "", color: "" };
+        if (entry.text && entry.text.trim()) filled += splitMode ? 0.5 : 1;
+        const nextSl = slots[idx + 1] || "";
+        return `<div class="tt-row" style="background:${entry.color || 'transparent'}">
+          <div class="tt-hr">${sl}</div>
+          <input class="tt-input" data-hr="${sl}" value="${esc(entry.text || '')}" placeholder="" oninput="setSlotText('${sl}', this.value)" />
+          <button class="tt-paint" title="Highlight" onclick="paintSlot('${sl}')">🖍</button>
+          <button class="tt-ext" title="Copy down" onclick="${nextSl ? `extendSlot('${sl}','${nextSl}')` : ''}">${nextSl ? "↓" : ""}</button>
+        </div>`;
+      }).join("");
+      document.getElementById("tt-planned").textContent = filled + "h planned";
+    }
+    function toggleSplitMode() { splitMode = !splitMode; renderTimetable(); }
+    function setSlotText(sl, val) {
+      const d = getDay();
+      if (!d.timetable[sl]) d.timetable[sl] = { text: "", color: "" };
+      d.timetable[sl].text = val;
+      markDayDirty();
+    }
+    function paintSlot(sl) {
+      const d = getDay();
+      if (!d.timetable[sl]) d.timetable[sl] = { text: "", color: "" };
+      d.timetable[sl].color = activeHL;
+      markDayDirty(); renderTimetable();
+    }
+    function extendSlot(fromSl, toSl) {
+      const d = getDay();
+      const src = d.timetable[fromSl];
+      if (!src) return;
+      d.timetable[toSl] = { text: src.text || "", color: src.color || "" };
+      markDayDirty(); renderTimetable();
+    }
+
+    // ==================== TO DO ====================
+    function renderTodoTab() {
+      const day = getDay();
+      document.getElementById("todo-star-btn").textContent = newTodoPriority ? "★" : "☆";
+      document.getElementById("todo-colors").innerHTML = `<span>Color:</span>` + TODO_COLORS.map(c => `
+        <button class="c-dot ${newTodoColor === c ? 'active' : ''}" style="background:${c}" onclick="newTodoColor='${c}';renderTodoTab()"></button>
+      `).join("");
+
+      document.getElementById("todo-list").innerHTML = day.todos.length
+        ? day.todos.map((t, idx) => `
+          <div class="todo-item">
+            <button class="todo-chk ${t.done ? 'done' : ''}" onclick="toggleTodo('${t.id}')">${t.done ? "✓" : ""}</button>
+            <span class="todo-dot" style="background:${t.color || TODO_COLORS[0]}"></span>
+            <span class="todo-txt ${t.done ? 'done' : ''}" onclick="startInlineEdit(this,'${t.id}')">${t.priority ? "★ " : ""}${esc(t.text)}</span>
+            <div class="todo-actions">
+              <button onclick="toggleTodoPriority('${t.id}')" title="Priority">${t.priority ? "★" : "☆"}</button>
+              <button onclick="openAssignModal('${t.id}')" title="Add to Timetable">🕒</button>
+              <button onclick="moveTodo(${idx},-1)" title="Up">▲</button>
+              <button onclick="moveTodo(${idx},1)" title="Down">▼</button>
+              <button onclick="deleteTodo('${t.id}')" title="Delete" style="color:#d9534f">✕</button>
+            </div>
+          </div>`).join("")
+        : `<div style="text-align:center;color:var(--muted);padding:24px 0;font-size:13px">Add your study goals for today!</div>`;
+    }
+    function toggleNewPriority() { newTodoPriority = !newTodoPriority; renderTodoTab(); }
+    function addTodo() {
+      const inp = document.getElementById("todo-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      getDay().todos.push({ id: uid(), text: txt, done: false, color: newTodoColor, priority: newTodoPriority });
+      inp.value = "";
+      newTodoPriority = false;
+      markDayDirty(); renderTodoTab();
+    }
+    function toggleTodo(id) {
+      const d = getDay();
+      const t = d.todos.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      markDayDirty();
+      if (d.todos.length > 0 && d.todos.every(x => x.done)) fireConfetti();
+      renderAll();
+    }
+    function startInlineEdit(spanEl, id) {
+      const d = getDay();
+      const t = d.todos.find(x => x.id === id);
+      if (!t) return;
+      const inp = document.createElement("input");
+      inp.className = "todo-inline";
+      inp.value = t.text;
+      spanEl.replaceWith(inp);
+      inp.focus();
+      const commit = () => {
+        const v = inp.value.trim();
+        if (v && v !== t.text) { t.text = v; markDayDirty(); }
+        renderAll();
+      };
+      inp.onblur = commit;
+      inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); if (e.key === "Escape") renderAll(); };
+    }
+    function toggleTodoPriority(id) {
+      const t = getDay().todos.find(x => x.id === id);
+      if (!t) return;
+      t.priority = !t.priority;
+      markDayDirty(); renderTodoTab();
+    }
+    function moveTodo(idx, dir) {
+      const arr = getDay().todos;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      markDayDirty(); renderTodoTab();
+    }
+    function deleteTodo(id) {
+      const d = getDay();
+      d.todos = d.todos.filter(x => x.id !== id);
+      markDayDirty(); renderTodoTab();
+    }
+    function openAssignModal(id) {
+      const t = getDay().todos.find(x => x.id === id);
+      if (!t) return;
+      assignTodoId = id;
+      document.getElementById("assign-task-title").textContent = t.text;
+      document.getElementById("assign-hour").innerHTML = HOURS.map(h => `<option value="${h}">${h}</option>`).join("");
+      document.getElementById("modal-assign").classList.remove("hidden");
+    }
+    function confirmAssignTodo() {
+      const d = getDay();
+      const t = d.todos.find(x => x.id === assignTodoId);
+      const hr = document.getElementById("assign-hour").value;
+      if (t && hr) {
+        d.timetable[hr] = { text: t.text, color: "#ffe1dc" };
+        markDayDirty();
+        showToast("Added to " + hr);
+      }
+      closeModals();
+    }
+    function rolloverTodos() {
+      const d = getDay();
+      const undone = d.todos.filter(t => !t.done);
+      if (!undone.length) return showToast("All tasks done!");
+      const next = keyToDate(currentDate); next.setDate(next.getDate() + 1);
+      const nk = dateToKey(next);
+      const nd = getDay(nk);
+      undone.forEach(t => nd.todos.push(Object.assign({}, t, { id: uid() })));
+      d.todos = d.todos.filter(t => t.done);
+      markDayDirty(currentDate); markDayDirty(nk);
+      flushDirty(true);
+      renderAll();
+      showToast(`Moved ${undone.length} task(s) to ${nk}`);
+    }
+
+    // ==================== CALENDAR ====================
+    function setCalMode(m) {
+      calMode = m;
+      document.getElementById("cal-mode-month").classList.toggle("active", m === "month");
+      document.getElementById("cal-mode-week").classList.toggle("active", m === "week");
+      renderCalendar();
+    }
+    function shiftCal(delta) {
+      if (calMode === "month") calCursor.setMonth(calCursor.getMonth() + delta);
+      else calCursor.setDate(calCursor.getDate() + delta * 7);
+      renderCalendar();
+    }
+    function renderCalendar() {
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const grid = document.getElementById("cal-grid");
+      const today = todayKey();
+
+      if (calMode === "month") {
+        const y = calCursor.getFullYear(), m = calCursor.getMonth();
+        document.getElementById("cal-title").textContent = `${months[m]} ${y}`;
+        const first = new Date(y, m, 1);
+        const start = new Date(first); start.setDate(1 - first.getDay());
+        let html = `<div class="cal-grid">` + ["S","M","T","W","T","F","S"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+        for (let i = 0; i < 42; i++) {
+          const cur = new Date(start); cur.setDate(start.getDate() + i);
+          const k = dateToKey(cur);
+          const d = state.days[k];
+          const done = d ? (d.todos || []).filter(t => t.done).length : 0;
+          const tot = d ? (d.todos || []).length : 0;
+          const isLeet = k === "2027-07-18";
+          html += `<div class="cal-cell ${cur.getMonth() !== m ? 'other' : ''} ${k === calSelected ? 'selected' : ''} ${k === today ? 'today' : ''}" onclick="selectCalDay('${k}')">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="cal-num">${cur.getDate()}</span>
+              <span style="font-size:12px">${isLeet ? "🎯" : (d && d.sticker && (tot || Object.keys(d.timetable||{}).length) ? d.sticker : "")}</span>
+            </div>
+            <div class="cal-meta">${isLeet ? "<strong style='color:var(--accent-dark)'>LEET</strong>" : (tot ? `${done}/${tot}` : "")}</div>
+          </div>`;
+        }
+        grid.innerHTML = html + `</div>`;
+      } else {
+        const base = new Date(calCursor);
+        base.setDate(base.getDate() - base.getDay());
+        const end = new Date(base); end.setDate(base.getDate() + 6);
+        document.getElementById("cal-title").textContent = `${months[base.getMonth()]} ${base.getDate()} – ${months[end.getMonth()]} ${end.getDate()}`;
+        const dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+        let html = `<div class="week-grid">`;
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(base); cur.setDate(base.getDate() + i);
+          const k = dateToKey(cur);
+          const d = state.days[k] || emptyDay();
+          const items = (d.todos || []).slice(0, 4).map(t => `<div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${t.done?'text-decoration:line-through;opacity:.6':''}">• ${esc(t.text)}</div>`).join("");
+          html += `<div class="week-col ${k === calSelected ? 'selected' : ''}" onclick="selectCalDay('${k}')">
+            <div style="font-weight:800;font-size:12px;margin-bottom:6px">${dows[i]} ${cur.getDate()} ${d.sticker || ""}</div>
+            ${items || `<div style="font-size:11px;color:var(--muted)">—</div>`}
+          </div>`;
+        }
+        grid.innerHTML = html + `</div>`;
+      }
+      renderCalPreview();
+    }
+    function selectCalDay(k) { calSelected = k; renderCalendar(); }
+    function renderCalPreview() {
+      const d = state.days[calSelected] || emptyDay();
+      const ttCount = Object.values(d.timetable || {}).filter(x => x && x.text && x.text.trim()).length;
+      document.getElementById("cal-preview").innerHTML = `
+        <div style="background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>${calSelected} ${d.sticker || "🍑"}</strong>
+            <button class="pill-btn active" onclick="currentDate='${calSelected}';switchTab('home')">Open Day</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Timetable blocks: ${ttCount} · Study: ${Math.floor((d.studyMinutes||0)/60)}h ${(d.studyMinutes||0)%60}m</div>
+          ${(d.todos || []).map(t => `<div style="font-size:12.5px;padding:2px 0;${t.done?'text-decoration:line-through;color:var(--muted)':''}">${t.done?"☑":"☐"} ${esc(t.text)}</div>`).join("") || `<div style="font-size:12px;color:var(--muted)">No tasks recorded.</div>`}
+        </div>`;
+    }
+
+    // ==================== MOVE DAY ====================
+    function openMoveModal() {
+      const next = keyToDate(currentDate); next.setDate(next.getDate() + 1);
+      document.getElementById("mv-target-date").value = dateToKey(next);
+      document.getElementById("modal-move").classList.remove("hidden");
+    }
+    function setMoveOpt(k, v) {
+      moveOpts[k] = v;
+      if (k === "action") ["move","copy","swap"].forEach(a => document.getElementById("mv-act-" + a).classList.toggle("active", a === v));
+      if (k === "conflict") ["merge","replace"].forEach(c => document.getElementById("mv-cfl-" + c).classList.toggle("active", c === v));
+    }
+    function setMoveQuick(delta) {
+      const d = keyToDate(currentDate); d.setDate(d.getDate() + delta);
+      document.getElementById("mv-target-date").value = dateToKey(d);
+    }
+    function mergeDays(dst, src) {
+      const merged = JSON.parse(JSON.stringify(dst));
+      Object.keys(src.timetable || {}).forEach(k => {
+        if (src.timetable[k] && (src.timetable[k].text || src.timetable[k].color)) merged.timetable[k] = src.timetable[k];
+      });
+      merged.todos = [...(merged.todos || []), ...(src.todos || []).map(t => Object.assign({}, t, { id: uid() }))];
+      if (src.note) merged.note = merged.note ? merged.note + "\n" + src.note : src.note;
+      merged.decors = [...(merged.decors || []), ...(src.decors || [])];
+      return merged;
+    }
+    function executeMoveDay() {
+      const target = document.getElementById("mv-target-date").value;
+      if (!target || target === currentDate) return showToast("Choose a different date.");
+      const srcSnap = JSON.parse(JSON.stringify(getDay(currentDate)));
+      const dstSnap = JSON.parse(JSON.stringify(getDay(target)));
+      undoSnapshot = { srcKey: currentDate, dstKey: target, src: srcSnap, dst: dstSnap };
+
+      if (moveOpts.action === "swap") {
+        state.days[currentDate] = dstSnap;
+        state.days[target] = srcSnap;
+      } else {
+        state.days[target] = moveOpts.conflict === "merge" ? mergeDays(dstSnap, srcSnap) : JSON.parse(JSON.stringify(srcSnap));
+        if (moveOpts.action === "move") state.days[currentDate] = emptyDay();
+      }
+      markDayDirty(currentDate);
+      markDayDirty(target);
+      flushDirty(true);
+      currentDate = target;
+      closeModals();
+      renderAll();
+      showToast(`Applied to ${target}`, "Undo", undoMoveDay);
+    }
+    function undoMoveDay() {
+      if (!undoSnapshot) return;
+      state.days[undoSnapshot.srcKey] = undoSnapshot.src;
+      state.days[undoSnapshot.dstKey] = undoSnapshot.dst;
+      markDayDirty(undoSnapshot.srcKey);
+      markDayDirty(undoSnapshot.dstKey);
+      flushDirty(true);
+      currentDate = undoSnapshot.srcKey;
+      undoSnapshot = null;
+      renderAll();
+      showToast("Undone");
+    }
+
+    // ==================== ROUTINES ====================
+    function openRoutinesModal() {
+      const list = document.getElementById("routine-list");
+      const all = [
+        { id: "__sample__", name: "LEET Study Day (Sample)", builtin: true,
+          timetable: { "08:00":{text:"LEET Verbal Reading",color:"#ffe1dc"}, "10:00":{text:"LEET Logic & Reasoning",color:"#e9e0ff"}, "14:00":{text:"Past Paper Review",color:"#fff2c2"}, "19:00":{text:"TOEIC Part 5 Drill",color:"#dcf6e4"} },
+          todos: [{ text:"Verbal 2 passages timed", color:"#f3a69e" }, { text:"Logic wrong-answer review", color:"#b7a4ea" }, { text:"TOEIC collocations", color:"#7bc99a" }]
+        },
+        ...(state.meta.routines || [])
+      ];
+      list.innerHTML = all.map(r => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px;background:var(--soft);border-radius:12px;margin-bottom:6px">
+          <strong style="font-size:13px">${esc(r.name)}</strong>
+          <div style="display:flex;gap:5px">
+            <button class="pill-btn active" onclick="applyRoutine('${r.id}')">Apply</button>
+            ${r.builtin ? "" : `<button class="pill-btn" onclick="deleteRoutine('${r.id}')" style="color:#d9534f">✕</button>`}
+          </div>
+        </div>`).join("");
+      document.getElementById("modal-routines").classList.remove("hidden");
+    }
+    function saveCurrentRoutine() {
+      const name = document.getElementById("routine-name").value.trim();
+      if (!name) return;
+      const d = getDay();
+      state.meta.routines.push({
+        id: uid(), name,
+        timetable: JSON.parse(JSON.stringify(d.timetable)),
+        todos: d.todos.map(t => ({ text: t.text, color: t.color, priority: t.priority }))
+      });
+      document.getElementById("routine-name").value = "";
+      markMetaDirty();
+      openRoutinesModal();
+      showToast("Routine saved");
+    }
+    function applyRoutine(id) {
+      let r = (state.meta.routines || []).find(x => x.id === id);
+      if (id === "__sample__") {
+        r = {
+          timetable: { "08:00":{text:"LEET Verbal Reading",color:"#ffe1dc"}, "10:00":{text:"LEET Logic & Reasoning",color:"#e9e0ff"}, "14:00":{text:"Past Paper Review",color:"#fff2c2"}, "19:00":{text:"TOEIC Part 5 Drill",color:"#dcf6e4"} },
+          todos: [{ text:"Verbal 2 passages timed", color:"#f3a69e" }, { text:"Logic wrong-answer review", color:"#b7a4ea" }, { text:"TOEIC collocations", color:"#7bc99a" }]
+        };
+      }
+      if (!r) return;
+      const d = getDay();
+      Object.assign(d.timetable, JSON.parse(JSON.stringify(r.timetable || {})));
+      (r.todos || []).forEach(t => d.todos.push({ id: uid(), text: t.text, done: false, color: t.color || TODO_COLORS[0], priority: !!t.priority }));
+      markDayDirty(); closeModals(); renderAll(); showToast("Routine applied");
+    }
+    function deleteRoutine(id) {
+      state.meta.routines = state.meta.routines.filter(x => x.id !== id);
+      markMetaDirty(); openRoutinesModal();
+    }
+
+    // ==================== D-DAY & STICKER MODALS ====================
+    function openDdayModal() {
+      ensurePinnedLeet();
+      document.getElementById("dday-list").innerHTML = state.meta.ddays.map(g => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--soft);border-radius:12px;margin-bottom:6px">
+          <div onclick="state.meta.activeDdayId='${g.id}';markMetaDirty();closeModals();renderHome()" style="cursor:pointer;flex:1">
+            <strong>${g.pinned ? "📌 " : ""}${esc(g.title)}</strong> <span style="font-size:12px;color:var(--muted)">${g.date}</span>
+            ${state.meta.activeDdayId === g.id ? " ✓" : ""}
+          </div>
+          ${g.pinned ? "" : `<button onclick="deleteDday('${g.id}')" style="color:#d9534f">✕</button>`}
+        </div>`).join("");
+      document.getElementById("modal-dday").classList.remove("hidden");
+    }
+    function addDday() {
+      const title = document.getElementById("new-dday-title").value.trim();
+      const date = document.getElementById("new-dday-date").value;
+      if (!title || !date) return;
+      const item = { id: uid(), title, date, pinned: false };
+      state.meta.ddays.push(item);
+      state.meta.activeDdayId = item.id;
+      document.getElementById("new-dday-title").value = "";
+      markMetaDirty(); closeModals(); renderHome();
+    }
+    function deleteDday(id) {
+      state.meta.ddays = state.meta.ddays.filter(x => x.id !== id);
+      ensurePinnedLeet(); markMetaDirty(); openDdayModal(); renderHome();
+    }
+    function openStickerModal() {
+      document.getElementById("sticker-grid").innerHTML = MOOD_STICKERS.map(st => `
+        <button style="font-size:26px;padding:8px;border-radius:12px;background:var(--soft)" onclick="getDay().sticker='${st}';markDayDirty();closeModals();renderHome()">${st}</button>
+      `).join("");
+      document.getElementById("modal-sticker").classList.remove("hidden");
+    }
+
+    // ==================== TIMER ====================
+    function setTimerMode(m) {
+      if (timerRunning) toggleTimer();
+      timerMode = m; timerAccumSec = 0;
+      timerSec = m === "25" ? 1500 : (m === "50" ? 3000 : 0);
+      ["25","50","sw"].forEach(x => document.getElementById("timer-mode-" + x).classList.toggle("active", x === m));
+      renderTimer();
+    }
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById("timer-start-btn").textContent = timerRunning ? "Pause" : "Start";
+      if (timerRunning) {
+        timerIv = setInterval(() => {
+          timerAccumSec++;
+          if (timerMode === "sw") timerSec++;
+          else {
+            timerSec--;
+            if (timerSec <= 0) { toggleTimer(); saveTimerToToday(); showToast("Focus session complete!"); }
+          }
+          renderTimer();
+        }, 1000);
+      } else clearInterval(timerIv);
+    }
+    function resetTimer() { setTimerMode(timerMode); }
+    function saveTimerToToday() {
+      const addMin = Math.max(1, Math.round(timerAccumSec / 60));
+      if (timerAccumSec < 10) return showToast("Run timer first");
+      getDay().studyMinutes = (getDay().studyMinutes || 0) + addMin;
+      timerAccumSec = 0;
+      markDayDirty(); renderTimer();
+      showToast(`Added +${addMin}m to today`);
+    }
+    function renderTimer() {
+      const mm = Math.floor(timerSec / 60), ss = timerSec % 60;
+      document.getElementById("timer-display").textContent = `${pad(mm)}:${pad(ss)}`;
+      const m = getDay().studyMinutes || 0;
+      document.getElementById("timer-today-total").textContent = `Today's logged study time: ${pad(Math.floor(m/60))}h ${pad(m%60)}m`;
+    }
+
+    // ==================== STATS ====================
+    function renderStats() {
+      const days7 = [];
+      let sumMin = 0, sumDone = 0, sumTot = 0;
+      for (let i = 6; i >= 0; i--) {
+        const dt = keyToDate(todayKey()); dt.setDate(dt.getDate() - i);
+        const k = dateToKey(dt);
+        const d = state.days[k] || emptyDay();
+        sumMin += d.studyMinutes || 0;
+        sumDone += (d.todos || []).filter(t => t.done).length;
+        sumTot += (d.todos || []).length;
+        days7.push({ label: ["S","M","T","W","T","F","S"][dt.getDay()], mins: d.studyMinutes || 0 });
+      }
+      const maxM = Math.max(60, ...days7.map(x => x.mins));
+      const hm = [];
+      for (let i = 27; i >= 0; i--) {
+        const dt = keyToDate(todayKey()); dt.setDate(dt.getDate() - i);
+        const k = dateToKey(dt);
+        const d = state.days[k];
+        const score = d ? ((d.studyMinutes || 0) / 30 + (d.todos || []).filter(t => t.done).length) : 0;
+        const op = score === 0 ? 0.12 : Math.min(1, 0.28 + score * 0.14);
+        hm.push(`<div class="hm-cell" style="background:rgba(243,166,158,${op});color:${op>0.55?'#fff':'var(--muted)'}">${dt.getDate()}</div>`);
+      }
+      document.getElementById("stats-mount").innerHTML = `
+        <div class="stat-kpis">
+          <div class="kpi"><div class="kpi-v">${(sumMin/60).toFixed(1)}h</div><div class="kpi-l">7-Day Study</div></div>
+          <div class="kpi"><div class="kpi-v">${sumTot ? Math.round(sumDone/sumTot*100) : 0}%</div><div class="kpi-l">Task Rate</div></div>
+          <div class="kpi"><div class="kpi-v">${sumDone}</div><div class="kpi-l">Done (7d)</div></div>
+        </div>
+        <div class="section-bar"><span>Weekly Study Time</span></div>
+        <div class="bars">${days7.map(x => `<div class="bar-col"><div style="font-size:10px;color:var(--muted)">${Math.round(x.mins/60*10)/10}h</div><div class="bar-fill" style="height:${Math.max(5, x.mins/maxM*90)}px"></div><div style="font-size:11px;font-weight:700">${x.label}</div></div>`).join("")}</div>
+        <div class="section-bar" style="margin-top:16px"><span>28-Day Activity</span></div>
+        <div class="heatmap">${hm.join("")}</div>`;
+    }
+
+    // ==================== PRINT & PNG ====================
+    function openPrintModal() {
+      document.getElementById("print-size-group").innerHTML = PAPER_SIZES.map(p => `
+        <button class="${printPaper === p.id ? 'active' : ''}" onclick="printPaper='${p.id}';openPrintModal()">${p.label}</button>
+      `).join("");
+      document.getElementById("modal-print").classList.remove("hidden");
+      renderPrintPreview();
+    }
+    function drawSheet(ctx, ox, oy, w, h, washi) {
+      const day = getDay();
+      const cs = getComputedStyle(document.body);
+      const accent = cs.getPropertyValue("--accent").trim() || "#f3a69e";
+      const accentDark = cs.getPropertyValue("--accent-dark").trim() || "#de827a";
+      const soft = cs.getPropertyValue("--soft").trim() || "#fff0ec";
+      const line = cs.getPropertyValue("--line").trim() || "#f3dedb";
+      const text = cs.getPropertyValue("--text").trim() || "#4c3b3a";
+
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Binder holes
+      if (washi) {
+        ctx.fillStyle = "#fff6f3";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(w * 0.04, h * 0.03, w * 0.92, h * 0.94);
+        ctx.strokeStyle = line; ctx.lineWidth = 3;
+        ctx.strokeRect(w * 0.04, h * 0.03, w * 0.92, h * 0.94);
+        // Washi tape
+        ctx.fillStyle = accent + "77";
+        ctx.fillRect(w * 0.38, h * 0.015, w * 0.24, h * 0.028);
+        // 6 binder holes on left
+        [0.14,0.26,0.38,0.62,0.74,0.86].forEach(p => {
+          ctx.beginPath(); ctx.arc(w * 0.068, h * p, w * 0.012, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff6f3"; ctx.fill(); ctx.strokeStyle = line; ctx.stroke();
+        });
+      }
+
+      const px = w * 0.1, py = h * 0.06, cw = w * 0.84, ch = h * 0.88;
+      const colGap = cw * 0.04;
+      const leftW = cw * 0.45, rightX = px + leftW + colGap, rightW = cw - leftW - colGap;
+
+      // Header bars
+      ctx.fillStyle = accent;
+      ctx.fillRect(px, py, leftW, h * 0.034);
+      ctx.fillRect(rightX, py, rightW, h * 0.034);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `bold ${Math.round(w*0.022)}px sans-serif`;
+      ctx.fillText("Timetable", px + 14, py + h * 0.024);
+      ctx.fillText("Today is  " + currentDate, rightX + 14, py + h * 0.024);
+
+      // Timetable rows
+      const rowH = (ch - h * 0.045) / HOURS.length;
+      HOURS.forEach((hr, i) => {
+        const y = py + h * 0.04 + i * rowH;
+        const slot = day.timetable[hr] || {};
+        if (slot.color) { ctx.fillStyle = slot.color; ctx.fillRect(px + leftW * 0.22, y, leftW * 0.78, rowH); }
+        ctx.strokeStyle = line; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(px, y + rowH); ctx.lineTo(px + leftW, y + rowH); ctx.stroke();
+        ctx.fillStyle = "#8d7674"; ctx.font = `bold ${Math.round(w*0.017)}px sans-serif`;
+        ctx.fillText(hr, px + 6, y + rowH * 0.65);
+        ctx.fillStyle = text; ctx.font = `${Math.round(w*0.018)}px sans-serif`;
+        ctx.fillText(String(slot.text || "").slice(0, 22), px + leftW * 0.24, y + rowH * 0.65);
+      });
+
+      // Right D-Day card
+      const activeD = state.meta.ddays.find(x => x.id === state.meta.activeDdayId) || PINNED_LEET;
+      const diff = Math.round((keyToDate(activeD.date) - keyToDate(todayKey())) / 86400000);
+      const dStr = diff === 0 ? "D-DAY" : (diff > 0 ? "D-" + diff : "D+" + Math.abs(diff));
+      ctx.fillStyle = soft;
+      ctx.fillRect(rightX, py + h * 0.045, rightW, h * 0.14);
+      ctx.fillStyle = accentDark;
+      ctx.font = `900 ${Math.round(w*0.055)}px sans-serif`;
+      ctx.fillText(dStr, rightX + 16, py + h * 0.118);
+      ctx.fillStyle = text;
+      ctx.font = `bold ${Math.round(w*0.02)}px sans-serif`;
+      ctx.fillText(`${activeD.title} (${activeD.date})  ${day.sticker || "🍑"}`, rightX + 16, py + h * 0.16);
+
+      // Habits strip
+      const habY = py + h * 0.195;
+      state.meta.habitLabels.forEach((lbl, i) => {
+        const hw = (rightW - 16) / 3;
+        const hx = rightX + i * (hw + 8);
+        ctx.fillStyle = day.habits[i] ? accent + "44" : "#fff";
+        ctx.strokeStyle = accent; ctx.lineWidth = 1.5;
+        ctx.fillRect(hx, habY, hw, h * 0.032); ctx.strokeRect(hx, habY, hw, h * 0.032);
+        ctx.fillStyle = text; ctx.font = `bold ${Math.round(w*0.015)}px sans-serif`;
+        ctx.fillText((day.habits[i] ? "✓ " : "") + lbl, hx + 8, habY + h * 0.022);
+      });
+
+      // To do header
+      const tdBarY = py + h * 0.245;
+      ctx.fillStyle = accent; ctx.fillRect(rightX, tdBarY, rightW, h * 0.032);
+      ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.round(w*0.02)}px sans-serif`;
+      ctx.fillText("To do", rightX + 14, tdBarY + h * 0.023);
+
+      // To do rows (up to 14)
+      const tdRowH = (ch * 0.56) / 14;
+      for (let i = 0; i < 14; i++) {
+        const y = tdBarY + h * 0.038 + i * tdRowH;
+        const t = day.todos[i];
+        ctx.strokeStyle = line; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(rightX, y + tdRowH); ctx.lineTo(rightX + rightW, y + tdRowH); ctx.stroke();
+        ctx.strokeStyle = accent; ctx.strokeRect(rightX + 8, y + tdRowH * 0.25, tdRowH * 0.45, tdRowH * 0.45);
+        if (t) {
+          if (t.done) { ctx.fillStyle = accent; ctx.fillRect(rightX + 8, y + tdRowH * 0.25, tdRowH * 0.45, tdRowH * 0.45); }
+          ctx.fillStyle = text; ctx.font = `${Math.round(w*0.018)}px sans-serif`;
+          ctx.fillText(String(t.text || "").slice(0, 26), rightX + 16 + tdRowH * 0.55, y + tdRowH * 0.65);
+        }
+      }
+
+      // Note & Footer
+      const noteY = py + ch - h * 0.09;
+      ctx.fillStyle = soft; ctx.fillRect(rightX, noteY, rightW, h * 0.065);
+      ctx.fillStyle = text; ctx.font = `${Math.round(w*0.016)}px sans-serif`;
+      ctx.fillText("Note: " + String(day.note || "").slice(0, 34), rightX + 10, noteY + h * 0.038);
+      ctx.fillStyle = "#9b8482"; ctx.font = `${Math.round(w*0.013)}px sans-serif`;
+      ctx.fillText("My Peach Planner · Developed by Choi Jeehyun", rightX, py + ch + h * 0.01);
+      ctx.restore();
+    }
+    function renderPrintPreview() {
+      const p = PAPER_SIZES.find(x => x.id === printPaper) || PAPER_SIZES[0];
+      const washi = document.getElementById("print-washi").checked;
+      const cv = document.getElementById("print-canvas");
+      cv.width = p.w; cv.height = p.h;
+      const ctx = cv.getContext("2d");
+      if (p.id === "2up") {
+        drawSheet(ctx, 0, 0, p.w / 2, p.h, washi);
+        drawSheet(ctx, p.w / 2, 0, p.w / 2, p.h, washi);
+        ctx.save(); ctx.setLineDash([12, 10]); ctx.strokeStyle = "#b5a3a1"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(p.w / 2, 20); ctx.lineTo(p.w / 2, p.h - 20); ctx.stroke(); ctx.restore();
+      } else {
+        drawSheet(ctx, 0, 0, p.w, p.h, washi);
+      }
+    }
+    function downloadPrintPng() {
+      const a = document.createElement("a");
+      a.download = `peach-planner-${currentDate}-${printPaper}.png`;
+      a.href = document.getElementById("print-canvas").toDataURL("image/png");
+      a.click();
+    }
+    function printDailySheet() {
+      const p = PAPER_SIZES.find(x => x.id === printPaper) || PAPER_SIZES[0];
+      const styleId = "dyn-print-page";
+      let st = document.getElementById(styleId);
+      if (!st) { st = document.createElement("style"); st.id = styleId; document.head.appendChild(st); }
+      st.textContent = `@page { size: ${p.css}; margin: 0; }`;
+      document.getElementById("print-area").innerHTML = `<img src="${document.getElementById("print-canvas").toDataURL("image/png")}" />`;
+      window.print();
+    }
+
+    // ==================== SETTINGS & UTILS ====================
+    function openSettings() {
+      ensurePinnedLeet();
+      [0,1,2].forEach(i => document.getElementById("hab-" + i).value = state.meta.habitLabels[i] || "");
+      if (!isGasConfigured()) updateSyncUI("local", "GAS URL not set");
+      else if (lastSyncOk) updateSyncUI("ok", "Synced · " + formatHMS(lastSyncOk));
+      document.getElementById("modal-settings").classList.remove("hidden");
+    }
+    function saveHabitLabels() {
+      state.meta.habitLabels = [0,1,2].map(i => document.getElementById("hab-" + i).value.trim() || ("Habit " + (i+1)));
+      markMetaDirty(); renderHome(); showToast("Habits saved");
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `peach-planner-backup-${todayKey()}.json`;
+      a.click();
+    }
+    function importBackup(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        try {
+          const obj = JSON.parse(fr.result);
+          if (obj.meta) state.meta = Object.assign(state.meta, obj.meta);
+          if (obj.days) state.days = obj.days;
+          ensurePinnedLeet();
+          markMetaDirty();
+          Object.keys(state.days).forEach(k => markDayDirty(k));
+          flushDirty(true);
+          applyTheme(); renderAll(); closeModals(); showToast("Backup imported");
+        } catch (_) { showToast("Invalid JSON file"); }
+      };
+      fr.readAsText(file);
+    }
+    function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.classList.add("hidden")); }
+
+    let toastTimer = null;
+    function showToast(msg, btnText, btnFn) {
+      const el = document.getElementById("toast");
+      el.innerHTML = `<span>${esc(msg)}</span>` + (btnText ? `<button id="toast-btn">${esc(btnText)}</button>` : "");
+      if (btnText && btnFn) document.getElementById("toast-btn").onclick = () => { el.classList.add("hidden"); btnFn(); };
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), btnText ? 8000 : 2400);
+    }
+    function fireConfetti() {
+      const cols = ["#f3a69e","#b7a4ea","#f0ca72","#8ec5f4","#8fd4a4"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = (Math.random() * 100) + "vw";
+        el.style.background = cols[i % cols.length];
+        el.style.animationDelay = (Math.random() * 0.4) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    // ==================== BOOT & LIFECYCLE SYNC ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem(LS_AUTH) === "1") enterApp();
+      setInterval(() => {
+        if (localStorage.getItem(LS_AUTH) !== "1") return;
+        if (dirtyMeta || dirtyDays.size > 0) flushDirty();
+        else pullFromCloud(true);
+      }, 20000);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (localStorage.getItem(LS_AUTH) !== "1") return;
+      if (document.visibilityState === "hidden") flushDirty();
+      else pullFromCloud(true);
+    });
+    window.addEventListener("focus", () => {
+      if (localStorage.getItem(LS_AUTH) === "1") pullFromCloud(true);
+    });
+    window.addEventListener("pagehide", () => {
+      if (localStorage.getItem(LS_AUTH) === "1") flushDirty();
+    });
+  </script>
+</body>
+</html>
