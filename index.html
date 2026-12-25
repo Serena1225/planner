@@ -421,7 +421,7 @@
       </form>
 
       <footer class="text-[11px] text-center mt-7 font-semibold tracking-wide" style="color: var(--text-muted);">
-        Developed by Choi Jeehyun · <span class="app-version-text">v1.6</span>
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.7</span>
       </footer>
     </div>
   </div>
@@ -439,11 +439,7 @@
         </div>
         <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
         <span class="app-version-text text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0"
-              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.5</span>
-      </div>
-        <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
-        <span class="app-version-text text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0"
-              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.6</span>
+              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.7</span>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
@@ -511,7 +507,7 @@
                     style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
               <span>✨</span><span>Routines</span>
             </button>
-            <span id="decorate-hint" class="hidden sm:inline-block hidden text-[10px] font-semibold" style="color: var(--accent);">Drag stickers anywhere!</span>
+            <span id="decorate-hint" class="hidden text-[10px] font-semibold" style="color: var(--accent);">Drag stickers anywhere!</span>
           </div>
           <button type="button" onclick="openPrintModal()"
                   class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition flex items-center gap-1 hover:opacity-85"
@@ -973,7 +969,7 @@
       </button>
 
       <div class="text-[11px] text-center mt-4 pt-3 border-t font-semibold" style="color: var(--text-muted); border-color: var(--border-soft);">
-        Developed by Choi Jeehyun · <span class="app-version-text">v1.6</span>
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.7</span>
       </div>
     </div>
   </div>
@@ -1056,20 +1052,13 @@
   <div id="print-sheet"></div>
 
   <!-- =========================================================
-       APPLICATION SCRIPT (Firebase v11.6.1 Modular SDK)
+       APPLICATION SCRIPT (Non-Blocking Dynamic Firebase SDK)
        ========================================================= -->
   <script type="module">
-    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc,
-      collection, getDocs, getDocsFromServer, onSnapshot, writeBatch
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
     // =========================================================
     // CONSTANTS & DEFAULTS
     // =========================================================
-    const APP_VERSION = 'v1.6';
+    const APP_VERSION = 'v1.7';
     const CUSTOM_CFG_KEY = 'peach_planner_custom_fb_cfg_v1';
     const PINNED_LEET = { id: 'leet-2027', title: 'LEET', date: '2027-07-18', pinned: true };
     const DEFAULT_HABIT_LABELS = ['💧 Water', '📖 Review', '🌙 Sleep'];
@@ -1311,7 +1300,8 @@
     // Planner Data Store
     let store = createDefaultStore();
 
-    // Firebase Runtime State
+    // Firebase Runtime State (Loaded Dynamically So Login Never Blocks)
+    let fbSdk = null;
     let fbApp = null;
     let fbAuth = null;
     let fbDb = null;
@@ -1326,6 +1316,17 @@
     let pendingDayWrites = new Set();
     let isRemoteApplying = false;
     let isLoggedIn = false;
+
+    async function loadFirebaseSdk() {
+      if (fbSdk) return fbSdk;
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+      ]);
+      fbSdk = { ...appMod, ...authMod, ...fsMod };
+      return fbSdk;
+    }
 
     // Expose currentDate safely for inline HTML attributes
     Object.defineProperty(window, 'currentDate', {
@@ -1702,15 +1703,15 @@
     }
 
     function getMetaDocRef() {
-      return doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_meta', 'lena1225');
+      return fbSdk.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_meta', 'lena1225');
     }
 
     function getDaysColRef() {
-      return collection(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225');
+      return fbSdk.collection(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225');
     }
 
     function getDayDocRef(dateKey) {
-      return doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225', dateKey);
+      return fbSdk.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225', dateKey);
     }
 
     function updateConnectionUI(connected, note = '') {
@@ -1746,31 +1747,32 @@
       updateConnectionUI(false, 'Connecting...');
 
       try {
+        const sdk = await loadFirebaseSdk();
         if (fbApp) {
-          try { await deleteApp(fbApp); } catch (e) {}
+          try { await sdk.deleteApp(fbApp); } catch (e) {}
           fbApp = null;
         }
-        fbApp = initializeApp(resolved.config, `peach_${Date.now()}`);
-        fbAuth = getAuth(fbApp);
-        fbDb = getFirestore(fbApp);
+        fbApp = sdk.initializeApp(resolved.config, `peach_${Date.now()}`);
+        fbAuth = sdk.getAuth(fbApp);
+        fbDb = sdk.getFirestore(fbApp);
 
         // RULE 3: Always authenticate BEFORE any Firestore query
         if (resolved.token) {
           try {
-            const cred = await signInWithCustomToken(fbAuth, resolved.token);
+            const cred = await sdk.signInWithCustomToken(fbAuth, resolved.token);
             fbUser = cred.user;
           } catch (tokenErr) {
-            const cred = await signInAnonymously(fbAuth);
+            const cred = await sdk.signInAnonymously(fbAuth);
             fbUser = cred.user;
           }
         } else {
-          const cred = await signInAnonymously(fbAuth);
+          const cred = await sdk.signInAnonymously(fbAuth);
           fbUser = cred.user;
         }
 
         if (!fbUser) {
           fbUser = await new Promise((resolve) => {
-            const stop = onAuthStateChanged(fbAuth, (user) => {
+            const stop = sdk.onAuthStateChanged(fbAuth, (user) => {
               if (user) {
                 stop();
                 resolve(user);
@@ -1802,9 +1804,9 @@
     }
 
     function attachRealtimeListeners() {
-      if (!fbDb || !fbUser) return;
+      if (!fbSdk || !fbDb || !fbUser) return;
 
-      unsubMeta = onSnapshot(getMetaDocRef(), (snap) => {
+      unsubMeta = fbSdk.onSnapshot(getMetaDocRef(), (snap) => {
         if (!snap.exists()) return;
         const remote = normalizeMeta(snap.data());
         if (remote.updatedAt >= (store.meta.updatedAt || 0)) {
@@ -1820,7 +1822,7 @@
         updateConnectionUI(false, 'Permission error');
       });
 
-      unsubDays = onSnapshot(getDaysColRef(), (querySnap) => {
+      unsubDays = fbSdk.onSnapshot(getDaysColRef(), (querySnap) => {
         let changed = false;
         querySnap.forEach((docSnap) => {
           const key = docSnap.id;
@@ -1847,11 +1849,11 @@
     }
 
     async function pullFreshFromServer() {
-      if (!fbDb || !fbUser || !fbConnected) return;
+      if (!fbSdk || !fbDb || !fbUser || !fbConnected) return;
       try {
         let metaSnap;
-        try { metaSnap = await getDocFromServer(getMetaDocRef()); }
-        catch { metaSnap = await getDoc(getMetaDocRef()); }
+        try { metaSnap = await fbSdk.getDocFromServer(getMetaDocRef()); }
+        catch (e) { metaSnap = await fbSdk.getDoc(getMetaDocRef()); }
 
         if (metaSnap.exists()) {
           const remoteMeta = normalizeMeta(metaSnap.data());
@@ -1863,12 +1865,12 @@
           }
         } else {
           store.meta.updatedAt = Date.now();
-          await setDoc(getMetaDocRef(), store.meta, { merge: true });
+          await fbSdk.setDoc(getMetaDocRef(), store.meta, { merge: true });
         }
 
         let daysSnap;
-        try { daysSnap = await getDocsFromServer(getDaysColRef()); }
-        catch { daysSnap = await getDocs(getDaysColRef()); }
+        try { daysSnap = await fbSdk.getDocsFromServer(getDaysColRef()); }
+        catch (e) { daysSnap = await fbSdk.getDocs(getDaysColRef()); }
 
         daysSnap.forEach((docSnap) => {
           const key = docSnap.id;
@@ -1905,9 +1907,9 @@
       store.meta.updatedAt = Date.now();
       clearTimeout(metaWriteTimer);
       const run = async () => {
-        if (!fbDb || !fbUser || !fbConnected) return;
+        if (!fbSdk || !fbDb || !fbUser || !fbConnected) return;
         try {
-          await setDoc(getMetaDocRef(), deepClone(store.meta), { merge: true });
+          await fbSdk.setDoc(getMetaDocRef(), deepClone(store.meta), { merge: true });
         } catch (e) {
           console.warn('Meta write error:', e);
         }
@@ -1925,9 +1927,9 @@
       clearTimeout(dayWriteTimers[dateKey]);
       const run = async () => {
         pendingDayWrites.delete(dateKey);
-        if (!fbDb || !fbUser || !fbConnected) return;
+        if (!fbSdk || !fbDb || !fbUser || !fbConnected) return;
         try {
-          await setDoc(getDayDocRef(dateKey), deepClone(getDay(dateKey)));
+          await fbSdk.setDoc(getDayDocRef(dateKey), deepClone(getDay(dateKey)));
         } catch (e) {
           console.warn('Day write error:', e);
         }
@@ -1951,9 +1953,9 @@
     }
 
     async function writeDaysBatchToCloud(dayMap) {
-      if (!fbDb || !fbUser || !fbConnected) return;
+      if (!fbSdk || !fbDb || !fbUser || !fbConnected) return;
       try {
-        const batch = writeBatch(fbDb);
+        const batch = fbSdk.writeBatch(fbDb);
         for (const [key, data] of Object.entries(dayMap)) {
           batch.set(getDayDocRef(key), deepClone(data));
         }
@@ -1961,7 +1963,7 @@
       } catch (e) {
         console.warn('Batch write fallback:', e);
         for (const [key, data] of Object.entries(dayMap)) {
-          try { await setDoc(getDayDocRef(key), deepClone(data)); } catch (err) {}
+          try { await fbSdk.setDoc(getDayDocRef(key), deepClone(data)); } catch (err) {}
         }
       }
     }
@@ -3913,6 +3915,21 @@
       renderTodoTab();
       renderHome();
       if (currentTab === 'calendar') renderCalendar();
+    }
+
+    function toggleTodoDone(id) {
+      const day = getDay(currentDate);
+      const item = day.todos.find(t => t.id === id);
+      if (!item) return;
+
+      const prevAllDone = day.todos.length > 0 && day.todos.every(t => t.done);
+      item.done = !item.done;
+      const nowAllDone = day.todos.length > 0 && day.todos.every(t => t.done);
+
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+      if (currentTab === 'calendar') renderCalendar();
       if (!prevAllDone && nowAllDone) {
         triggerPastelConfetti();
         showToast('100% Complete! Amazing work!', '🍑');
@@ -4922,12 +4939,18 @@
     });
 
     // Boot cleanly on Login screen with empty fields
-    window.addEventListener('DOMContentLoaded', () => {
+    function bootApp() {
       document.querySelectorAll('.app-version-text').forEach(el => { el.textContent = APP_VERSION; });
       generatePeachAppIcons();
       applyThemeToDom('peach');
       clearLoginInputs();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
   </script>
 </body>
 </html>
