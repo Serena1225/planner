@@ -11,72 +11,72 @@
 
   <style>
     /* =========================================================
-       4 PASTEL STATIONERY THEMES (No dark green anywhere)
+       4 PASTEL STATIONERY THEMES
        ========================================================= */
     :root, [data-theme="peach"] {
-      --bg-page: #FFF4F4;
-      --bg-paper: #FFFBF9;
-      --bg-subtle: #FFF1F0;
-      --bar-primary: #F4A5A5;
-      --bar-secondary: #FAD1D1;
+      --bg-page: #FFF6F4;
+      --bg-paper: #FFFDFB;
+      --bg-subtle: #FFF0EE;
+      --bar-primary: #F6A6A6;
+      --bar-secondary: #FAD2D2;
       --bar-text: #FFFFFF;
       --text-main: #594343;
       --text-muted: #A68A8A;
       --border-soft: #F5DFDF;
       --border-line: #F0E0E0;
-      --accent: #E58383;
+      --accent: #E37E7E;
       --accent-soft: #FDECEC;
       --ring-track: #F6E2E2;
       --shadow-paper: 0 12px 32px -10px rgba(214, 140, 140, 0.22);
     }
 
     [data-theme="lavender"] {
-      --bg-page: #F6F3FD;
-      --bg-paper: #FCFAFF;
-      --bg-subtle: #F3EDFF;
-      --bar-primary: #BBA8FA;
-      --bar-secondary: #D9CEFE;
+      --bg-page: #F8F5FF;
+      --bg-paper: #FDFCFF;
+      --bg-subtle: #F2ECFE;
+      --bar-primary: #B8A1E8;
+      --bar-secondary: #D9CCF6;
       --bar-text: #FFFFFF;
       --text-main: #483F61;
       --text-muted: #9387B3;
       --border-soft: #E8E1FA;
       --border-line: #E2DAF7;
-      --accent: #9A7EF5;
-      --accent-soft: #F1EBFF;
+      --accent: #9576E0;
+      --accent-soft: #F0E9FE;
       --ring-track: #EBE4FC;
       --shadow-paper: 0 12px 32px -10px rgba(152, 132, 212, 0.22);
     }
 
     [data-theme="butter"] {
-      --bg-page: #FDF9ED;
-      --bg-paper: #FFFDF7;
+      --bg-page: #FFFDF3;
+      --bg-paper: #FFFEF9;
       --bg-subtle: #FFF7DF;
       --bar-primary: #F2C96B;
       --bar-secondary: #FAE2A5;
-      --bar-text: #634F22;
+      --bar-text: #614D1F;
       --text-main: #594D36;
       --text-muted: #A59472;
       --border-soft: #F3E8CB;
       --border-line: #EFE1BD;
-      --accent: #DEAA3D;
+      --accent: #DCA433;
       --accent-soft: #FEF5D9;
       --ring-track: #F6ECCF;
       --shadow-paper: 0 12px 32px -10px rgba(212, 180, 104, 0.22);
     }
 
     [data-theme="sky"] {
-      --bg-page: #F1F7FD;
-      --bg-paper: #F9FCFF;
-      --bg-subtle: #ECF5FF;
-      --bar-primary: #8DC2FC;
-      --bar-secondary: #BDDDFD;
+      --bg-page: #F3F9FF;
+      --bg-paper: #FAFDFF;
+      --bg-subtle: #EBF5FE;
+      --bar-primary: #8DC6F2;
+      --bar-secondary: #BEE0FA;
       --bar-text: #FFFFFF;
       --text-main: #3A4D63;
       --text-muted: #8098B5;
       --border-soft: #DDECF9;
       --border-line: #D4E6F6;
-      --accent: #5FA0F5;
-      --accent-soft: #E8F3FF;
+      --accent: #5D9FE0;
+      --accent-soft: #E8F3FE;
       --ring-track: #E1EFFC;
       --shadow-paper: 0 12px 32px -10px rgba(118, 169, 224, 0.22);
     }
@@ -104,7 +104,7 @@
       color: var(--text-main);
       margin: 0;
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
@@ -112,6 +112,7 @@
 
     .font-display { font-family: 'Quicksand', 'Nunito', sans-serif; }
 
+    /* Prevent iOS zoom on editable inputs */
     input[type="text"], input[type="password"], input[type="date"], textarea, select {
       font-size: 16px;
     }
@@ -252,7 +253,7 @@
                  class="w-full px-4 py-3 pr-11 rounded-2xl border focus:outline-none transition"
                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);" />
           <button type="button" onclick="togglePasswordVisibility()" id="toggle-pw-btn"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-sm opacity-60 hover:opacity-100 transition"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center opacity-60 hover:opacity-100 transition"
                   aria-label="Toggle password visibility">
             <svg id="pw-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -274,7 +275,7 @@
       </form>
 
       <footer class="text-[11px] text-center mt-7 font-semibold tracking-wide" style="color: var(--text-muted);">
-        Developed by Choi Jeehyun
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.2</span>
       </footer>
     </div>
   </div>
@@ -291,16 +292,18 @@
           <span id="brand-icon">🍑</span>
         </div>
         <h1 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">My Peach Planner</h1>
+        <span class="app-version-text text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0"
+              style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">v1.2</span>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-full border shadow-sm"
              style="background-color: var(--bg-paper); border-color: var(--border-soft);"
              title="Switch Theme">
-          <button type="button" onclick="setTheme('peach')" data-theme-btn="peach" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F4A5A5;" aria-label="Peach Milk"></button>
-          <button type="button" onclick="setTheme('lavender')" data-theme-btn="lavender" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #BBA8FA;" aria-label="Lavender Jelly"></button>
+          <button type="button" onclick="setTheme('peach')" data-theme-btn="peach" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F6A6A6;" aria-label="Peach Milk"></button>
+          <button type="button" onclick="setTheme('lavender')" data-theme-btn="lavender" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #B8A1E8;" aria-label="Lavender Jelly"></button>
           <button type="button" onclick="setTheme('butter')" data-theme-btn="butter" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #F2C96B;" aria-label="Butter Cream"></button>
-          <button type="button" onclick="setTheme('sky')" data-theme-btn="sky" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #8DC2FC;" aria-label="Sky Cotton"></button>
+          <button type="button" onclick="setTheme('sky')" data-theme-btn="sky" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-transform hover:scale-110" style="background-color: #8DC6F2;" aria-label="Sky Cotton"></button>
         </div>
 
         <button type="button" onclick="openSettingsModal()"
@@ -311,15 +314,14 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-2.5 sm:px-4">
-      <!-- Shared Date Bar (Home / Timetable / To do) -->
+      <!-- Persistent Date Bar (Home / Timetable / To do) -->
       <div id="shared-date-bar" class="header-bar rounded-2xl px-2.5 sm:px-3.5 py-2 mb-3 flex items-center justify-between gap-1.5 shadow-sm">
         <div class="flex items-center gap-0.5 sm:gap-1 min-w-0">
-          <span class="hidden sm:inline text-xs font-bold opacity-85 mr-1">Today is</span>
           <button type="button" onclick="changeDate(-1)" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/25 transition shrink-0" aria-label="Previous Day">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
           <label class="relative cursor-pointer flex items-center min-w-0">
-            <span id="display-date" class="font-display text-[13px] sm:text-sm font-bold px-1 py-0.5 rounded hover:bg-white/20 transition truncate">2026. 12. 24 (Thu)</span>
+            <span id="display-date" class="font-display text-[12.5px] sm:text-sm font-bold px-1 py-0.5 rounded hover:bg-white/20 transition truncate">2026. 12. 25 (Fri)</span>
             <input type="date" id="date-picker" onchange="jumpToDate(this.value)" class="absolute inset-0 opacity-0 cursor-pointer" />
           </label>
           <button type="button" onclick="changeDate(1)" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/25 transition shrink-0" aria-label="Next Day">
@@ -351,7 +353,7 @@
             <div id="home-timetable-list" class="flex flex-col border-t rounded-b-xl overflow-hidden" style="border-color: var(--border-line);"></div>
           </div>
 
-          <!-- Right: D-Day + To do -->
+          <!-- Right: Today is / D-Day + To do -->
           <div class="col-span-6 flex flex-col gap-2.5 sm:gap-4">
             <div class="rounded-2xl p-2.5 sm:p-4 border flex flex-col gap-2"
                  style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
@@ -359,7 +361,7 @@
                 <button type="button" onclick="openSettingsModal()" class="min-w-0 text-left hover:opacity-80 transition" title="Manage D-Days">
                   <div class="text-[10px] sm:text-xs font-bold truncate" style="color: var(--text-muted);" id="home-dday-label">📌 LEET</div>
                   <div id="home-dday-number" class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-none mt-0.5"
-                       style="color: var(--bar-primary);">D-206</div>
+                       style="color: var(--bar-primary);">D-205</div>
                 </button>
                 <div class="relative w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
                   <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
@@ -376,7 +378,7 @@
                 <button type="button" onclick="toggleStickerPicker()" id="home-sticker-btn"
                         class="sticker-float w-8 h-8 rounded-xl flex items-center justify-center text-lg border"
                         style="background-color: var(--bg-paper); border-color: var(--border-soft);"
-                        title="Daily Sticker">🍭</button>
+                        title="Daily Sticker">🍑</button>
                 <div class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1"
                      style="background-color: var(--bg-paper); border: 1px solid var(--border-soft);">
                   <span>⏱️</span>
@@ -398,7 +400,7 @@
               <div onclick="switchTab('todo')"
                    class="mt-3 p-2 rounded-xl border text-[10px] sm:text-xs cursor-pointer truncate"
                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);"
-                   title="Edit Daily Note">
+                   title="Edit Note">
                 <span>✍️ </span><span id="home-memo-preview">Write a daily note...</span>
               </div>
             </div>
@@ -438,7 +440,7 @@
           </div>
           <button type="button" onclick="moveUnfinishedTodos()"
                   class="text-[11px] font-bold px-2.5 py-1 rounded-full transition hover:opacity-90"
-                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">Move Unfinished →</button>
+                  style="background-color: rgba(255,255,255,0.28); color: var(--bar-text);">Rollover →</button>
         </div>
 
         <form onsubmit="addTodo(event)" class="mb-4">
@@ -464,9 +466,9 @@
 
         <div class="mt-5 pt-4 border-t" style="border-color: var(--border-soft);">
           <label class="text-xs font-bold flex items-center gap-1.5 mb-1.5" style="color: var(--text-muted);">
-            <span>✍️</span> Daily Note
+            <span>✍️</span> Note
           </label>
-          <textarea id="daily-memo" rows="2" oninput="saveDailyMemo(this.value)"
+          <textarea id="daily-memo" rows="2" oninput="saveDailyMemo(this.value)" onblur="flushDayNow(currentDate)"
                     placeholder="Write a quick note or reflection for today..."
                     class="w-full px-3.5 py-2.5 rounded-2xl border focus:outline-none transition resize-none"
                     style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);"></textarea>
@@ -475,7 +477,14 @@
 
       <!-- TAB 4: TIMER -->
       <section id="tab-timer" class="hidden paper-card rounded-3xl p-5 sm:p-7 max-w-md mx-auto">
-        <h2 class="font-display text-lg font-bold mb-4 text-center">⏱️ Focus Timer</h2>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display text-lg font-bold">⏱️ Focus Timer</h2>
+          <button type="button" onclick="toggleTimerMute()" id="timer-mute-btn"
+                  class="px-2.5 py-1 rounded-full text-xs font-bold border transition"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);">
+            🔔 Sound On
+          </button>
+        </div>
         <div id="timer-mount"></div>
       </section>
 
@@ -488,7 +497,7 @@
 
     <!-- Bottom 5-Tab Navigation Bar -->
     <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 border-t px-2 pt-1.5 backdrop-blur-md"
-         style="background-color: rgba(255, 251, 249, 0.94); border-color: var(--border-soft);">
+         style="background-color: rgba(255, 253, 251, 0.94); border-color: var(--border-soft);">
       <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
         <button type="button" onclick="switchTab('home')" data-tab-btn="home" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
           <span class="text-base sm:text-lg leading-none mb-0.5">🏠</span>
@@ -518,12 +527,12 @@
   <div id="move-day-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="paper-card w-full max-w-md rounded-3xl p-5 animate-pop max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-display text-lg font-bold">📅 Move Day Schedule</h2>
+        <h2 class="font-display text-lg font-bold">📅 Move Day</h2>
         <button type="button" onclick="closeModal('move-day-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
       </div>
 
       <div class="p-3 rounded-2xl border mb-4" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-        <div class="text-xs font-bold" id="move-source-label">From: 2026. 12. 24 (Thu)</div>
+        <div class="text-xs font-bold" id="move-source-label">From: 2026. 12. 25 (Fri)</div>
         <div class="text-xs mt-1" style="color: var(--text-muted);" id="move-source-summary">0 timetable slots · 0 To do items</div>
       </div>
 
@@ -592,24 +601,26 @@
         <button type="button" onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5">✕</button>
       </div>
 
+      <!-- Theme Selector -->
       <div class="mb-4">
         <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">Pastel Theme</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" onclick="setTheme('peach')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #FFF1F0; border-color: #F4A5A5;">
-            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#F4A5A5;"></span>Peach Milk
+          <button type="button" onclick="setTheme('peach')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #FFF0EE; border-color: #F6A6A6;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#F6A6A6;"></span>Peach Milk
           </button>
-          <button type="button" onclick="setTheme('lavender')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #F3EDFF; border-color: #BBA8FA;">
-            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#BBA8FA;"></span>Lavender Jelly
+          <button type="button" onclick="setTheme('lavender')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #F2ECFE; border-color: #B8A1E8;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#B8A1E8;"></span>Lavender Jelly
           </button>
           <button type="button" onclick="setTheme('butter')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #FFF7DF; border-color: #F2C96B;">
             <span class="w-3.5 h-3.5 rounded-full" style="background-color:#F2C96B;"></span>Butter Cream
           </button>
-          <button type="button" onclick="setTheme('sky')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #ECF5FF; border-color: #8DC2FC;">
-            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#8DC2FC;"></span>Sky Cotton
+          <button type="button" onclick="setTheme('sky')" class="py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-2" style="background-color: #EBF5FE; border-color: #8DC6F2;">
+            <span class="w-3.5 h-3.5 rounded-full" style="background-color:#8DC6F2;"></span>Sky Cotton
           </button>
         </div>
       </div>
 
+      <!-- D-Days Manager -->
       <div class="mb-4">
         <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">D-Days</div>
         <div id="settings-dday-list" class="space-y-1.5 mb-2.5"></div>
@@ -625,1353 +636,2407 @@
         </form>
       </div>
 
-      <div class="space-y-2 mb-4">
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportData()" class="py-2 rounded-2xl text-xs font-bold border transition hover:opacity-85"
-                  style="background-color: var(--bg-paper); border-color: var(--border-soft);">Export JSON</button>
-          <label class="py-2 rounded-2xl text-xs font-bold border text-center cursor-pointer transition hover:opacity-85"
-                 style="background-color: var(--bg-paper); border-color: var(--border-soft);">
-            Import JSON
-            <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
-          </label>
+      <!-- Tiny Connection Indicator (ONLY inside Settings) -->
+      <div class="mb-3 px-3 py-2 rounded-2xl border flex items-center justify-between"
+           style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span id="settings-conn-dot" class="w-2 h-2 rounded-full bg-gray-300"></span>
+          <span id="settings-conn-label" style="color: var(--text-muted);">Local only</span>
         </div>
+        <button type="button" onclick="forceRefreshFromServer()"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-xs hover:bg-black/5 transition"
+                title="Refresh">↻</button>
+      </div>
+
+      <!-- Collapsed Cloud Config Accordion -->
+      <details class="mb-4 rounded-2xl border overflow-hidden" style="border-color: var(--border-soft);">
+        <summary class="px-3 py-2 text-xs font-bold cursor-pointer select-none"
+                 style="background-color: var(--bg-subtle); color: var(--text-muted);">
+          Cloud Config
+        </summary>
+        <div class="p-3 space-y-2" style="background-color: var(--bg-paper);">
+          <textarea id="custom-firebase-input" rows="4"
+                    placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+                    class="w-full px-2.5 py-2 rounded-xl border text-[11px] font-mono focus:outline-none resize-none"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);"></textarea>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="saveCustomFirebaseConfig()"
+                    class="flex-1 py-1.5 rounded-xl text-xs font-bold transition hover:opacity-90"
+                    style="background-color: var(--bar-primary); color: var(--bar-text);">Save & Connect</button>
+            <button type="button" onclick="resetCustomFirebaseConfig()"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:bg-black/5"
+                    style="border-color: var(--border-soft); color: var(--text-muted);">Reset Config</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Backup Export / Import -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button type="button" onclick="exportData()" class="py-2 rounded-2xl text-xs font-bold border transition hover:opacity-85"
+                style="background-color: var(--bg-paper); border-color: var(--border-soft);">Export Backup</button>
+        <label class="py-2 rounded-2xl text-xs font-bold border text-center cursor-pointer transition hover:opacity-85"
+               style="background-color: var(--bg-paper); border-color: var(--border-soft);">
+          Import Backup
+          <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
+        </label>
       </div>
 
       <button type="button" onclick="handleLogout()"
               class="w-full py-2.5 rounded-2xl text-xs font-bold text-rose-500 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
-        Log Out
+        Sign Out
       </button>
 
       <div class="text-[11px] text-center mt-4 pt-3 border-t font-semibold" style="color: var(--text-muted); border-color: var(--border-soft);">
-        Developed by Choi Jeehyun
+        Developed by Choi Jeehyun · <span class="app-version-text">v1.2</span>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       APPLICATION SCRIPT
+       APPLICATION SCRIPT (Firebase v11.6.1 Modular SDK)
        ========================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc,
+      collection, getDocs, getDocsFromServer, onSnapshot, writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const SESSION_KEY = 'peach_planner_active_session';
-    const LS_SETTINGS_KEY = 'peach_planner_settings_v2';
-    const LS_DAYS_KEY = 'peach_planner_days_v2';
+    // =========================================================
+    // CONSTANTS & DEFAULTS
+    // =========================================================
+    const APP_VERSION = 'v1.2';
     const PINNED_LEET = { id: 'leet-2027', title: 'LEET', date: '2027-07-18', pinned: true };
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'my-peach-planner';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const THEME_ICONS = { peach: '🍑', lavender: '🫐', butter: '🍋', sky: '☁️' };
+    const HL_COLORS = ['none', 'peach', 'lavender', 'butter', 'sky', 'rose'];
+    const TODO_COLORS = ['peach', 'lavender', 'butter', 'sky', 'rose'];
+    const STICKERS = ['🍑', '🍭', '🌷', '🧸', '🍓', '🎀', '☁️', '🌙', '📚', '✨', '☕', '🍀'];
+    const HOURS = Array.from({ length: 19 }, (_, i) => i + 6); // 06:00 ~ 24:00
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-    const HOURS = Array.from({ length: 19 }, (_, i) => i + 6);
-    const STICKERS = ['🍭', '🍑', '🌷', '⭐', '🎀', '☕', '📚', '✨'];
-    const COLORS = [
-      { id: 'none', label: 'Clear', dot: 'dot-none', hl: 'hl-none', bar: '#E5DADA' },
-      { id: 'peach', label: 'Peach', dot: 'dot-peach', hl: 'hl-peach', bar: '#FDBA9A' },
-      { id: 'lavender', label: 'Lavender', dot: 'dot-lavender', hl: 'hl-lavender', bar: '#C4B5FD' },
-      { id: 'butter', label: 'Butter', dot: 'dot-butter', hl: 'hl-butter', bar: '#FDE047' },
-      { id: 'sky', label: 'Sky', dot: 'dot-sky', hl: 'hl-sky', bar: '#7DD3FC' },
-      { id: 'rose', label: 'Rose', dot: 'dot-rose', hl: 'hl-rose', bar: '#FDA4AF' }
-    ];
-    const THEME_ICONS = { peach: '🍑', lavender: '🍇', butter: '🧈', sky: '☁️' };
+    // =========================================================
+    // APP STATE
+    // =========================================================
+    let currentDate = getTodayKey();
+    let currentTab = 'home';
+    let halfHourMode = false;
+    let paintMode = false;
+    let selectedHlColor = 'peach';
+    let newTodoColor = 'peach';
+    let newTodoPriority = false;
+    let editingTodoId = null;
+    let scheduleTargetTodoId = null;
 
-    /* ---------------------------------------------------------
-       Always clear login inputs on load / pageshow / logout
-       --------------------------------------------------------- */
+    // Move Day modal state
+    let moveState = {
+      mode: 'move', // move | copy | swap
+      targetDate: '',
+      sections: { timetable: true, todos: true, note: true, study: false },
+      conflict: 'merge' // merge | replace
+    };
+
+    // Undo state (8-second toast window)
+    let undoSnapshot = null;
+    let toastTimer = null;
+
+    // Timer state
+    let timerState = {
+      mode: 'pomo25', // pomo25 | pomo50 | break5 | stopwatch
+      running: false,
+      muted: false,
+      remainingSec: 25 * 60,
+      elapsedSec: 0,
+      sessionAccumSec: 0,
+      lastTickMs: null,
+      intervalId: null
+    };
+
+    // Planner Data Store
+    let store = createDefaultStore();
+
+    // Firebase Runtime State
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbConnected = false;
+    let fbAppId = 'default-app-id';
+    let customConfigInMemory = null;
+    let unsubMeta = null;
+    let unsubDays = null;
+    let metaWriteTimer = null;
+    let dayWriteTimers = {};
+    let pendingDayWrites = new Set();
+    let isRemoteApplying = false;
+    let isLoggedIn = false;
+
+    // Expose currentDate safely for inline HTML attributes
+    Object.defineProperty(window, 'currentDate', {
+      get: () => currentDate,
+      configurable: true
+    });
+
+    // =========================================================
+    // DATE & DATA HELPERS
+    // =========================================================
+    function getTodayKey() {
+      const now = new Date();
+      return formatDateKey(now);
+    }
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function shiftDateKey(key, deltaDays) {
+      const d = parseDateKey(key);
+      d.setDate(d.getDate() + deltaDays);
+      return formatDateKey(d);
+    }
+
+    function formatDisplayDate(key) {
+      const d = parseDateKey(key);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}. ${m}. ${day} (${DAY_NAMES[d.getDay()]})`;
+    }
+
+    function createEmptyDay() {
+      return {
+        timetable: {},   // { "06:00": { text: "", color: "none" } }
+        todos: [],       // [{ id, text, done, color, priority }]
+        memo: '',
+        sticker: '🍑',
+        studySeconds: 0,
+        updatedAt: 0
+      };
+    }
+
+    function normalizeDay(raw) {
+      const base = createEmptyDay();
+      if (!raw || typeof raw !== 'object') return base;
+      return {
+        timetable: raw.timetable && typeof raw.timetable === 'object' ? deepClone(raw.timetable) : {},
+        todos: Array.isArray(raw.todos) ? raw.todos.map(t => ({
+          id: String(t.id || generateId()),
+          text: String(t.text || ''),
+          done: Boolean(t.done),
+          color: TODO_COLORS.includes(t.color) ? t.color : 'peach',
+          priority: Boolean(t.priority)
+        })) : [],
+        memo: typeof raw.memo === 'string' ? raw.memo : '',
+        sticker: typeof raw.sticker === 'string' && raw.sticker ? raw.sticker : '🍑',
+        studySeconds: Number.isFinite(Number(raw.studySeconds)) ? Math.max(0, Math.floor(Number(raw.studySeconds))) : 0,
+        updatedAt: Number(raw.updatedAt) || 0
+      };
+    }
+
+    function createDefaultStore() {
+      return {
+        meta: {
+          theme: 'peach',
+          ddays: [deepClone(PINNED_LEET)],
+          activeDdayId: PINNED_LEET.id,
+          updatedAt: 0
+        },
+        days: {}
+      };
+    }
+
+    function ensurePinnedDday(ddays) {
+      const list = Array.isArray(ddays) ? ddays.filter(d => d && d.id !== PINNED_LEET.id) : [];
+      return [deepClone(PINNED_LEET), ...list.map(d => ({
+        id: String(d.id || generateId()),
+        title: String(d.title || 'Exam'),
+        date: String(d.date || getTodayKey()),
+        pinned: false
+      }))];
+    }
+
+    function normalizeMeta(raw) {
+      const def = createDefaultStore().meta;
+      if (!raw || typeof raw !== 'object') return def;
+      const ddays = ensurePinnedDday(raw.ddays);
+      const validActive = ddays.some(d => d.id === raw.activeDdayId) ? raw.activeDdayId : PINNED_LEET.id;
+      return {
+        theme: THEME_ICONS[raw.theme] ? raw.theme : 'peach',
+        ddays,
+        activeDdayId: validActive,
+        updatedAt: Number(raw.updatedAt) || 0
+      };
+    }
+
+    function getDay(dateKey = currentDate) {
+      if (!store.days[dateKey]) {
+        store.days[dateKey] = createEmptyDay();
+      }
+      return store.days[dateKey];
+    }
+
+    function isDayEmpty(day) {
+      if (!day) return true;
+      const hasSlots = Object.values(day.timetable || {}).some(s => s && ((s.text && s.text.trim()) || (s.color && s.color !== 'none')));
+      const hasTodos = Array.isArray(day.todos) && day.todos.length > 0;
+      const hasMemo = Boolean(day.memo && day.memo.trim());
+      const hasStudy = Number(day.studySeconds || 0) > 0;
+      return !hasSlots && !hasTodos && !hasMemo && !hasStudy;
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function generateId() {
+      return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatStudyHm(seconds) {
+      const totalMin = Math.floor((seconds || 0) / 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+    }
+
+    function formatClock(seconds) {
+      const s = Math.max(0, Math.floor(seconds));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    // =========================================================
+    // TOAST & UNDO
+    // =========================================================
+    function showToast(msg, icon = '✨', withUndo = false) {
+      const toast = document.getElementById('toast');
+      const iconEl = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-msg');
+      const undoBtn = document.getElementById('toast-undo-btn');
+      if (!toast || !msgEl) return;
+
+      iconEl.textContent = icon;
+      msgEl.textContent = msg;
+      undoBtn.classList.toggle('hidden', !withUndo);
+
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      toast.classList.remove('pointer-events-none');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, -10px)';
+        toast.classList.add('pointer-events-none');
+        if (withUndo) undoSnapshot = null;
+      }, withUndo ? 8000 : 2400);
+    }
+
+    async function performUndo() {
+      if (!undoSnapshot) return;
+      const snap = undoSnapshot;
+      undoSnapshot = null;
+      clearTimeout(toastTimer);
+
+      const now = Date.now();
+      const affected = {};
+      for (const [dateKey, dayData] of Object.entries(snap.days)) {
+        const restored = normalizeDay(dayData);
+        restored.updatedAt = now;
+        store.days[dateKey] = restored;
+        affected[dateKey] = restored;
+      }
+      if (snap.returnDate) currentDate = snap.returnDate;
+      renderAll();
+      await writeDaysBatchToCloud(affected);
+      showToast('Undone', '↩️', false);
+    }
+
+    // =========================================================
+    // AUTHENTICATION (Empty by Default, Zero Hints)
+    // =========================================================
     function clearLoginInputs() {
       const idEl = document.getElementById('auth-id');
       const pwEl = document.getElementById('auth-password');
       const errEl = document.getElementById('auth-error');
+      const eyeOpen = document.getElementById('pw-eye-open');
+      const eyeClosed = document.getElementById('pw-eye-closed');
       if (idEl) idEl.value = '';
       if (pwEl) {
         pwEl.value = '';
         pwEl.type = 'password';
       }
+      if (eyeOpen) eyeOpen.classList.remove('hidden');
+      if (eyeClosed) eyeClosed.classList.add('hidden');
       if (errEl) {
         errEl.textContent = '';
         errEl.classList.add('hidden');
       }
+    }
+
+    function togglePasswordVisibility() {
+      const pwEl = document.getElementById('auth-password');
       const eyeOpen = document.getElementById('pw-eye-open');
       const eyeClosed = document.getElementById('pw-eye-closed');
-      if (eyeOpen && eyeClosed) {
-        eyeOpen.classList.remove('hidden');
-        eyeClosed.classList.add('hidden');
-      }
-    }
-    window.addEventListener('DOMContentLoaded', clearLoginInputs);
-    window.addEventListener('pageshow', clearLoginInputs);
-
-    window.togglePasswordVisibility = function () {
-      const pw = document.getElementById('auth-password');
-      const eyeOpen = document.getElementById('pw-eye-open');
-      const eyeClosed = document.getElementById('pw-eye-closed');
-      if (!pw) return;
-      const show = pw.type === 'password';
-      pw.type = show ? 'text' : 'password';
-      eyeOpen.classList.toggle('hidden', show);
-      eyeClosed.classList.toggle('hidden', !show);
-    };
-
-    /* ---------------------------------------------------------
-       Local Date Helpers
-       --------------------------------------------------------- */
-    function toLocalDateStr(dt) {
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-    }
-    function parseLocalDate(str) {
-      const [y, m, d] = str.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-    function addDays(dateStr, delta) {
-      const dt = parseLocalDate(dateStr);
-      dt.setDate(dt.getDate() + delta);
-      return toLocalDateStr(dt);
-    }
-    function getTodayStr() { return toLocalDateStr(new Date()); }
-    function formatDisplayDate(dateStr) {
-      const dt = parseLocalDate(dateStr);
-      const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
-      return `${dt.getFullYear()}. ${String(dt.getMonth() + 1).padStart(2, '0')}. ${String(dt.getDate()).padStart(2, '0')} (${wd})`;
-    }
-    function calcDday(targetDateStr, baseDateStr = currentDate) {
-      const base = parseLocalDate(baseDateStr);
-      const target = parseLocalDate(targetDateStr);
-      const diff = Math.round((target - base) / 86400000);
-      if (diff === 0) return 'D-DAY';
-      return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+      if (!pwEl) return;
+      const showing = pwEl.type === 'text';
+      pwEl.type = showing ? 'password' : 'text';
+      eyeOpen.classList.toggle('hidden', !showing);
+      eyeClosed.classList.toggle('hidden', showing);
     }
 
-    /* ---------------------------------------------------------
-       State
-       --------------------------------------------------------- */
-    let app = null, auth = null, db = null;
-    let firebaseReady = false;
-    let hasLoadedCloud = false;
-    let unsubSettings = null;
-    let unsubDays = null;
-
-    let settingsData = { theme: 'peach', secondaryDdays: [], featuredDdayId: 'leet-2027' };
-    let daysMap = {};
-    let currentDate = getTodayStr();
-    let halfHourMode = false;
-    let paintMode = false;
-    let activeHlColor = 'peach';
-    let newTodoColor = 'peach';
-    let newTodoPriority = false;
-    let editingTodoId = null;
-    let editingTodoContext = null;
-    let schedulingTodoId = null;
-    let saveDayTimers = {};
-
-    let moveState = {
-      targetDate: addDays(getTodayStr(), 1),
-      preset: 'tomorrow',
-      mode: 'move',
-      sections: { timetable: true, todos: true, note: true, study: false },
-      conflict: 'merge'
-    };
-
-    let undoSnapshot = null;
-    let undoTimer = null;
-
-    let timerState = {
-      tab: 'pomo',
-      preset: 25,
-      remaining: 25 * 60,
-      elapsed: 0,
-      running: false,
-      intervalId: null,
-      label: ''
-    };
-
-    /* ---------------------------------------------------------
-       Local Cache
-       --------------------------------------------------------- */
-    function loadCache() {
-      try {
-        const s = localStorage.getItem(LS_SETTINGS_KEY);
-        if (s) {
-          const parsed = JSON.parse(s);
-          settingsData = {
-            theme: parsed.theme || 'peach',
-            secondaryDdays: Array.isArray(parsed.secondaryDdays) ? parsed.secondaryDdays : [],
-            featuredDdayId: parsed.featuredDdayId || 'leet-2027'
-          };
-        }
-        const d = localStorage.getItem(LS_DAYS_KEY);
-        if (d) daysMap = JSON.parse(d) || {};
-      } catch (e) {}
-    }
-    function saveCacheSettings() {
-      try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settingsData)); } catch (e) {}
-    }
-    function saveCacheDays() {
-      try { localStorage.setItem(LS_DAYS_KEY, JSON.stringify(daysMap)); } catch (e) {}
-    }
-    function getDay(dateStr) {
-      if (!daysMap[dateStr]) {
-        daysMap[dateStr] = { timetable: {}, todos: [], sticker: '🍭', memo: '', studySeconds: 0 };
-      }
-      return daysMap[dateStr];
-    }
-    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
-
-    /* ---------------------------------------------------------
-       Silent Cloud Sync (Zero UI Indicators)
-       --------------------------------------------------------- */
-    function settingsDocRef() {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'meta', 'settings');
-    }
-    function daysColRef() {
-      return collection(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'days');
-    }
-    function dayDocRef(dateStr) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'peach_planner_lena1225', 'days', dateStr);
-    }
-
-    async function initCloudSync() {
-      if (!firebaseConfig) { hasLoadedCloud = true; return; }
-      try {
-        if (!app) {
-          app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
-        }
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        firebaseReady = true;
-
-        if (unsubSettings) unsubSettings();
-        if (unsubDays) unsubDays();
-
-        unsubSettings = onSnapshot(settingsDocRef(), (snap) => {
-          if (snap.exists()) {
-            const d = snap.data();
-            settingsData = {
-              theme: d.theme || 'peach',
-              secondaryDdays: Array.isArray(d.secondaryDdays) ? d.secondaryDdays : [],
-              featuredDdayId: d.featuredDdayId || 'leet-2027'
-            };
-            saveCacheSettings();
-            applyTheme(settingsData.theme);
-            renderSettingsDdays();
-            renderHome();
-          }
-        }, () => {});
-
-        unsubDays = onSnapshot(daysColRef(), (snapshot) => {
-          hasLoadedCloud = true;
-          snapshot.forEach((docSnap) => {
-            daysMap[docSnap.id] = {
-              timetable: {},
-              todos: [],
-              sticker: '🍭',
-              memo: '',
-              studySeconds: 0,
-              ...docSnap.data()
-            };
-          });
-          saveCacheDays();
-          if (editingTodoId === null) renderAll();
-        }, () => { hasLoadedCloud = true; });
-      } catch (e) {
-        hasLoadedCloud = true;
-      }
-    }
-
-    async function persistSettings() {
-      saveCacheSettings();
-      if (!firebaseReady || !db || !hasLoadedCloud) return;
-      try { await setDoc(settingsDocRef(), settingsData, { merge: true }); } catch (e) {}
-    }
-
-    function persistDay(dateStr, immediate = false) {
-      saveCacheDays();
-      if (!firebaseReady || !db || !hasLoadedCloud) return;
-      const run = async () => {
-        try { await setDoc(dayDocRef(dateStr), getDay(dateStr)); } catch (e) {}
-      };
-      if (immediate) {
-        clearTimeout(saveDayTimers[dateStr]);
-        run();
-      } else {
-        clearTimeout(saveDayTimers[dateStr]);
-        saveDayTimers[dateStr] = setTimeout(run, 400);
-      }
-    }
-
-    /* ---------------------------------------------------------
-       Authentication
-       --------------------------------------------------------- */
-    window.handleLoginSubmit = function (e) {
+    function handleLoginSubmit(e) {
       e.preventDefault();
-      const id = document.getElementById('auth-id').value.trim();
-      const pw = document.getElementById('auth-password').value;
-      const err = document.getElementById('auth-error');
-      if (id === 'lena1225' && pw === 'lena1225') {
-        err.classList.add('hidden');
-        try { localStorage.setItem(SESSION_KEY, '1'); } catch (ex) {}
+      const idEl = document.getElementById('auth-id');
+      const pwEl = document.getElementById('auth-password');
+      const errEl = document.getElementById('auth-error');
+      const idVal = (idEl?.value || '').trim();
+      const pwVal = pwEl?.value || '';
+
+      if (idVal === 'lena1225' && pwVal === 'lena1225') {
+        isLoggedIn = true;
+        if (errEl) errEl.classList.add('hidden');
         enterApp();
       } else {
-        err.textContent = 'Invalid ID or password.';
-        err.classList.remove('hidden');
+        if (errEl) {
+          errEl.textContent = 'Invalid ID or password.';
+          errEl.classList.remove('hidden');
+        }
+        if (pwEl) {
+          pwEl.value = '';
+          pwEl.focus();
+        }
       }
-    };
-
-    window.handleLogout = function () {
-      closeModal('settings-modal');
-      try { localStorage.removeItem(SESSION_KEY); } catch (ex) {}
-      if (unsubSettings) { unsubSettings(); unsubSettings = null; }
-      if (unsubDays) { unsubDays(); unsubDays = null; }
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      clearLoginInputs();
-    };
+    }
 
     function enterApp() {
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
-      loadCache();
-      applyTheme(settingsData.theme);
-      renderAll();
+      applyThemeToDom(store.meta.theme);
+      renderStickerPicker();
+      renderHlPalette();
+      renderNewTodoColors();
       switchTab('home');
-      initCloudSync();
+      renderAll();
+      initFirebaseSync();
     }
 
-    /* ---------------------------------------------------------
-       Theme & Tabs
-       --------------------------------------------------------- */
-    function applyTheme(name) {
-      document.documentElement.setAttribute('data-theme', name);
-      const icon = document.getElementById('brand-icon');
-      if (icon) icon.textContent = THEME_ICONS[name] || '🍑';
+    function handleLogout() {
+      isLoggedIn = false;
+      closeModal('settings-modal');
+      stopTimerInterval();
+      flushAllPendingWrites();
+      cleanupFirebaseListeners();
+      store = createDefaultStore();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      clearLoginInputs();
+    }
+
+    // =========================================================
+    // DETERMINISTIC CROSS-DEVICE FIREBASE CLOUD SYNC
+    // =========================================================
+    function resolveEnvironmentGlobals() {
+      let envConfig = null;
+      let envAppId = 'default-app-id';
+      let envToken = null;
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          envConfig = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        } else if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+          envConfig = typeof window.__firebase_config === 'string'
+            ? JSON.parse(window.__firebase_config)
+            : window.__firebase_config;
+        }
+      } catch (e) {
+        console.warn('Failed to parse environment Firebase config:', e);
+      }
+
+      try {
+        if (typeof __app_id !== 'undefined' && __app_id) {
+          envAppId = String(__app_id);
+        } else if (typeof window.__app_id !== 'undefined' && window.__app_id) {
+          envAppId = String(window.__app_id);
+        }
+      } catch (e) {}
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          envToken = String(__initial_auth_token);
+        } else if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+          envToken = String(window.__initial_auth_token);
+        }
+      } catch (e) {}
+
+      return { envConfig, envAppId, envToken };
+    }
+
+    function getFirebaseConfig() {
+      if (customConfigInMemory && customConfigInMemory.apiKey && customConfigInMemory.projectId) {
+        return {
+          config: customConfigInMemory,
+          appId: customConfigInMemory.customAppId || customConfigInMemory.projectId || 'default-app-id',
+          token: null
+        };
+      }
+
+      const { envConfig, envAppId, envToken } = resolveEnvironmentGlobals();
+      if (envConfig && envConfig.apiKey && envConfig.projectId) {
+        return { config: envConfig, appId: envAppId, token: envToken };
+      }
+
+      return null;
+    }
+
+    function getMetaDocRef() {
+      return doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_meta', 'lena1225');
+    }
+
+    function getDaysColRef() {
+      return collection(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225');
+    }
+
+    function getDayDocRef(dateKey) {
+      return doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'peach_planner_days_lena1225', dateKey);
+    }
+
+    function updateConnectionUI(connected, note = '') {
+      fbConnected = connected;
+      const dot = document.getElementById('settings-conn-dot');
+      const label = document.getElementById('settings-conn-label');
+      if (!dot || !label) return;
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Cloud connected';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = note || 'Not connected';
+      }
+    }
+
+    function cleanupFirebaseListeners() {
+      if (unsubMeta) { try { unsubMeta(); } catch (e) {} unsubMeta = null; }
+      if (unsubDays) { try { unsubDays(); } catch (e) {} unsubDays = null; }
+      fbUser = null;
+      updateConnectionUI(false);
+    }
+
+    async function initFirebaseSync() {
+      cleanupFirebaseListeners();
+      const resolved = getFirebaseConfig();
+      if (!resolved) {
+        updateConnectionUI(false, 'No cloud config');
+        return;
+      }
+
+      fbAppId = resolved.appId;
+      updateConnectionUI(false, 'Connecting...');
+
+      try {
+        if (fbApp) {
+          try { await deleteApp(fbApp); } catch (e) {}
+          fbApp = null;
+        }
+        fbApp = initializeApp(resolved.config, `peach_${Date.now()}`);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        // RULE 3: Always authenticate BEFORE any Firestore query
+        if (resolved.token) {
+          try {
+            const cred = await signInWithCustomToken(fbAuth, resolved.token);
+            fbUser = cred.user;
+          } catch (tokenErr) {
+            const cred = await signInAnonymously(fbAuth);
+            fbUser = cred.user;
+          }
+        } else {
+          const cred = await signInAnonymously(fbAuth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) {
+          fbUser = await new Promise((resolve) => {
+            const stop = onAuthStateChanged(fbAuth, (user) => {
+              if (user) {
+                stop();
+                resolve(user);
+              }
+            });
+            setTimeout(() => resolve(fbAuth.currentUser || null), 4000);
+          });
+        }
+
+        if (!fbUser) {
+          updateConnectionUI(false, 'Auth failed');
+          return;
+        }
+
+        updateConnectionUI(true);
+        attachRealtimeListeners();
+        await pullFreshFromServer();
+      } catch (err) {
+        console.warn('Cloud sync error:', err);
+        updateConnectionUI(false, 'Sync error');
+      }
+    }
+
+    function isUserActivelyEditing() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = el.tagName;
+      return (tag === 'INPUT' || tag === 'TEXTAREA') && !el.readOnly && !el.disabled;
+    }
+
+    function attachRealtimeListeners() {
+      if (!fbDb || !fbUser) return;
+
+      unsubMeta = onSnapshot(getMetaDocRef(), (snap) => {
+        if (!snap.exists()) return;
+        const remote = normalizeMeta(snap.data());
+        if (remote.updatedAt >= (store.meta.updatedAt || 0)) {
+          isRemoteApplying = true;
+          store.meta = remote;
+          applyThemeToDom(store.meta.theme);
+          renderDdayUI();
+          renderSettingsDdayList();
+          isRemoteApplying = false;
+        }
+      }, (err) => {
+        console.warn('Meta snapshot error:', err);
+        updateConnectionUI(false, 'Permission error');
+      });
+
+      unsubDays = onSnapshot(getDaysColRef(), (querySnap) => {
+        let changed = false;
+        querySnap.forEach((docSnap) => {
+          const key = docSnap.id;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+          const remote = normalizeDay(docSnap.data());
+          const local = store.days[key];
+          if (!local || remote.updatedAt >= (local.updatedAt || 0)) {
+            store.days[key] = remote;
+            changed = true;
+          }
+        });
+        if (changed) {
+          if (!isUserActivelyEditing()) {
+            renderAll();
+          } else {
+            renderHome();
+            renderDdayUI();
+          }
+        }
+      }, (err) => {
+        console.warn('Days snapshot error:', err);
+        updateConnectionUI(false, 'Permission error');
+      });
+    }
+
+    async function pullFreshFromServer() {
+      if (!fbDb || !fbUser || !fbConnected) return;
+      try {
+        let metaSnap;
+        try { metaSnap = await getDocFromServer(getMetaDocRef()); }
+        catch { metaSnap = await getDoc(getMetaDocRef()); }
+
+        if (metaSnap.exists()) {
+          const remoteMeta = normalizeMeta(metaSnap.data());
+          if (remoteMeta.updatedAt >= (store.meta.updatedAt || 0)) {
+            isRemoteApplying = true;
+            store.meta = remoteMeta;
+            applyThemeToDom(store.meta.theme);
+            isRemoteApplying = false;
+          }
+        } else {
+          store.meta.updatedAt = Date.now();
+          await setDoc(getMetaDocRef(), store.meta, { merge: true });
+        }
+
+        let daysSnap;
+        try { daysSnap = await getDocsFromServer(getDaysColRef()); }
+        catch { daysSnap = await getDocs(getDaysColRef()); }
+
+        daysSnap.forEach((docSnap) => {
+          const key = docSnap.id;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+          const remote = normalizeDay(docSnap.data());
+          const local = store.days[key];
+          if (!local || remote.updatedAt >= (local.updatedAt || 0)) {
+            store.days[key] = remote;
+          }
+        });
+
+        if (!isUserActivelyEditing()) renderAll();
+        else renderHome();
+      } catch (err) {
+        console.warn('Pull from server skipped:', err);
+      }
+    }
+
+    async function forceRefreshFromServer() {
+      if (!fbConnected || !fbUser) {
+        await initFirebaseSync();
+      }
+      if (!fbConnected || !fbUser) {
+        showToast('Cloud not connected', '⚠️');
+        return;
+      }
+      await pullFreshFromServer();
+      renderAll();
+      showToast('Refreshed', '↻');
+    }
+
+    function scheduleMetaSave(immediate = false) {
+      if (isRemoteApplying) return;
+      store.meta.updatedAt = Date.now();
+      clearTimeout(metaWriteTimer);
+      const run = async () => {
+        if (!fbDb || !fbUser || !fbConnected) return;
+        try {
+          await setDoc(getMetaDocRef(), deepClone(store.meta), { merge: true });
+        } catch (e) {
+          console.warn('Meta write error:', e);
+        }
+      };
+      if (immediate) run();
+      else metaWriteTimer = setTimeout(run, 300);
+    }
+
+    function scheduleDaySave(dateKey = currentDate, immediate = false) {
+      if (isRemoteApplying) return;
+      const day = getDay(dateKey);
+      day.updatedAt = Date.now();
+      pendingDayWrites.add(dateKey);
+
+      clearTimeout(dayWriteTimers[dateKey]);
+      const run = async () => {
+        pendingDayWrites.delete(dateKey);
+        if (!fbDb || !fbUser || !fbConnected) return;
+        try {
+          await setDoc(getDayDocRef(dateKey), deepClone(getDay(dateKey)));
+        } catch (e) {
+          console.warn('Day write error:', e);
+        }
+      };
+      if (immediate) run();
+      else dayWriteTimers[dateKey] = setTimeout(run, 350);
+    }
+
+    function flushDayNow(dateKey) {
+      const target = dateKey || currentDate;
+      if (!pendingDayWrites.has(target) && !dayWriteTimers[target]) return;
+      clearTimeout(dayWriteTimers[target]);
+      delete dayWriteTimers[target];
+      scheduleDaySave(target, true);
+    }
+
+    function flushAllPendingWrites() {
+      for (const key of Array.from(pendingDayWrites)) {
+        flushDayNow(key);
+      }
+    }
+
+    async function writeDaysBatchToCloud(dayMap) {
+      if (!fbDb || !fbUser || !fbConnected) return;
+      try {
+        const batch = writeBatch(fbDb);
+        for (const [key, data] of Object.entries(dayMap)) {
+          batch.set(getDayDocRef(key), deepClone(data));
+        }
+        await batch.commit();
+      } catch (e) {
+        console.warn('Batch write fallback:', e);
+        for (const [key, data] of Object.entries(dayMap)) {
+          try { await setDoc(getDayDocRef(key), deepClone(data)); } catch (err) {}
+        }
+      }
+    }
+
+    function saveCustomFirebaseConfig() {
+      const input = document.getElementById('custom-firebase-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) {
+        showToast('Paste Firebase JSON config first', '⚠️');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('apiKey and projectId are required', '⚠️');
+          return;
+        }
+        customConfigInMemory = parsed;
+        initFirebaseSync();
+        showToast('Cloud config applied', '☁️');
+      } catch (e) {
+        showToast('Invalid JSON format', '⚠️');
+      }
+    }
+
+    function resetCustomFirebaseConfig() {
+      customConfigInMemory = null;
+      const input = document.getElementById('custom-firebase-input');
+      if (input) input.value = '';
+      initFirebaseSync();
+      showToast('Cloud config reset', '🔄');
+    }
+
+    // Mobile Safari wake-up sync & safe background flush
+    document.addEventListener('visibilitychange', () => {
+      if (!isLoggedIn) return;
+      if (document.visibilityState === 'hidden') {
+        flushAllPendingWrites();
+      } else if (document.visibilityState === 'visible' && fbConnected) {
+        pullFreshFromServer();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (isLoggedIn) flushAllPendingWrites();
+    });
+    window.addEventListener('focus', () => {
+      if (isLoggedIn && fbConnected) pullFreshFromServer();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (isLoggedIn && e.persisted && fbConnected) pullFreshFromServer();
+    });
+          setTimeout(resolve, 3500);
+        });
+
+        updateConnectionUI(true);
+        attachRealtimeListeners();
+        await pullFreshFromServer(true);
+      } catch (err) {
+        console.warn('Cloud sync unavailable (falling back to local):', err);
+        updateConnectionUI(false);
+      }
+    }
+
+    function isUserActivelyEditing() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = el.tagName;
+      return (tag === 'INPUT' || tag === 'TEXTAREA') && !el.readOnly && !el.disabled;
+    }
+
+    function attachRealtimeListeners() {
+      if (!fbDb) return;
+
+      unsubMeta = onSnapshot(getMetaDocRef(), (snap) => {
+        if (!snap.exists()) return;
+        const remote = normalizeMeta(snap.data());
+        if (remote.updatedAt > (store.meta.updatedAt || 0)) {
+          isRemoteApplying = true;
+          store.meta = remote;
+          saveCache();
+          applyThemeToDom(store.meta.theme);
+          renderDdayUI();
+          renderSettingsDdayList();
+          isRemoteApplying = false;
+        }
+      }, () => {});
+
+      unsubDays = onSnapshot(getDaysColRef(), (querySnap) => {
+        let changed = false;
+        querySnap.forEach((docSnap) => {
+          const key = docSnap.id;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+          const remote = normalizeDay(docSnap.data());
+          const local = store.days[key];
+          if (!local || remote.updatedAt > (local.updatedAt || 0)) {
+            store.days[key] = remote;
+            changed = true;
+          }
+        });
+        if (changed) {
+          saveCache();
+          if (!isUserActivelyEditing()) {
+            renderAll();
+          } else {
+            renderHome();
+            renderDdayUI();
+          }
+        }
+      }, () => {});
+    }
+
+    async function pullFreshFromServer(allowMigration = false) {
+      if (!fbDb || !fbConnected) return;
+      try {
+        let metaSnap;
+        try { metaSnap = await getDocFromServer(getMetaDocRef()); }
+        catch { metaSnap = await getDoc(getMetaDocRef()); }
+
+        if (metaSnap.exists()) {
+          const remoteMeta = normalizeMeta(metaSnap.data());
+          if (remoteMeta.updatedAt >= (store.meta.updatedAt || 0)) {
+            store.meta = remoteMeta;
+            applyThemeToDom(store.meta.theme);
+          } else if (allowMigration && store.meta.updatedAt > 0) {
+            await setDoc(getMetaDocRef(), store.meta, { merge: true });
+          }
+        } else if (allowMigration) {
+          store.meta.updatedAt = Date.now();
+          await setDoc(getMetaDocRef(), store.meta, { merge: true });
+        }
+
+        let daysSnap;
+        try { daysSnap = await getDocsFromServer(getDaysColRef()); }
+        catch { daysSnap = await getDocs(getDaysColRef()); }
+
+        const remoteIds = new Set();
+        daysSnap.forEach((docSnap) => {
+          const key = docSnap.id;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+          remoteIds.add(key);
+          const remote = normalizeDay(docSnap.data());
+          const local = store.days[key];
+          if (!local || remote.updatedAt >= (local.updatedAt || 0)) {
+            store.days[key] = remote;
+          }
+        });
+
+        // One-time safe migration for local-only dates
+        if (allowMigration && !hasMigratedLocal) {
+          hasMigratedLocal = true;
+          const toUpload = {};
+          for (const [key, day] of Object.entries(store.days)) {
+            if (!remoteIds.has(key) && !isDayEmpty(day)) {
+              day.updatedAt = day.updatedAt || Date.now();
+              toUpload[key] = day;
+            }
+          }
+          if (Object.keys(toUpload).length > 0) {
+            await writeDaysBatchToCloud(toUpload);
+          }
+        }
+
+        saveCache();
+        if (!isUserActivelyEditing()) renderAll();
+      } catch (err) {
+        console.warn('Pull from server skipped:', err);
+      }
+    }
+
+    async function forceRefreshFromServer() {
+      if (!fbConnected) {
+        showToast('Local mode active', '💾');
+        return;
+      }
+      await pullFreshFromServer(false);
+      renderAll();
+      showToast('Refreshed', '↻');
+    }
+
+    function scheduleMetaSave(immediate = false) {
+      if (isRemoteApplying) return;
+      store.meta.updatedAt = Date.now();
+      saveCache();
+      clearTimeout(metaWriteTimer);
+      const run = async () => {
+        if (!fbDb || !fbConnected) return;
+        try {
+          await setDoc(getMetaDocRef(), store.meta, { merge: true });
+        } catch (e) {
+          console.warn('Meta write error:', e);
+        }
+      };
+      if (immediate) run();
+      else metaWriteTimer = setTimeout(run, 350);
+    }
+
+    function scheduleDaySave(dateKey = currentDate, immediate = false) {
+      if (isRemoteApplying) return;
+      const day = getDay(dateKey);
+      day.updatedAt = Date.now();
+      saveCache();
+
+      clearTimeout(dayWriteTimers[dateKey]);
+      const run = async () => {
+        if (!fbDb || !fbConnected) return;
+        try {
+          await setDoc(getDayDocRef(dateKey), deepClone(getDay(dateKey)));
+        } catch (e) {
+          console.warn('Day write error:', e);
+        }
+      };
+      if (immediate) run();
+      else dayWriteTimers[dateKey] = setTimeout(run, 400);
+    }
+
+    function flushDayNow(dateKey) {
+      const target = dateKey || currentDate;
+      clearTimeout(dayWriteTimers[target]);
+      scheduleDaySave(target, true);
+    }
+
+    async function writeDaysBatchToCloud(dayMap) {
+      if (!fbDb || !fbConnected) return;
+      try {
+        const batch = writeBatch(fbDb);
+        for (const [key, data] of Object.entries(dayMap)) {
+          batch.set(getDayDocRef(key), deepClone(data));
+        }
+        await batch.commit();
+      } catch (e) {
+        console.warn('Batch write error:', e);
+      }
+    }
+
+    function saveCustomFirebaseConfig() {
+      const input = document.getElementById('custom-firebase-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) {
+        showToast('Paste Firebase JSON config first', '⚠️');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('apiKey and projectId are required', '⚠️');
+          return;
+        }
+        localStorage.setItem(CUSTOM_CFG_KEY, JSON.stringify(parsed));
+        initFirebaseSync();
+        showToast('Cloud config saved', '☁️');
+      } catch (e) {
+        showToast('Invalid JSON format', '⚠️');
+      }
+    }
+
+    function resetCustomFirebaseConfig() {
+      try { localStorage.removeItem(CUSTOM_CFG_KEY); } catch (e) {}
+      const input = document.getElementById('custom-firebase-input');
+      if (input) input.value = '';
+      initFirebaseSync();
+      showToast('Cloud config reset', '🔄');
+    }
+
+    // Mobile Safari wake-up sync
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && fbConnected) {
+        pullFreshFromServer(false);
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (fbConnected) pullFreshFromServer(false);
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && fbConnected) pullFreshFromServer(false);
+    });
+
+    // =========================================================
+    // THEME & NAVIGATION
+    // =========================================================
+    function applyThemeToDom(theme) {
+      const safe = THEME_ICONS[theme] ? theme : 'peach';
+      document.documentElement.setAttribute('data-theme', safe);
+      const brand = document.getElementById('brand-icon');
+      if (brand) brand.textContent = THEME_ICONS[safe];
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-        const active = btn.getAttribute('data-theme-btn') === name;
-        btn.style.boxShadow = active ? '0 0 0 2px var(--bg-paper), 0 0 0 4px var(--text-main)' : 'none';
+        const active = btn.getAttribute('data-theme-btn') === safe;
+        btn.style.outline = active ? '2px solid var(--text-main)' : 'none';
+        btn.style.outlineOffset = active ? '1.5px' : '0';
       });
     }
-    window.setTheme = function (name) {
-      settingsData.theme = name;
-      applyTheme(name);
-      persistSettings();
-    };
 
-    window.switchTab = function (tab) {
-      editingTodoId = null;
+    function setTheme(theme) {
+      if (!THEME_ICONS[theme]) return;
+      store.meta.theme = theme;
+      applyThemeToDom(theme);
+      scheduleMetaSave(true);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
       ['home', 'timetable', 'todo', 'timer', 'stats'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
       });
-      document.getElementById('shared-date-bar').classList.toggle('hidden', tab === 'timer' || tab === 'stats');
-      document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+
+      const dateBar = document.getElementById('shared-date-bar');
+      if (dateBar) dateBar.classList.toggle('hidden', tab === 'timer' || tab === 'stats');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab-btn') === tab;
         btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'transparent';
         btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
       });
+
+      if (tab === 'home') renderHome();
+      if (tab === 'timetable') renderTimetable();
+      if (tab === 'todo') renderTodoTab();
       if (tab === 'timer') renderTimer();
       if (tab === 'stats') renderStats();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+    }
 
-    /* ---------------------------------------------------------
-       Date Navigation
-       --------------------------------------------------------- */
-    window.changeDate = function (delta) {
+    // =========================================================
+    // DATE NAVIGATION
+    // =========================================================
+    function renderDateBar() {
+      const disp = document.getElementById('display-date');
+      const picker = document.getElementById('date-picker');
+      if (disp) disp.textContent = formatDisplayDate(currentDate);
+      if (picker) picker.value = currentDate;
+    }
+
+    function changeDate(delta) {
+      currentDate = shiftDateKey(currentDate, delta);
       editingTodoId = null;
-      currentDate = addDays(currentDate, delta);
       renderAll();
-    };
-    window.jumpToDate = function (val) {
-      if (!val) return;
-      editingTodoId = null;
+    }
+
+    function jumpToDate(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
       currentDate = val;
-      renderAll();
-    };
-    window.goToday = function () {
       editingTodoId = null;
-      currentDate = getTodayStr();
       renderAll();
-      showToast('Back to today', '📅');
-    };
-
-    /* ---------------------------------------------------------
-       Move Day Schedule Modal
-       --------------------------------------------------------- */
-    function countDayContents(dateStr) {
-      const d = daysMap[dateStr];
-      if (!d) return { slots: 0, todos: 0, note: false, study: 0, total: 0 };
-      const slots = Object.values(d.timetable || {}).filter(v => v && (v.text || v.text30)).length;
-      const todos = (d.todos || []).length;
-      const note = Boolean((d.memo && d.memo.trim()) || (d.sticker && d.sticker !== '🍭'));
-      const study = d.studySeconds || 0;
-      return { slots, todos, note, study, total: slots + todos + (note ? 1 : 0) + (study > 0 ? 1 : 0) };
     }
 
-    window.openMoveDayModal = function () {
-      moveState.preset = 'tomorrow';
-      moveState.targetDate = addDays(currentDate, 1);
-      moveState.mode = 'move';
-      moveState.sections = { timetable: true, todos: true, note: true, study: false };
-      moveState.conflict = 'merge';
-      document.getElementById('move-target-date').value = moveState.targetDate;
-      renderMoveDayModal();
-      openModal('move-day-modal');
-    };
-    window.setMovePreset = function (preset) {
-      moveState.preset = preset;
-      moveState.targetDate = addDays(currentDate, preset === 'tomorrow' ? 1 : -1);
-      document.getElementById('move-target-date').value = moveState.targetDate;
-      renderMoveDayModal();
-    };
-    window.onMoveTargetInput = function (val) {
-      if (!val) return;
-      moveState.targetDate = val;
-      moveState.preset = val === addDays(currentDate, 1) ? 'tomorrow' : val === addDays(currentDate, -1) ? 'yesterday' : 'custom';
-      renderMoveDayModal();
-    };
-    window.setMoveMode = function (mode) { moveState.mode = mode; renderMoveDayModal(); };
-    window.toggleMoveSection = function (sec) { moveState.sections[sec] = !moveState.sections[sec]; renderMoveDayModal(); };
-    window.setMoveConflict = function (c) { moveState.conflict = c; renderMoveDayModal(); };
-
-    function hasTargetConflict() {
-      const target = daysMap[moveState.targetDate];
-      if (!target) return false;
-      const s = moveState.sections;
-      if (s.timetable && Object.values(target.timetable || {}).some(v => v && (v.text || v.text30))) return true;
-      if (s.todos && (target.todos || []).length > 0) return true;
-      if (s.note && target.memo && target.memo.trim()) return true;
-      if (s.study && (target.studySeconds || 0) > 0) return true;
-      return false;
+    function goToday() {
+      currentDate = getTodayKey();
+      editingTodoId = null;
+      renderAll();
     }
 
-    function renderMoveDayModal() {
-      const src = countDayContents(currentDate);
-      document.getElementById('move-source-label').textContent = `From: ${formatDisplayDate(currentDate)}`;
-      document.getElementById('move-source-summary').textContent = src.total === 0
-        ? 'No items scheduled on this date.'
-        : `${src.slots} timetable slot${src.slots === 1 ? '' : 's'} · ${src.todos} To do item${src.todos === 1 ? '' : 's'}${src.note ? ' · Note' : ''}${src.study > 0 ? ' · Study Time' : ''}`;
-
-      const activeBtn = 'background-color: var(--bar-primary); color: var(--bar-text); border-color: var(--bar-primary);';
-      const inactiveBtn = 'background-color: var(--bg-paper); color: var(--text-muted); border-color: var(--border-soft);';
-      document.getElementById('preset-tomorrow').style.cssText = moveState.preset === 'tomorrow' ? activeBtn : inactiveBtn;
-      document.getElementById('preset-yesterday').style.cssText = moveState.preset === 'yesterday' ? activeBtn : inactiveBtn;
-
-      ['move', 'copy', 'swap'].forEach(m => {
-        document.getElementById(`mode-${m}`).style.cssText = moveState.mode === m
-          ? 'background-color: var(--bar-primary); color: var(--bar-text);'
-          : 'background-color: transparent; color: var(--text-muted);';
-      });
-
-      document.getElementById('move-sections-wrap').classList.toggle('hidden', moveState.mode === 'swap');
-      ['timetable', 'todos', 'note', 'study'].forEach(sec => {
-        document.getElementById(`sec-${sec}`).style.cssText = moveState.sections[sec] ? activeBtn : inactiveBtn;
-      });
-
-      const showConflict = moveState.mode !== 'swap' && hasTargetConflict();
-      document.getElementById('move-conflict-box').classList.toggle('hidden', !showConflict);
-      if (showConflict) {
-        document.getElementById('conflict-merge').style.cssText = moveState.conflict === 'merge' ? activeBtn : inactiveBtn;
-        document.getElementById('conflict-replace').style.cssText = moveState.conflict === 'replace' ? activeBtn : inactiveBtn;
-      }
-
-      const confirmBtn = document.getElementById('move-confirm-btn');
-      const sameDay = moveState.targetDate === currentDate;
-      const anySection = Object.values(moveState.sections).some(Boolean);
-      confirmBtn.disabled = sameDay || (moveState.mode !== 'swap' && (src.total === 0 || !anySection));
-      confirmBtn.textContent = 'Apply';
+    // =========================================================
+    // D-DAY & STICKER
+    // =========================================================
+    function calcDdayText(targetKey, baseKey = currentDate) {
+      const t = parseDateKey(targetKey);
+      const b = parseDateKey(baseKey);
+      const diff = Math.round((t - b) / (1000 * 60 * 60 * 24));
+      if (diff > 0) return `D-${diff}`;
+      if (diff === 0) return 'D-Day';
+      return `D+${Math.abs(diff)}`;
     }
 
-    window.executeMoveDay = function () {
-      const srcDate = currentDate;
-      const dstDate = moveState.targetDate;
-      if (srcDate === dstDate) return;
+    function getActiveDday() {
+      const list = ensurePinnedDday(store.meta.ddays);
+      return list.find(d => d.id === store.meta.activeDdayId) || list[0];
+    }
 
-      undoSnapshot = {
-        srcDate,
-        dstDate,
-        prevSrc: cloneObj(getDay(srcDate)),
-        prevDst: cloneObj(getDay(dstDate)),
-        prevCurrent: currentDate
-      };
+    function renderDdayUI() {
+      const active = getActiveDday();
+      const labelEl = document.getElementById('home-dday-label');
+      const numEl = document.getElementById('home-dday-number');
+      if (labelEl) labelEl.textContent = `${active.pinned ? '📌 ' : '🎯 '}${active.title}`;
+      if (numEl) numEl.textContent = calcDdayText(active.date, currentDate);
+    }
 
-      const src = cloneObj(getDay(srcDate));
-      const dst = cloneObj(getDay(dstDate));
-      const sec = moveState.sections;
-
-      if (moveState.mode === 'swap') {
-        daysMap[srcDate] = dst;
-        daysMap[dstDate] = src;
-      } else {
-        const isMerge = moveState.conflict === 'merge';
-        if (sec.timetable) {
-          if (!isMerge) dst.timetable = cloneObj(src.timetable || {});
-          else {
-            const merged = cloneObj(dst.timetable || {});
-            Object.entries(src.timetable || {}).forEach(([k, v]) => {
-              if (!merged[k] || (!merged[k].text && !merged[k].text30)) merged[k] = cloneObj(v);
-            });
-            dst.timetable = merged;
-          }
-          if (moveState.mode === 'move') src.timetable = {};
-        }
-        if (sec.todos) {
-          const incoming = (src.todos || []).map(t => ({ ...cloneObj(t), id: Date.now() + Math.floor(Math.random() * 10000) }));
-          dst.todos = isMerge ? [...(dst.todos || []), ...incoming] : incoming;
-          if (moveState.mode === 'move') src.todos = [];
-        }
-        if (sec.note) {
-          if (!isMerge) {
-            dst.memo = src.memo || '';
-            dst.sticker = src.sticker || '🍭';
-          } else {
-            if (src.memo && src.memo.trim()) dst.memo = dst.memo && dst.memo.trim() ? `${dst.memo}\n${src.memo}` : src.memo;
-            if (src.sticker && src.sticker !== '🍭') dst.sticker = src.sticker;
-          }
-          if (moveState.mode === 'move') { src.memo = ''; src.sticker = '🍭'; }
-        }
-        if (sec.study) {
-          dst.studySeconds = isMerge ? (dst.studySeconds || 0) + (src.studySeconds || 0) : (src.studySeconds || 0);
-          if (moveState.mode === 'move') src.studySeconds = 0;
-        }
-        daysMap[srcDate] = src;
-        daysMap[dstDate] = dst;
-      }
-
-      persistDay(srcDate, true);
-      persistDay(dstDate, true);
-      currentDate = dstDate;
-      closeModal('move-day-modal');
-      renderAll();
-
-      const actionWord = moveState.mode === 'swap' ? 'Swapped with' : moveState.mode === 'copy' ? 'Copied to' : 'Moved to';
-      showToast(`${actionWord} ${formatDisplayDate(dstDate)}`, '📅', true);
-    };
-
-    window.performUndo = function () {
-      if (!undoSnapshot) return;
-      const { srcDate, dstDate, prevSrc, prevDst, prevCurrent } = undoSnapshot;
-      daysMap[srcDate] = prevSrc;
-      daysMap[dstDate] = prevDst;
-      currentDate = prevCurrent;
-      persistDay(srcDate, true);
-      persistDay(dstDate, true);
-      undoSnapshot = null;
-      clearTimeout(undoTimer);
-      hideToast();
-      renderAll();
-      showToast('Restored previous schedule', '↩️', false);
-    };
-
-    /* ---------------------------------------------------------
-       Stickers & Progress Ring
-       --------------------------------------------------------- */
-    function renderSticker() {
-      const day = getDay(currentDate);
-      document.getElementById('home-sticker-btn').textContent = day.sticker || '🍭';
-      document.getElementById('sticker-picker').innerHTML = STICKERS.map(s => `
+    function renderStickerPicker() {
+      const el = document.getElementById('sticker-picker');
+      if (!el) return;
+      el.innerHTML = STICKERS.map(s => `
         <button type="button" onclick="selectSticker('${s}')"
-                class="w-7 h-7 rounded-lg text-base flex items-center justify-center hover:scale-110 transition ${day.sticker === s ? 'ring-2' : ''}"
-                style="background-color: var(--bg-subtle); --tw-ring-color: var(--bar-primary);">${s}</button>
+                class="w-7 h-7 rounded-lg flex items-center justify-center text-base hover:bg-black/5 transition">
+          ${s}
+        </button>
       `).join('');
     }
-    window.toggleStickerPicker = function () {
-      document.getElementById('sticker-picker').classList.toggle('hidden');
-    };
-    window.selectSticker = function (s) {
-      getDay(currentDate).sticker = s;
-      persistDay(currentDate, true);
-      renderSticker();
-      document.getElementById('sticker-picker').classList.add('hidden');
-    };
 
-    function formatStudyTime(totalSec) {
-      const mins = Math.floor((totalSec || 0) / 60);
-      return `${String(Math.floor(mins / 60)).padStart(2, '0')}h ${String(mins % 60).padStart(2, '0')}m`;
+    function toggleStickerPicker() {
+      const el = document.getElementById('sticker-picker');
+      if (el) el.classList.toggle('hidden');
     }
 
-    function updateProgressRing() {
+    function selectSticker(emoji) {
       const day = getDay(currentDate);
-      const todos = day.todos || [];
-      const done = todos.filter(t => t.done).length;
-      const pct = todos.length ? Math.round((done / todos.length) * 100) : 0;
-      document.getElementById('home-progress-ring').style.strokeDashoffset = (2 * Math.PI * 32) * (1 - pct / 100);
-      document.getElementById('home-progress-percent').textContent = `${pct}%`;
-      document.getElementById('home-study-time').textContent = formatStudyTime(day.studySeconds || 0);
-      const badge = document.getElementById('todo-done-badge');
-      if (badge) badge.textContent = `${done} / ${todos.length} done`;
+      day.sticker = emoji;
+      document.getElementById('sticker-picker')?.classList.add('hidden');
+      scheduleDaySave(currentDate, true);
+      renderHome();
     }
 
-    /* ---------------------------------------------------------
-       TAB 1: HOME
-       --------------------------------------------------------- */
-    function getFeaturedDday() {
-      if (settingsData.featuredDdayId && settingsData.featuredDdayId !== PINNED_LEET.id) {
-        const found = (settingsData.secondaryDdays || []).find(d => d.id === settingsData.featuredDdayId);
-        if (found) return found;
-      }
-      return PINNED_LEET;
-    }
-
+    // =========================================================
+    // TAB 1: HOME (AT-A-GLANCE)
+    // =========================================================
     function renderHome() {
       const day = getDay(currentDate);
-      const featured = getFeaturedDday();
-      document.getElementById('home-dday-label').textContent = `${featured.pinned ? '📌 ' : ''}${featured.title}`;
-      document.getElementById('home-dday-number').textContent = calcDday(featured.date, currentDate);
+      renderDdayUI();
 
-      document.getElementById('home-timetable-list').innerHTML = HOURS.map(h => {
-        const key = `${String(h).padStart(2, '0')}:00`;
-        const entry = (day.timetable && day.timetable[key]) || { text: '', text30: '', color: 'none' };
-        const c = COLORS.find(x => x.id === entry.color) || COLORS[0];
-        const has30 = Boolean(entry.text30 && entry.text30.trim());
-        return `
-          <div onclick="switchTab('timetable')"
-               class="flex items-center border-b px-1 py-1 sm:py-1.5 cursor-pointer hover:opacity-80 ${c.hl}"
-               style="border-color: var(--border-line);">
-            <span class="w-9 sm:w-12 shrink-0 font-display text-[10px] sm:text-xs font-bold text-right pr-1.5 border-r"
-                  style="border-color: var(--border-line); color: var(--text-muted);">${key}</span>
-            <span class="flex-1 pl-1.5 text-[10px] sm:text-xs truncate">
-              ${entry.text ? escapeHtml(entry.text) : '&nbsp;'}${has30 ? ` <span class="opacity-60 text-[9px]">:30</span>` : ''}
-            </span>
-          </div>
-        `;
-      }).join('');
+      // Progress Ring
+      const total = day.todos.length;
+      const done = day.todos.filter(t => t.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const ring = document.getElementById('home-progress-ring');
+      const pctEl = document.getElementById('home-progress-percent');
+      const circumference = 201.06;
+      if (ring) ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+      if (pctEl) pctEl.textContent = `${pct}%`;
 
-      const list = document.getElementById('home-todo-list');
-      const todos = day.todos || [];
-      if (!todos.length) {
-        list.innerHTML = `
-          <div onclick="switchTab('todo')" class="flex-1 flex flex-col items-center justify-center py-8 text-center cursor-pointer">
-            <span class="text-xl mb-1 opacity-70">📝</span>
-            <span class="text-[10px] sm:text-xs font-semibold" style="color: var(--text-muted);">Tap to add To do</span>
-          </div>
-        `;
-      } else {
-        list.innerHTML = todos.map((t, idx) => {
-          const c = COLORS.find(x => x.id === t.color) || COLORS[1];
-          const isEditing = editingTodoId === t.id && editingTodoContext === 'home';
+      // Sticker & Study Time
+      const stickerBtn = document.getElementById('home-sticker-btn');
+      if (stickerBtn) stickerBtn.textContent = day.sticker || '🍑';
+      const studyEl = document.getElementById('home-study-time');
+      if (studyEl) studyEl.textContent = formatStudyHm(day.studySeconds);
+
+      // Compact Timetable (Left Column)
+      const ttEl = document.getElementById('home-timetable-list');
+      if (ttEl) {
+        ttEl.innerHTML = HOURS.map(h => {
+          const k00 = `${String(h).padStart(2, '0')}:00`;
+          const k30 = `${String(h).padStart(2, '0')}:30`;
+          const s00 = day.timetable[k00] || { text: '', color: 'none' };
+          const s30 = day.timetable[k30] || { text: '', color: 'none' };
+          const combinedText = [s00.text, s30.text].filter(Boolean).join(' / ');
+          const hl = (s00.color && s00.color !== 'none') ? s00.color : (s30.color || 'none');
+
           return `
-            <div data-todo-idx="${idx}" class="home-todo-row flex items-center gap-1 py-1.5 px-0.5">
-              <button type="button" onpointerdown="startDragTodo(event, ${idx}, 'home')"
-                      class="drag-handle w-3.5 h-6 flex items-center justify-center text-[10px] opacity-35 hover:opacity-90 shrink-0"
-                      title="Drag to reorder">⋮⋮</button>
-              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id}, this.checked)" class="paper-checkbox paper-checkbox-sm" />
-              <span class="w-2 h-2 rounded-full shrink-0 ${c.dot}"></span>
-              ${isEditing ? `
-                <input type="text" id="inline-edit-${t.id}" value="${escapeAttr(t.text)}"
-                       onkeydown="handleInlineEditKey(event, ${t.id})"
-                       onblur="commitInlineEdit(${t.id}, this.value)"
-                       class="flex-1 min-w-0 px-1.5 py-0.5 rounded-lg border bg-white focus:outline-none text-xs"
-                       style="border-color: var(--bar-primary);" />
-              ` : `
-                <span onclick="startInlineEdit(${t.id}, 'home')"
-                      class="flex-1 min-w-0 text-[11px] sm:text-xs truncate cursor-text ${t.done ? 'line-through opacity-50' : ''}">
-                  ${t.priority ? '⭐ ' : ''}${escapeHtml(t.text)}
-                </span>
-              `}
+            <div onclick="openTimetableAt('${k00}')"
+                 class="flex items-center border-b cursor-pointer transition hover:brightness-95 hl-${hl}"
+                 style="border-color: var(--border-line); min-height: 25px;">
+              <span class="w-10 sm:w-12 text-[10px] sm:text-[11px] font-bold text-center py-1 border-r shrink-0"
+                    style="color: var(--text-muted); border-color: var(--border-line);">${k00}</span>
+              <span class="flex-1 px-1.5 sm:px-2 py-0.5 text-[10.5px] sm:text-xs truncate font-semibold"
+                    style="color: var(--text-main);">${escapeHtml(combinedText)}</span>
             </div>
           `;
         }).join('');
       }
-      document.getElementById('home-memo-preview').textContent = day.memo ? day.memo.split('\n')[0] : 'Write a daily note...';
+
+      // Compact To do List (Right Column, Checkable + Inline Click-to-Edit)
+      const todoEl = document.getElementById('home-todo-list');
+      if (todoEl) {
+        if (day.todos.length === 0) {
+          todoEl.innerHTML = `
+            <div onclick="switchTab('todo')" class="py-8 text-center text-[11px] cursor-pointer" style="color: var(--text-muted);">
+              Tap Edit to add tasks
+            </div>
+          `;
+        } else {
+          todoEl.innerHTML = day.todos.map(t => {
+            const isEditing = editingTodoId === `home_${t.id}`;
+            return `
+              <div class="flex items-center gap-1.5 py-1.5 px-1" style="border-color: var(--border-line);">
+                <input type="checkbox" class="paper-checkbox paper-checkbox-sm" ${t.done ? 'checked' : ''}
+                       onchange="toggleTodoDone('${t.id}')" />
+                <span class="w-2 h-2 rounded-full dot-${t.color} shrink-0"></span>
+                ${isEditing ? `
+                  <input type="text" id="inline-edit-home-${t.id}" value="${escapeHtml(t.text)}"
+                         onkeydown="handleInlineEditKey(event, '${t.id}')"
+                         onblur="commitInlineEdit('${t.id}', this.value)"
+                         class="flex-1 min-w-0 px-1.5 py-0.5 rounded border text-xs focus:outline-none"
+                         style="background-color: var(--bg-subtle); border-color: var(--bar-primary); color: var(--text-main);" />
+                ` : `
+                  <span onclick="startInlineEdit('${t.id}', 'home')"
+                        class="flex-1 min-w-0 text-[11px] sm:text-xs font-semibold truncate cursor-text ${t.done ? 'line-through opacity-50' : ''}">
+                    ${t.priority ? '⭐ ' : ''}${escapeHtml(t.text)}
+                  </span>
+                `}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Memo preview
+      const memoPrev = document.getElementById('home-memo-preview');
+      if (memoPrev) {
+        memoPrev.textContent = day.memo && day.memo.trim() ? day.memo.trim() : 'Write a daily note...';
+      }
     }
 
-    /* ---------------------------------------------------------
-       TAB 2: TIMETABLE
-       --------------------------------------------------------- */
-    function renderHighlighterPalette() {
-      document.getElementById('hl-palette').innerHTML = COLORS.map(c => `
-        <button type="button" onclick="selectHlColor('${c.id}')"
-                class="w-6 h-6 rounded-full transition-transform hover:scale-110 ${c.dot}"
-                style="${activeHlColor === c.id ? 'box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 4px var(--text-main);' : ''}"
-                title="${c.label}"></button>
-      `).join('');
+    function openTimetableAt(slotKey) {
+      switchTab('timetable');
+      setTimeout(() => {
+        const input = document.getElementById(`tt-input-${slotKey.replace(':', '')}`);
+        if (input) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          input.focus();
+        }
+      }, 60);
     }
-    window.selectHlColor = function (id) { activeHlColor = id; renderHighlighterPalette(); };
-    window.togglePaintMode = function () {
+
+    // =========================================================
+    // TAB 2: TIMETABLE
+    // =========================================================
+    function renderHlPalette() {
+      const el = document.getElementById('hl-palette');
+      if (!el) return;
+      el.innerHTML = `<span class="text-[11px] font-bold mr-0.5" style="color: var(--text-muted);">Highlight:</span>` +
+        HL_COLORS.map(c => {
+          const active = selectedHlColor === c;
+          return `
+            <button type="button" onclick="selectHlColor('${c}')"
+                    class="w-6 h-6 rounded-full dot-${c} transition-transform hover:scale-110"
+                    style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: 1.5px;"
+                    title="${c === 'none' ? 'Clear' : c}"></button>
+          `;
+        }).join('');
+    }
+
+    function selectHlColor(color) {
+      selectedHlColor = color;
+      renderHlPalette();
+    }
+
+    function toggleHalfHourMode() {
+      halfHourMode = !halfHourMode;
+      const btn = document.getElementById('btn-half-hour');
+      if (btn) btn.textContent = `30m Split: ${halfHourMode ? 'ON' : 'OFF'}`;
+      renderTimetable();
+    }
+
+    function togglePaintMode() {
       paintMode = !paintMode;
       const btn = document.getElementById('btn-paint-mode');
-      btn.textContent = `Paint: ${paintMode ? 'ON' : 'OFF'}`;
-      btn.style.backgroundColor = paintMode ? 'var(--bar-primary)' : 'var(--bg-paper)';
-      btn.style.color = paintMode ? 'var(--bar-text)' : 'var(--text-muted)';
-    };
-    window.toggleHalfHourMode = function () {
-      halfHourMode = !halfHourMode;
-      document.getElementById('btn-half-hour').textContent = `30m Split: ${halfHourMode ? 'ON' : 'OFF'}`;
+      if (btn) {
+        btn.textContent = `Paint: ${paintMode ? 'ON' : 'OFF'}`;
+        btn.style.backgroundColor = paintMode ? 'var(--bar-primary)' : 'var(--bg-paper)';
+        btn.style.color = paintMode ? 'var(--bar-text)' : 'var(--text-muted)';
+      }
       renderTimetable();
-    };
+    }
+
+    function getActiveSlotKeys() {
+      const keys = [];
+      for (const h of HOURS) {
+        const hh = String(h).padStart(2, '0');
+        keys.push(`${hh}:00`);
+        if (halfHourMode && h < 24) keys.push(`${hh}:30`);
+      }
+      return keys;
+    }
+
+    function computePlannedHours(day) {
+      let mins = 0;
+      for (const h of HOURS) {
+        const hh = String(h).padStart(2, '0');
+        const s00 = day.timetable[`${hh}:00`];
+        const s30 = day.timetable[`${hh}:30`];
+        const has00 = s00 && ((s00.text && s00.text.trim()) || (s00.color && s00.color !== 'none'));
+        const has30 = s30 && ((s30.text && s30.text.trim()) || (s30.color && s30.color !== 'none'));
+        if (has00 && has30) mins += 60;
+        else if (has00) mins += halfHourMode ? 30 : 60;
+        else if (has30) mins += 30;
+      }
+      const hPart = Math.floor(mins / 60);
+      const mPart = mins % 60;
+      return mPart > 0 ? `${hPart}h ${mPart}m planned` : `${hPart}h planned`;
+    }
 
     function renderTimetable() {
       const day = getDay(currentDate);
-      renderHighlighterPalette();
-      let plannedHalfHours = 0;
-      Object.values(day.timetable || {}).forEach(v => {
-        if (!v) return;
-        if (v.text && v.text.trim()) plannedHalfHours += (halfHourMode ? 1 : 2);
-        if (halfHourMode && v.text30 && v.text30.trim()) plannedHalfHours += 1;
-      });
-      const hrs = plannedHalfHours / 2;
-      document.getElementById('timetable-hours-chip').textContent = `${hrs % 1 === 0 ? hrs : hrs.toFixed(1)}h planned`;
+      const chip = document.getElementById('timetable-hours-chip');
+      if (chip) chip.textContent = computePlannedHours(day);
 
-      document.getElementById('timetable-list').innerHTML = HOURS.map(h => {
-        const key = `${String(h).padStart(2, '0')}:00`;
-        const entry = (day.timetable && day.timetable[key]) || { text: '', text30: '', color: 'none' };
-        const c = COLORS.find(x => x.id === entry.color) || COLORS[0];
+      const list = document.getElementById('timetable-list');
+      if (!list) return;
+      const keys = getActiveSlotKeys();
+
+      list.innerHTML = keys.map(k => {
+        const slot = day.timetable[k] || { text: '', color: 'none' };
+        const isHalf = k.endsWith(':30');
+        const safeId = `tt-input-${k.replace(':', '')}`;
+
         return `
-          <div onclick="handleSlotTap('${key}')"
-               class="flex items-stretch border-b transition-colors ${c.hl} ${paintMode ? 'cursor-pointer' : ''}"
-               style="border-color: var(--border-line);">
-            <div class="w-14 sm:w-16 shrink-0 py-2.5 pr-2 text-right font-display text-xs sm:text-sm font-bold border-r flex items-center justify-end select-none"
-                 style="border-color: var(--border-line); color: var(--text-muted);">${key}</div>
-            <div class="flex-1 min-w-0 flex flex-col justify-center px-2.5 py-1">
-              <input type="text" value="${escapeAttr(entry.text || '')}" ${paintMode ? 'readonly' : ''}
-                     oninput="updateSlotText('${key}', 'text', this.value)"
-                     placeholder="Add plan..." class="w-full bg-transparent focus:outline-none py-0.5"
-                     style="color: var(--text-main);" />
-              ${halfHourMode ? `
-                <div class="flex items-center gap-1.5 mt-0.5 pt-0.5 border-t border-dashed" style="border-color: var(--border-line);">
-                  <span class="text-[10px] font-display shrink-0" style="color: var(--text-muted);">:30</span>
-                  <input type="text" value="${escapeAttr(entry.text30 || '')}" ${paintMode ? 'readonly' : ''}
-                         oninput="updateSlotText('${key}', 'text30', this.value)"
-                         placeholder="30m plan..." class="w-full bg-transparent focus:outline-none text-xs"
-                         style="color: var(--text-main);" />
-                </div>
-              ` : ''}
+          <div class="flex items-center border-b transition hl-${slot.color || 'none'}"
+               style="border-color: var(--border-line);"
+               onclick="${paintMode ? `paintSlot('${k}')` : ''}">
+            <div class="w-14 sm:w-16 text-center py-2.5 text-xs font-bold border-r shrink-0 select-none"
+                 style="color: ${isHalf ? 'var(--text-muted)' : 'var(--text-main)'}; border-color: var(--border-line); opacity: ${isHalf ? '0.7' : '1'};">
+              ${k}
             </div>
-            <div class="flex items-center gap-1 pr-2 shrink-0">
-              <button type="button" onclick="event.stopPropagation(); clearSlot('${key}')"
-                      class="w-7 h-7 rounded-full flex items-center justify-center text-xs opacity-40 hover:opacity-100 hover:bg-black/5 transition ${entry.text || entry.text30 ? '' : 'invisible'}"
-                      title="Clear">×</button>
-            </div>
+            <input type="text" id="${safeId}" value="${escapeHtml(slot.text || '')}"
+                   placeholder="${paintMode ? 'Tap to highlight' : ''}"
+                   ${paintMode ? 'readonly' : ''}
+                   oninput="updateSlotText('${k}', this.value)"
+                   onblur="flushDayNow(currentDate)"
+                   class="flex-1 bg-transparent px-3 py-2 focus:outline-none min-w-0 font-semibold ${paintMode ? 'cursor-pointer' : ''}"
+                   style="color: var(--text-main);" />
+            <button type="button" onclick="event.stopPropagation(); paintSlot('${k}')"
+                    class="w-6 h-6 mr-2 rounded-full dot-${slot.color || 'none'} shrink-0 transition-transform hover:scale-110"
+                    title="Apply selected highlight"></button>
           </div>
         `;
       }).join('');
     }
 
-    window.handleSlotTap = function (key) {
-      if (!paintMode) return;
+    function updateSlotText(slotKey, val) {
       const day = getDay(currentDate);
-      if (!day.timetable) day.timetable = {};
-      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none' };
-      day.timetable[key].color = activeHlColor;
-      renderTimetable();
-      renderHome();
-      persistDay(currentDate, true);
-    };
-    window.updateSlotText = function (key, field, value) {
-      const day = getDay(currentDate);
-      if (!day.timetable) day.timetable = {};
-      if (!day.timetable[key]) day.timetable[key] = { text: '', text30: '', color: 'none' };
-      day.timetable[key][field] = value;
-      renderHome();
-      persistDay(currentDate, false);
-    };
-    window.clearSlot = function (key) {
-      const day = getDay(currentDate);
-      if (day.timetable && day.timetable[key]) {
-        day.timetable[key] = { text: '', text30: '', color: 'none' };
-        renderTimetable();
-        renderHome();
-        persistDay(currentDate, true);
+      if (!day.timetable[slotKey]) day.timetable[slotKey] = { text: '', color: 'none' };
+      day.timetable[slotKey].text = val;
+      if (!val.trim() && day.timetable[slotKey].color === 'none') {
+        delete day.timetable[slotKey];
       }
-    };
-
-    /* ---------------------------------------------------------
-       TAB 3: TO DO
-       --------------------------------------------------------- */
-    function renderNewTodoColors() {
-      document.getElementById('new-todo-colors').innerHTML = COLORS.filter(c => c.id !== 'none').map(c => `
-        <button type="button" onclick="selectNewTodoColor('${c.id}')"
-                class="w-5 h-5 rounded-full transition-transform hover:scale-110 ${c.dot}"
-                style="${newTodoColor === c.id ? 'box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 3.5px var(--text-main);' : ''}"
-                aria-label="${c.label}"></button>
-      `).join('');
+      const chip = document.getElementById('timetable-hours-chip');
+      if (chip) chip.textContent = computePlannedHours(day);
+      scheduleDaySave(currentDate, false);
     }
-    window.selectNewTodoColor = function (id) { newTodoColor = id; renderNewTodoColors(); };
-    window.toggleNewTodoPriority = function () {
+
+    function paintSlot(slotKey) {
+      const day = getDay(currentDate);
+      if (!day.timetable[slotKey]) day.timetable[slotKey] = { text: '', color: 'none' };
+      day.timetable[slotKey].color = day.timetable[slotKey].color === selectedHlColor ? 'none' : selectedHlColor;
+      if (!day.timetable[slotKey].text.trim() && day.timetable[slotKey].color === 'none') {
+        delete day.timetable[slotKey];
+      }
+      scheduleDaySave(currentDate, true);
+      renderTimetable();
+    }
+
+    // =========================================================
+    // TAB 3: TO DO (INLINE EDIT + DRAG & DROP + ▲▼ REORDER)
+    // =========================================================
+    function renderNewTodoColors() {
+      const el = document.getElementById('new-todo-colors');
+      if (!el) return;
+      el.innerHTML = TODO_COLORS.map(c => {
+        const active = newTodoColor === c;
+        return `
+          <button type="button" onclick="selectNewTodoColor('${c}')"
+                  class="w-5 h-5 rounded-full dot-${c} transition-transform hover:scale-110"
+                  style="outline: ${active ? '2px solid var(--text-main)' : 'none'}; outline-offset: 1.5px;"></button>
+        `;
+      }).join('');
+    }
+
+    function selectNewTodoColor(color) {
+      newTodoColor = color;
+      renderNewTodoColors();
+    }
+
+    function toggleNewTodoPriority() {
       newTodoPriority = !newTodoPriority;
       const btn = document.getElementById('todo-priority-btn');
-      btn.style.opacity = newTodoPriority ? '1' : '0.4';
-      btn.style.transform = newTodoPriority ? 'scale(1.15)' : 'scale(1)';
-    };
-    window.addTodo = function (e) {
+      if (btn) btn.style.opacity = newTodoPriority ? '1' : '0.4';
+    }
+
+    function addTodo(e) {
       e.preventDefault();
       const input = document.getElementById('todo-input');
-      const text = input.value.trim();
+      const text = (input?.value || '').trim();
       if (!text) return;
+
       const day = getDay(currentDate);
-      if (!day.todos) day.todos = [];
-      day.todos.push({ id: Date.now() + Math.floor(Math.random() * 1000), text, color: newTodoColor, priority: newTodoPriority, done: false });
+      day.todos.push({
+        id: generateId(),
+        text,
+        done: false,
+        color: newTodoColor,
+        priority: newTodoPriority
+      });
+
       input.value = '';
       newTodoPriority = false;
-      document.getElementById('todo-priority-btn').style.opacity = '0.4';
-      document.getElementById('todo-priority-btn').style.transform = 'scale(1)';
-      renderAll();
-      persistDay(currentDate, true);
-    };
+      const pBtn = document.getElementById('todo-priority-btn');
+      if (pBtn) pBtn.style.opacity = '0.4';
 
-    function renderTodos() {
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+    }
+
+    function toggleTodoDone(id) {
       const day = getDay(currentDate);
-      const list = document.getElementById('todo-list');
-      const todos = day.todos || [];
-      if (!todos.length) {
-        list.innerHTML = `
-          <div class="flex flex-col items-center justify-center py-10 text-center">
-            <div class="text-3xl mb-2 opacity-75">📝</div>
-            <p class="text-xs font-semibold" style="color: var(--text-muted);">No tasks yet. Add your first To do!</p>
+      const item = day.todos.find(t => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+    }
+
+    function toggleTodoPriority(id) {
+      const day = getDay(currentDate);
+      const item = day.todos.find(t => t.id === id);
+      if (!item) return;
+      item.priority = !item.priority;
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+    }
+
+    function deleteTodo(id) {
+      const day = getDay(currentDate);
+      day.todos = day.todos.filter(t => t.id !== id);
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+    }
+
+    function moveTodoOrder(index, dir) {
+      const day = getDay(currentDate);
+      const target = index + dir;
+      if (target < 0 || target >= day.todos.length) return;
+      const [moved] = day.todos.splice(index, 1);
+      day.todos.splice(target, 0, moved);
+      scheduleDaySave(currentDate, true);
+      renderTodoTab();
+      renderHome();
+    }
+
+    function startInlineEdit(id, context = 'todo') {
+      editingTodoId = `${context}_${id}`;
+      if (context === 'home') renderHome();
+      else renderTodoTab();
+      setTimeout(() => {
+        const input = document.getElementById(`inline-edit-${context}-${id}`);
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }, 20);
+    }
+
+    function handleInlineEditKey(e, id) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitInlineEdit(id, e.target.value);
+      } else if (e.key === 'Escape') {
+        editingTodoId = null;
+        renderTodoTab();
+        renderHome();
+      }
+    }
+
+    function commitInlineEdit(id, newVal) {
+      if (!editingTodoId) return;
+      editingTodoId = null;
+      const trimmed = (newVal || '').trim();
+      const day = getDay(currentDate);
+      const item = day.todos.find(t => t.id === id);
+      if (item && trimmed && item.text !== trimmed) {
+        item.text = trimmed;
+        scheduleDaySave(currentDate, true);
+      }
+      renderTodoTab();
+      renderHome();
+    }
+
+    function saveDailyMemo(val) {
+      const day = getDay(currentDate);
+      day.memo = val;
+      scheduleDaySave(currentDate, false);
+    }
+
+    function renderTodoTab() {
+      const day = getDay(currentDate);
+      const total = day.todos.length;
+      const done = day.todos.filter(t => t.done).length;
+      const badge = document.getElementById('todo-done-badge');
+      if (badge) badge.textContent = `${done} / ${total} done`;
+
+      const memoEl = document.getElementById('daily-memo');
+      if (memoEl && document.activeElement !== memoEl) {
+        memoEl.value = day.memo || '';
+      }
+
+      const listEl = document.getElementById('todo-list');
+      if (!listEl) return;
+
+      if (day.todos.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-12 text-center text-sm font-semibold" style="color: var(--text-muted);">
+            📝 No tasks yet. Add your first study goal above!
           </div>
         `;
         return;
       }
-      list.innerHTML = todos.map((t, idx) => {
-        const c = COLORS.find(x => x.id === t.color) || COLORS[1];
-        const isEditing = editingTodoId === t.id && editingTodoContext === 'todo';
+
+      listEl.innerHTML = day.todos.map((t, idx) => {
+        const isEditing = editingTodoId === `todo_${t.id}`;
         return `
-          <div data-todo-idx="${idx}"
-               class="todo-row flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-2xl border transition"
+          <div class="todo-row flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 rounded-2xl border transition"
+               data-todo-idx="${idx}"
                style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <button type="button" onpointerdown="startDragTodo(event, ${idx}, 'todo')"
-                    class="drag-handle w-6 h-8 flex items-center justify-center text-sm opacity-45 hover:opacity-100 shrink-0"
-                    title="Drag to reorder">⋮⋮</button>
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id}, this.checked)" class="paper-checkbox" />
-            <button type="button" onclick="cycleTodoColor(${t.id})"
-                    class="w-3.5 h-3.5 rounded-full shrink-0 transition hover:scale-125 ${c.dot}"
-                    title="Change color"></button>
+            <span class="drag-handle px-1 py-1 text-xs font-bold opacity-50 hover:opacity-100 shrink-0"
+                  onpointerdown="startTodoDrag(event, ${idx})"
+                  title="Drag to reorder">⋮⋮</span>
+
+            <input type="checkbox" class="paper-checkbox" ${t.done ? 'checked' : ''}
+                   onchange="toggleTodoDone('${t.id}')" />
+
+            <span class="w-2.5 h-2.5 rounded-full dot-${t.color} shrink-0"></span>
+
             ${isEditing ? `
-              <input type="text" id="inline-edit-${t.id}" value="${escapeAttr(t.text)}"
-                     onkeydown="handleInlineEditKey(event, ${t.id})"
-                     onblur="commitInlineEdit(${t.id}, this.value)"
-                     class="flex-1 min-w-0 px-2.5 py-1 rounded-xl border bg-white focus:outline-none"
-                     style="border-color: var(--bar-primary); color: var(--text-main);" />
+              <input type="text" id="inline-edit-todo-${t.id}" value="${escapeHtml(t.text)}"
+                     onkeydown="handleInlineEditKey(event, '${t.id}')"
+                     onblur="commitInlineEdit('${t.id}', this.value)"
+                     class="flex-1 min-w-0 px-2 py-1 rounded-xl border focus:outline-none"
+                     style="background-color: var(--bg-paper); border-color: var(--bar-primary); color: var(--text-main);" />
             ` : `
-              <span onclick="startInlineEdit(${t.id}, 'todo')"
-                    class="flex-1 min-w-0 text-sm break-words cursor-text py-0.5 ${t.done ? 'line-through opacity-50' : ''}"
-                    title="Tap to edit">${escapeHtml(t.text)}</span>
+              <span onclick="startInlineEdit('${t.id}', 'todo')"
+                    class="flex-1 min-w-0 text-sm font-semibold cursor-text break-words ${t.done ? 'line-through opacity-50' : ''}"
+                    title="Tap to edit">
+                ${escapeHtml(t.text)}
+              </span>
             `}
+
             <div class="flex items-center gap-0.5 shrink-0">
-              <button type="button" onclick="toggleTodoPriority(${t.id})"
-                      class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${t.priority ? 'opacity-100' : 'opacity-30 hover:opacity-75'}"
-                      title="Priority">⭐</button>
-              <button type="button" onclick="moveTodoByButton(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
-                      class="w-6 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold hover:bg-black/5 disabled:opacity-20"
+              <button type="button" onclick="moveTodoOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+                      class="w-6 h-6 rounded-lg text-[10px] font-bold hover:bg-black/5 disabled:opacity-25 transition"
                       title="Move Up">▲</button>
-              <button type="button" onclick="moveTodoByButton(${idx}, 1)" ${idx === todos.length - 1 ? 'disabled' : ''}
-                      class="w-6 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold hover:bg-black/5 disabled:opacity-20"
+              <button type="button" onclick="moveTodoOrder(${idx}, 1)" ${idx === day.todos.length - 1 ? 'disabled' : ''}
+                      class="w-6 h-6 rounded-lg text-[10px] font-bold hover:bg-black/5 disabled:opacity-25 transition"
                       title="Move Down">▼</button>
-              <button type="button" onclick="openScheduleModal(${t.id})"
-                      class="w-7 h-7 rounded-lg flex items-center justify-center text-xs hover:bg-black/5"
+              <button type="button" onclick="toggleTodoPriority('${t.id}')"
+                      class="w-7 h-7 rounded-lg text-xs hover:bg-black/5 transition ${t.priority ? 'opacity-100' : 'opacity-30'}"
+                      title="Toggle Priority">⭐</button>
+              <button type="button" onclick="openScheduleModal('${t.id}')"
+                      class="w-7 h-7 rounded-lg text-xs hover:bg-black/5 transition"
                       title="Assign to Timetable">🕒</button>
-              <button type="button" onclick="deleteTodo(${t.id})"
-                      class="w-7 h-7 rounded-lg flex items-center justify-center text-sm opacity-45 hover:opacity-100 hover:text-rose-500"
-                      title="Delete">×</button>
+              <button type="button" onclick="deleteTodo('${t.id}')"
+                      class="w-7 h-7 rounded-lg text-xs text-rose-400 hover:bg-rose-50 transition"
+                      title="Delete">✕</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    window.startInlineEdit = function (id, context) {
-      editingTodoId = id;
-      editingTodoContext = context;
-      if (context === 'home') renderHome();
-      else renderTodos();
-      setTimeout(() => {
-        const input = document.getElementById(`inline-edit-${id}`);
-        if (input) {
-          input.focus();
-          const len = input.value.length;
-          input.setSelectionRange(len, len);
-        }
-      }, 10);
-    };
-    window.handleInlineEditKey = function (e, id) {
-      if (e.key === 'Enter') { e.preventDefault(); commitInlineEdit(id, e.target.value); }
-      else if (e.key === 'Escape') { editingTodoId = null; editingTodoContext = null; renderHome(); renderTodos(); }
-    };
-    window.commitInlineEdit = function (id, value) {
-      if (editingTodoId !== id) return;
-      const trimmed = value.trim();
-      const todo = (getDay(currentDate).todos || []).find(t => t.id === id);
-      if (todo && trimmed && todo.text !== trimmed) {
-        todo.text = trimmed;
-        persistDay(currentDate, true);
-      }
-      editingTodoId = null;
-      editingTodoContext = null;
-      renderHome();
-      renderTodos();
-    };
+    // Pointer Events Drag & Drop Reordering (Mouse & Touch)
+    let dragInfo = null;
 
-    window.moveTodoByButton = function (idx, delta) {
-      const arr = getDay(currentDate).todos || [];
-      const target = idx + delta;
-      if (target < 0 || target >= arr.length) return;
-      const [item] = arr.splice(idx, 1);
-      arr.splice(target, 0, item);
-      renderAll();
-      persistDay(currentDate, true);
-    };
-
-    let dragState = null;
-    window.startDragTodo = function (e, startIdx, context) {
+    function startTodoDrag(e, fromIdx) {
       e.preventDefault();
-      const selector = context === 'home' ? '#home-todo-list .home-todo-row' : '#todo-list .todo-row';
-      const row = e.currentTarget.closest(context === 'home' ? '.home-todo-row' : '.todo-row');
-      if (!row) return;
-      row.classList.add('todo-dragging');
-      dragState = { startIdx, currentIdx: startIdx, row, selector };
+      const rows = Array.from(document.querySelectorAll('#todo-list .todo-row'));
+      const sourceRow = rows[fromIdx];
+      if (!sourceRow) return;
+
+      sourceRow.classList.add('todo-dragging');
+      dragInfo = { fromIdx, targetIdx: fromIdx, sourceRow };
 
       const onMove = (ev) => {
-        if (!dragState) return;
-        const rows = Array.from(document.querySelectorAll(dragState.selector));
-        rows.forEach(r => r.classList.remove('todo-drop-target'));
-        let targetIdx = dragState.startIdx;
-        for (let i = 0; i < rows.length; i++) {
-          const rect = rows[i].getBoundingClientRect();
-          if (ev.clientY < rect.top + rect.height / 2) { targetIdx = i; break; }
-          targetIdx = i;
+        if (!dragInfo) return;
+        const y = ev.clientY;
+        const currentRows = Array.from(document.querySelectorAll('#todo-list .todo-row'));
+        currentRows.forEach(r => r.classList.remove('todo-drop-target'));
+
+        let newTarget = dragInfo.fromIdx;
+        for (let i = 0; i < currentRows.length; i++) {
+          const rect = currentRows[i].getBoundingClientRect();
+          if (y >= rect.top && y <= rect.bottom) {
+            newTarget = i;
+            if (i !== dragInfo.fromIdx) currentRows[i].classList.add('todo-drop-target');
+            break;
+          }
         }
-        dragState.currentIdx = targetIdx;
-        if (rows[targetIdx] && targetIdx !== dragState.startIdx) rows[targetIdx].classList.add('todo-drop-target');
+        dragInfo.targetIdx = newTarget;
       };
 
       const onUp = () => {
-        document.removeEventListener('pointermove', onMove);
-        document.removeEventListener('pointerup', onUp);
-        document.removeEventListener('pointercancel', onUp);
-        if (!dragState) return;
-        const { startIdx: from, currentIdx: to, row: r, selector: sel } = dragState;
-        r.classList.remove('todo-dragging');
-        document.querySelectorAll(sel).forEach(el => el.classList.remove('todo-drop-target'));
-        dragState = null;
-        if (from !== to) {
-          const arr = getDay(currentDate).todos || [];
-          const [moved] = arr.splice(from, 1);
-          arr.splice(to, 0, moved);
-          renderAll();
-          persistDay(currentDate, true);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+
+        if (!dragInfo) return;
+        const { fromIdx: f, targetIdx: t, sourceRow: sr } = dragInfo;
+        sr.classList.remove('todo-dragging');
+        document.querySelectorAll('#todo-list .todo-row').forEach(r => r.classList.remove('todo-drop-target'));
+        dragInfo = null;
+
+        if (f !== t) {
+          const day = getDay(currentDate);
+          const [item] = day.todos.splice(f, 1);
+          day.todos.splice(t, 0, item);
+          scheduleDaySave(currentDate, true);
+          renderTodoTab();
+          renderHome();
         }
       };
 
-      document.addEventListener('pointermove', onMove);
-      document.addEventListener('pointerup', onUp);
-      document.addEventListener('pointercancel', onUp);
-    };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
 
-    window.toggleTodo = function (id, checked) {
-      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
-      if (!t) return;
-      t.done = checked;
-      renderAll();
-      persistDay(currentDate, true);
-    };
-    window.cycleTodoColor = function (id) {
-      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
-      if (!t) return;
-      const palette = COLORS.filter(c => c.id !== 'none');
-      t.color = palette[(palette.findIndex(c => c.id === t.color) + 1) % palette.length].id;
-      renderAll();
-      persistDay(currentDate, true);
-    };
-    window.toggleTodoPriority = function (id) {
-      const t = (getDay(currentDate).todos || []).find(x => x.id === id);
-      if (!t) return;
-      t.priority = !t.priority;
-      renderAll();
-      persistDay(currentDate, true);
-    };
-    window.deleteTodo = function (id) {
+    // Rollover unfinished tasks to tomorrow
+    async function moveUnfinishedTodos() {
       const day = getDay(currentDate);
-      day.todos = (day.todos || []).filter(t => t.id !== id);
-      renderAll();
-      persistDay(currentDate, true);
-    };
+      const unfinished = day.todos.filter(t => !t.done);
+      if (unfinished.length === 0) {
+        showToast('No unfinished tasks to roll over', '✅');
+        return;
+      }
 
-    window.moveUnfinishedTodos = function () {
-      const day = getDay(currentDate);
-      const unfinished = (day.todos || []).filter(t => !t.done);
-      if (!unfinished.length) { showToast('All tasks completed!', '✨'); return; }
-      const tomorrow = addDays(currentDate, 1);
-      const dst = getDay(tomorrow);
-      if (!dst.todos) dst.todos = [];
-      let count = 0;
-      unfinished.forEach(item => {
-        if (!dst.todos.some(x => x.text === item.text && !x.done)) {
-          dst.todos.push({ ...cloneObj(item), id: Date.now() + Math.floor(Math.random() * 10000), done: false });
-          count++;
+      const tomorrowKey = shiftDateKey(currentDate, 1);
+      const tomorrowDay = getDay(tomorrowKey);
+
+      undoSnapshot = {
+        returnDate: currentDate,
+        days: {
+          [currentDate]: deepClone(day),
+          [tomorrowKey]: deepClone(tomorrowDay)
         }
-      });
-      day.todos = (day.todos || []).filter(t => t.done);
-      persistDay(currentDate, true);
-      persistDay(tomorrow, true);
-      renderAll();
-      showToast(`Moved ${count} task${count === 1 ? '' : 's'} to tomorrow`, '→');
-    };
+      };
 
-    window.openScheduleModal = function (todoId) {
-      const t = (getDay(currentDate).todos || []).find(x => x.id === todoId);
-      if (!t) return;
-      schedulingTodoId = todoId;
-      document.getElementById('schedule-task-preview').textContent = t.text;
-      document.getElementById('schedule-hour-grid').innerHTML = HOURS.map(h => {
-        const key = `${String(h).padStart(2, '0')}:00`;
-        const filled = getDay(currentDate).timetable?.[key]?.text;
-        return `
-          <button type="button" onclick="assignTodoToHour('${key}')"
-                  class="py-2 rounded-xl text-xs font-display font-bold border transition hover:scale-105"
-                  style="background-color: ${filled ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: var(--border-soft);">
-            ${key}
-          </button>
-        `;
-      }).join('');
-      openModal('schedule-modal');
-    };
-    window.assignTodoToHour = function (key) {
+      const now = Date.now();
+      day.todos = day.todos.filter(t => t.done);
+      day.updatedAt = now;
+
+      unfinished.forEach(item => {
+        tomorrowDay.todos.push({ ...deepClone(item), id: generateId() });
+      });
+      tomorrowDay.updatedAt = now;
+
+      renderAll();
+      await writeDaysBatchToCloud({ [currentDate]: day, [tomorrowKey]: tomorrowDay });
+      showToast(`Moved ${unfinished.length} task(s) to tomorrow`, '➡️', true);
+    }
+
+    // Assign To do to Timetable Modal
+    function openScheduleModal(todoId) {
       const day = getDay(currentDate);
-      const t = (day.todos || []).find(x => x.id === schedulingTodoId);
-      if (!t) return;
-      if (!day.timetable) day.timetable = {};
-      const cur = day.timetable[key] || { text: '', text30: '', color: 'none' };
-      cur.text = cur.text ? `${cur.text}, ${t.text}` : t.text;
-      cur.color = t.color || 'peach';
-      day.timetable[key] = cur;
+      const item = day.todos.find(t => t.id === todoId);
+      if (!item) return;
+      scheduleTargetTodoId = todoId;
+
+      const prev = document.getElementById('schedule-task-preview');
+      if (prev) prev.textContent = item.text;
+
+      const grid = document.getElementById('schedule-hour-grid');
+      if (grid) {
+        const keys = getActiveSlotKeys();
+        grid.innerHTML = keys.map(k => {
+          const existing = day.timetable[k]?.text;
+          return `
+            <button type="button" onclick="assignTodoToSlot('${k}')"
+                    class="py-2 px-1 rounded-xl text-xs font-bold border transition hover:opacity-85"
+                    style="background-color: ${existing ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: var(--border-soft); color: var(--text-main);">
+              ${k}
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('schedule-modal').classList.remove('hidden');
+    }
+
+    function assignTodoToSlot(slotKey) {
+      const day = getDay(currentDate);
+      const item = day.todos.find(t => t.id === scheduleTargetTodoId);
+      if (!item) return;
+
+      const prevText = day.timetable[slotKey]?.text?.trim();
+      day.timetable[slotKey] = {
+        text: prevText ? `${prevText} · ${item.text}` : item.text,
+        color: item.color || 'peach'
+      };
+      scheduleDaySave(currentDate, true);
       closeModal('schedule-modal');
       renderAll();
-      persistDay(currentDate, true);
-      showToast(`Assigned to ${key}`, '🕒');
-    };
-    window.saveDailyMemo = function (val) {
-      getDay(currentDate).memo = val;
-      renderHome();
-      persistDay(currentDate, false);
-    };
-
-    /* ---------------------------------------------------------
-       TAB 4: TIMER
-       --------------------------------------------------------- */
-    function renderTimer() {
-      const todos = getDay(currentDate).todos || [];
-      const sec = timerState.tab === 'stopwatch' ? timerState.elapsed : timerState.remaining;
-      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-      const ss = String(sec % 60).padStart(2, '0');
-
-      document.getElementById('timer-mount').innerHTML = `
-        <div class="flex flex-col items-center">
-          <div class="grid grid-cols-2 gap-1.5 w-full p-1 rounded-2xl mb-4 border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <button type="button" onclick="setTimerTab('pomo')" class="py-1.5 rounded-xl text-xs font-bold transition"
-                    style="${timerState.tab === 'pomo' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">Pomodoro</button>
-            <button type="button" onclick="setTimerTab('stopwatch')" class="py-1.5 rounded-xl text-xs font-bold transition"
-                    style="${timerState.tab === 'stopwatch' ? 'background-color: var(--bar-primary); color: var(--bar-text);' : 'color: var(--text-muted);'}">Stopwatch</button>
-          </div>
-          ${timerState.tab === 'pomo' ? `
-            <div class="flex items-center gap-1.5 mb-4">
-              ${[25, 50, 5, 10].map(p => `
-                <button type="button" onclick="setPomoPreset(${p})" class="px-3 py-1 rounded-full text-xs font-bold border transition"
-                        style="${timerState.preset === p ? 'background-color: var(--accent-soft); border-color: var(--bar-primary); color: var(--accent);' : 'border-color: var(--border-soft); color: var(--text-muted);'}">${p}m</button>
-              `).join('')}
-            </div>
-          ` : ''}
-          <select onchange="timerState.label = this.value"
-                  class="w-full px-3 py-2 rounded-xl border text-xs mb-4 focus:outline-none"
-                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
-            <option value="">Select task label (optional)</option>
-            ${todos.map(t => `<option value="${escapeAttr(t.text)}" ${timerState.label === t.text ? 'selected' : ''}>${escapeHtml(t.text)}</option>`).join('')}
-          </select>
-          <div class="w-48 h-48 rounded-full border-8 flex flex-col items-center justify-center mb-5 shadow-inner"
-               style="border-color: var(--ring-track); background-color: var(--bg-subtle);">
-            <span class="font-display text-5xl font-bold tracking-tight">${mm}:${ss}</span>
-            <span class="text-xs font-semibold mt-1" style="color: var(--text-muted);">${timerState.running ? 'Focusing...' : 'Ready'}</span>
-          </div>
-          <div class="flex items-center gap-2 w-full">
-            <button type="button" onclick="toggleTimer()" class="flex-1 py-3 rounded-2xl text-sm font-extrabold shadow-sm transition hover:opacity-90"
-                    style="background-color: var(--bar-primary); color: var(--bar-text);">${timerState.running ? 'Pause' : 'Start'}</button>
-            <button type="button" onclick="resetTimer()" class="px-4 py-3 rounded-2xl text-sm font-bold border transition hover:opacity-85"
-                    style="background-color: var(--bg-subtle); border-color: var(--border-soft);">Reset</button>
-          </div>
-          <button type="button" onclick="saveTimerTime()" class="mt-3 w-full py-2.5 rounded-2xl text-xs font-bold border transition hover:opacity-85"
-                  style="border-color: var(--bar-primary); color: var(--accent);">Save to Today</button>
-        </div>
-      `;
+      showToast(`Added to ${slotKey}`, '🕒');
     }
-    window.setTimerTab = function (t) { pauseTimer(); timerState.tab = t; timerState.elapsed = 0; timerState.remaining = timerState.preset * 60; renderTimer(); };
-    window.setPomoPreset = function (mins) { pauseTimer(); timerState.preset = mins; timerState.remaining = mins * 60; timerState.elapsed = 0; renderTimer(); };
-    window.toggleTimer = function () {
-      if (timerState.running) { pauseTimer(); return; }
-      timerState.running = true;
-      timerState.intervalId = setInterval(() => {
-        if (timerState.tab === 'stopwatch') timerState.elapsed++;
-        else if (timerState.remaining > 0) { timerState.remaining--; timerState.elapsed++; }
-        else { pauseTimer(); saveTimerTime(true); showToast('Focus session complete!', '🎉'); }
-        renderTimer();
-      }, 1000);
-      renderTimer();
-    };
-    function pauseTimer() {
-      timerState.running = false;
-      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
-    }
-    window.resetTimer = function () { pauseTimer(); timerState.elapsed = 0; timerState.remaining = timerState.preset * 60; renderTimer(); };
-    window.saveTimerTime = function (auto = false) {
-      if (timerState.elapsed < 5 && !auto) { showToast('Focus for a few seconds first', '⏱️'); return; }
+
+    // =========================================================
+    // MOVE DAY SCHEDULE MODAL (MOVE / COPY / SWAP + UNDO)
+    // =========================================================
+    function openMoveDayModal() {
       const day = getDay(currentDate);
-      day.studySeconds = (day.studySeconds || 0) + timerState.elapsed;
-      persistDay(currentDate, true);
-      updateProgressRing();
-      resetTimer();
-      showToast('Study time saved', '⏱️');
-    };
+      const slotCount = Object.values(day.timetable || {}).filter(s => s && ((s.text && s.text.trim()) || (s.color && s.color !== 'none'))).length;
+      const todoCount = day.todos.length;
 
-    /* ---------------------------------------------------------
-       TAB 5: STATS
-       --------------------------------------------------------- */
-    function renderStats() {
-      const week = [];
-      let maxSec = 3600, totalSec = 0, totalTasks = 0, doneTasks = 0;
-      const colorCounts = { peach: 0, lavender: 0, butter: 0, sky: 0, rose: 0 };
+      document.getElementById('move-source-label').textContent = `From: ${formatDisplayDate(currentDate)}`;
+      document.getElementById('move-source-summary').textContent = `${slotCount} timetable slot(s) · ${todoCount} To do item(s)`;
 
-      for (let i = 6; i >= 0; i--) {
-        const key = addDays(currentDate, -i);
-        const d = daysMap[key];
-        const sec = d ? (d.studySeconds || 0) : 0;
-        const todos = (d && d.todos) || [];
-        totalSec += sec;
-        totalTasks += todos.length;
-        doneTasks += todos.filter(t => t.done).length;
-        todos.forEach(t => { if (colorCounts[t.color] !== undefined) colorCounts[t.color]++; });
-        if (sec > maxSec) maxSec = sec;
-        const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][parseLocalDate(key).getDay()];
-        week.push({ label: wd, sec, isCurrent: i === 0 });
+      moveState.mode = 'move';
+      moveState.targetDate = shiftDateKey(currentDate, 1);
+      moveState.sections = { timetable: true, todos: true, note: true, study: false };
+      moveState.conflict = 'merge';
+
+      document.getElementById('move-target-date').value = moveState.targetDate;
+      refreshMoveDayModalUI();
+      document.getElementById('move-day-modal').classList.remove('hidden');
+    }
+
+    function setMoveMode(mode) {
+      moveState.mode = mode;
+      refreshMoveDayModalUI();
+    }
+
+    function setMovePreset(preset) {
+      moveState.targetDate = shiftDateKey(currentDate, preset === 'tomorrow' ? 1 : -1);
+      document.getElementById('move-target-date').value = moveState.targetDate;
+      refreshMoveDayModalUI();
+    }
+
+    function onMoveTargetInput(val) {
+      moveState.targetDate = val;
+      refreshMoveDayModalUI();
+    }
+
+    function toggleMoveSection(sec) {
+      moveState.sections[sec] = !moveState.sections[sec];
+      refreshMoveDayModalUI();
+    }
+
+    function setMoveConflict(mode) {
+      moveState.conflict = mode;
+      refreshMoveDayModalUI();
+    }
+
+    function refreshMoveDayModalUI() {
+      // Mode pills
+      ['move', 'copy', 'swap'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        if (!btn) return;
+        const active = moveState.mode === m;
+        btn.style.backgroundColor = active ? 'var(--bar-primary)' : 'transparent';
+        btn.style.color = active ? 'var(--bar-text)' : 'var(--text-muted)';
+      });
+
+      // Presets
+      const tmr = shiftDateKey(currentDate, 1);
+      const yst = shiftDateKey(currentDate, -1);
+      const pTmr = document.getElementById('preset-tomorrow');
+      const pYst = document.getElementById('preset-yesterday');
+      if (pTmr) {
+        const active = moveState.targetDate === tmr;
+        pTmr.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-paper)';
+        pTmr.style.borderColor = active ? 'var(--bar-primary)' : 'var(--border-soft)';
+        pTmr.style.color = active ? 'var(--accent)' : 'var(--text-main)';
       }
-      const avgPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-      let streak = 0;
-      for (let i = 0; i < 365; i++) {
-        const d = daysMap[addDays(getTodayStr(), -i)];
-        if (d && ((d.studySeconds || 0) > 0 || (d.todos || []).some(t => t.done))) streak++;
-        else if (i > 0) break;
+      if (pYst) {
+        const active = moveState.targetDate === yst;
+        pYst.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-paper)';
+        pYst.style.borderColor = active ? 'var(--bar-primary)' : 'var(--border-soft)';
+        pYst.style.color = active ? 'var(--accent)' : 'var(--text-main)';
       }
-      const maxColorCount = Math.max(1, ...Object.values(colorCounts));
 
-      // Mini Monthly Heatmap
-      const curDt = parseLocalDate(currentDate);
-      const y = curDt.getFullYear(), m = curDt.getMonth();
-      const firstDay = new Date(y, m, 1).getDay();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const heatCells = [];
-      for (let i = 0; i < firstDay; i++) heatCells.push('<div></div>');
-      for (let dNum = 1; dNum <= daysInMonth; dNum++) {
-        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
-        const d = daysMap[key];
-        const score = (d ? (d.todos || []).filter(t => t.done).length : 0) + (d && d.studySeconds > 0 ? 1 : 0);
-        const bg = score >= 3 ? 'var(--bar-primary)' : score > 0 ? 'var(--bar-secondary)' : 'var(--bg-paper)';
-        const isSel = key === currentDate;
-        heatCells.push(`
-          <button type="button" onclick="jumpToDate('${key}'); switchTab('home');"
-                  class="aspect-square rounded-lg text-[10px] font-bold flex items-center justify-center border transition hover:scale-105"
-                  style="background-color: ${bg}; border-color: ${isSel ? 'var(--text-main)' : 'var(--border-soft)'}; color: ${score >= 3 ? 'var(--bar-text)' : 'var(--text-main)'};">
-            ${dNum}
+      // Sections visibility (hidden on Swap)
+      const secWrap = document.getElementById('move-sections-wrap');
+      if (secWrap) secWrap.classList.toggle('hidden', moveState.mode === 'swap');
+      ['timetable', 'todos', 'note', 'study'].forEach(s => {
+        const btn = document.getElementById(`sec-${s}`);
+        if (!btn) return;
+        const active = moveState.sections[s];
+        btn.style.backgroundColor = active ? 'var(--bar-primary)' : 'var(--bg-paper)';
+        btn.style.borderColor = active ? 'var(--bar-primary)' : 'var(--border-soft)';
+        btn.style.color = active ? 'var(--bar-text)' : 'var(--text-muted)';
+      });
+
+      // Conflict handling box
+      const validTarget = /^\d{4}-\d{2}-\d{2}$/.test(moveState.targetDate) && moveState.targetDate !== currentDate;
+      const targetDay = validTarget ? store.days[moveState.targetDate] : null;
+      const showConflict = validTarget && moveState.mode !== 'swap' && targetDay && !isDayEmpty(targetDay);
+      const conflictBox = document.getElementById('move-conflict-box');
+      if (conflictBox) conflictBox.classList.toggle('hidden', !showConflict);
+
+      ['merge', 'replace'].forEach(c => {
+        const btn = document.getElementById(`conflict-${c}`);
+        if (!btn) return;
+        const active = moveState.conflict === c;
+        btn.style.backgroundColor = active ? 'var(--bar-primary)' : '#FFFFFF';
+        btn.style.borderColor = active ? 'var(--bar-primary)' : '#FDE68A';
+        btn.style.color = active ? 'var(--bar-text)' : '#92400E';
+      });
+
+      const anySection = Object.values(moveState.sections).some(Boolean);
+      const confirmBtn = document.getElementById('move-confirm-btn');
+      if (confirmBtn) {
+        const canRun = validTarget && (moveState.mode === 'swap' || anySection);
+        confirmBtn.disabled = !canRun;
+        const verb = moveState.mode === 'move' ? 'Move' : moveState.mode === 'copy' ? 'Copy' : 'Swap';
+        confirmBtn.textContent = validTarget ? `${verb} to ${formatDisplayDate(moveState.targetDate)}` : 'Pick a different date';
+      }
+    }
+
+    async function executeMoveDay() {
+      const targetKey = moveState.targetDate;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(targetKey) || targetKey === currentDate) return;
+
+      const srcKey = currentDate;
+      const srcOrig = deepClone(getDay(srcKey));
+      const dstOrig = deepClone(getDay(targetKey));
+
+      undoSnapshot = {
+        returnDate: srcKey,
+        days: {
+          [srcKey]: srcOrig,
+          [targetKey]: dstOrig
+        }
+      };
+
+      const now = Date.now();
+      let newSrc = deepClone(srcOrig);
+      let newDst = deepClone(dstOrig);
+
+      if (moveState.mode === 'swap') {
+        newSrc = deepClone(dstOrig);
+        newDst = deepClone(srcOrig);
+      } else {
+        const replace = moveState.conflict === 'replace';
+        const sec = moveState.sections;
+
+        if (sec.timetable) {
+          if (replace) {
+            newDst.timetable = deepClone(srcOrig.timetable);
+          } else {
+            for (const [slotK, slotV] of Object.entries(srcOrig.timetable || {})) {
+              const existing = newDst.timetable[slotK];
+              if (!existing || (!existing.text?.trim() && existing.color === 'none')) {
+                newDst.timetable[slotK] = deepClone(slotV);
+              } else if (slotV.text?.trim()) {
+                newDst.timetable[slotK] = {
+                  text: existing.text?.trim() ? `${existing.text} / ${slotV.text}` : slotV.text,
+                  color: existing.color !== 'none' ? existing.color : slotV.color
+                };
+              }
+            }
+          }
+          if (moveState.mode === 'move') newSrc.timetable = {};
+        }
+
+        if (sec.todos) {
+          const clonedTodos = srcOrig.todos.map(t => ({ ...deepClone(t), id: generateId() }));
+          newDst.todos = replace ? clonedTodos : [...newDst.todos, ...clonedTodos];
+          if (moveState.mode === 'move') newSrc.todos = [];
+        }
+
+        if (sec.note) {
+          if (replace) {
+            newDst.memo = srcOrig.memo;
+            newDst.sticker = srcOrig.sticker;
+          } else {
+            if (srcOrig.memo?.trim()) {
+              newDst.memo = newDst.memo?.trim() ? `${newDst.memo}\n${srcOrig.memo}` : srcOrig.memo;
+            }
+            if (srcOrig.sticker) newDst.sticker = srcOrig.sticker;
+          }
+          if (moveState.mode === 'move') {
+            newSrc.memo = '';
+            newSrc.sticker = '🍑';
+          }
+        }
+
+        if (sec.study) {
+          newDst.studySeconds = replace
+            ? (srcOrig.studySeconds || 0)
+            : (newDst.studySeconds || 0) + (srcOrig.studySeconds || 0);
+          if (moveState.mode === 'move') newSrc.studySeconds = 0;
+        }
+      }
+
+      newSrc.updatedAt = now;
+      newDst.updatedAt = now;
+      store.days[srcKey] = newSrc;
+      store.days[targetKey] = newDst;
+      currentDate = targetKey;
+
+      closeModal('move-day-modal');
+      renderAll();
+      await writeDaysBatchToCloud({ [srcKey]: newSrc, [targetKey]: newDst });
+
+      const label = moveState.mode === 'move' ? 'Moved schedule' : moveState.mode === 'copy' ? 'Copied schedule' : 'Swapped schedules';
+      showToast(label, '📅', true);
+    }
+
+    // =========================================================
+    // TAB 4: FOCUS TIMER (POMODORO + STOPWATCH)
+    // =========================================================
+    function playChime() {
+      if (timerState.muted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function getPresetDuration(mode) {
+      if (mode === 'pomo25') return 25 * 60;
+      if (mode === 'pomo50') return 50 * 60;
+      if (mode === 'break5') return 5 * 60;
+      return 0;
+    }
+
+    function stopTimerInterval() {
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      timerState.running = false;
+      timerState.lastTickMs = null;
+    }
+
+    function setTimerMode(mode) {
+      stopTimerInterval();
+      timerState.mode = mode;
+      timerState.remainingSec = getPresetDuration(mode);
+      timerState.elapsedSec = 0;
+      timerState.sessionAccumSec = 0;
+      renderTimer();
+    }
+
+    function toggleTimerMute() {
+      timerState.muted = !timerState.muted;
+      const btn = document.getElementById('timer-mute-btn');
+      if (btn) btn.textContent = timerState.muted ? '🔕 Muted' : '🔔 Sound On';
+    }
+
+    function toggleTimerRun() {
+      if (timerState.running) {
+        stopTimerInterval();
+        renderTimer();
+        return;
+      }
+      timerState.running = true;
+      timerState.lastTickMs = Date.now();
+      timerState.intervalId = setInterval(() => {
+        const now = Date.now();
+        const deltaSec = Math.floor((now - timerState.lastTickMs) / 1000);
+        if (deltaSec <= 0) return;
+        timerState.lastTickMs += deltaSec * 1000;
+
+        if (timerState.mode === 'stopwatch') {
+          timerState.elapsedSec += deltaSec;
+          timerState.sessionAccumSec += deltaSec;
+        } else {
+          timerState.remainingSec = Math.max(0, timerState.remainingSec - deltaSec);
+          if (timerState.mode !== 'break5') {
+            timerState.sessionAccumSec += deltaSec;
+          }
+          if (timerState.remainingSec === 0) {
+            stopTimerInterval();
+            playChime();
+            if (timerState.mode !== 'break5' && timerState.sessionAccumSec > 0) {
+              saveTimerToToday(true);
+            } else {
+              showToast('Break finished!', '✨');
+            }
+          }
+        }
+        renderTimer();
+      }, 250);
+      renderTimer();
+    }
+
+    function resetTimer() {
+      stopTimerInterval();
+      timerState.remainingSec = getPresetDuration(timerState.mode);
+      timerState.elapsedSec = 0;
+      timerState.sessionAccumSec = 0;
+      renderTimer();
+    }
+
+    function saveTimerToToday(auto = false) {
+      const addSec = timerState.sessionAccumSec;
+      if (addSec < 1) {
+        if (!auto) showToast('Run timer first to log study time', '⏱️');
+        return;
+      }
+      const todayKey = getTodayKey();
+      const day = getDay(todayKey);
+      day.studySeconds = (day.studySeconds || 0) + addSec;
+      timerState.sessionAccumSec = 0;
+      if (timerState.mode === 'stopwatch') timerState.elapsedSec = 0;
+      scheduleDaySave(todayKey, true);
+      renderHome();
+      renderTimer();
+      showToast(`Logged +${formatClock(addSec)} to today`, '⏱️');
+    }
+
+    function renderTimer() {
+      const mount = document.getElementById('timer-mount');
+      if (!mount) return;
+      const isSw = timerState.mode === 'stopwatch';
+      const displayTime = isSw ? formatClock(timerState.elapsedSec) : formatClock(timerState.remainingSec);
+      const totalPreset = getPresetDuration(timerState.mode);
+      const pct = isSw ? ((timerState.elapsedSec % 60) / 60) * 100 : (totalPreset > 0 ? (timerState.remainingSec / totalPreset) * 100 : 0);
+      const circ = 565.48;
+      const offset = circ * (1 - pct / 100);
+      const todayStudy = getDay(getTodayKey()).studySeconds || 0;
+
+      const modes = [
+        { id: 'pomo25', label: '25m' },
+        { id: 'pomo50', label: '50m' },
+        { id: 'break5', label: 'Break 5m' },
+        { id: 'stopwatch', label: 'Stopwatch' }
+      ];
+
+      mount.innerHTML = `
+        <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl border mb-6"
+             style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          ${modes.map(m => {
+            const active = timerState.mode === m.id;
+            return `
+              <button type="button" onclick="setTimerMode('${m.id}')"
+                      class="py-1.5 rounded-xl text-xs font-bold transition"
+                      style="background-color: ${active ? 'var(--bar-primary)' : 'transparent'}; color: ${active ? 'var(--bar-text)' : 'var(--text-muted)'};">
+                ${m.label}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="relative w-52 h-52 mx-auto mb-6 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="var(--ring-track)" stroke-width="10" />
+            <circle cx="100" cy="100" r="90" fill="none" stroke="var(--bar-primary)" stroke-width="10"
+                    stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+                    style="transition: stroke-dashoffset 0.35s ease;" />
+          </svg>
+          <div class="absolute text-center">
+            <div class="font-display text-4xl font-bold tracking-tight">${displayTime}</div>
+            <div class="text-xs font-semibold mt-1" style="color: var(--text-muted);">
+              Today: ${formatStudyHm(todayStudy)}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5">
+          <button type="button" onclick="toggleTimerRun()"
+                  class="px-7 py-3 rounded-2xl text-sm font-extrabold shadow-sm transition hover:opacity-90"
+                  style="background-color: var(--bar-primary); color: var(--bar-text);">
+            ${timerState.running ? 'Pause' : 'Start'}
           </button>
-        `);
+          <button type="button" onclick="resetTimer()"
+                  class="px-4 py-3 rounded-2xl text-sm font-bold border transition hover:bg-black/5"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main);">
+            Reset
+          </button>
+          <button type="button" onclick="saveTimerToToday(false)"
+                  class="px-4 py-3 rounded-2xl text-sm font-bold border transition hover:opacity-85"
+                  style="background-color: var(--accent-soft); border-color: var(--border-soft); color: var(--accent);">
+            Save
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // TAB 5: STATS (7-DAY GRAPH & 28-DAY HEATMAP)
+    // =========================================================
+    function renderStats() {
+      const mount = document.getElementById('stats-mount');
+      if (!mount) return;
+      const todayKey = getTodayKey();
+
+      // Last 7 days
+      const week = [];
+      let weekSec = 0;
+      let weekDone = 0;
+      let weekTotal = 0;
+      for (let i = 6; i >= 0; i--) {
+        const k = shiftDateKey(todayKey, -i);
+        const d = store.days[k] || createEmptyDay();
+        const dt = parseDateKey(k);
+        const sec = d.studySeconds || 0;
+        const done = (d.todos || []).filter(t => t.done).length;
+        const tot = (d.todos || []).length;
+        weekSec += sec;
+        weekDone += done;
+        weekTotal += tot;
+        week.push({ key: k, label: DAY_NAMES[dt.getDay()], mins: Math.round(sec / 60), done, tot });
+      }
+      const maxMin = Math.max(60, ...week.map(w => w.mins));
+      const avgPct = weekTotal > 0 ? Math.round((weekDone / weekTotal) * 100) : 0;
+
+      // Last 28 days heatmap
+      const heat = [];
+      for (let i = 27; i >= 0; i--) {
+        const k = shiftDateKey(todayKey, -i);
+        const d = store.days[k] || createEmptyDay();
+        const score = (d.studySeconds || 0) / 1800 + (d.todos || []).filter(t => t.done).length * 0.5;
+        let level = 0;
+        if (score >= 6) level = 4;
+        else if (score >= 3) level = 3;
+        else if (score >= 1.5) level = 2;
+        else if (score > 0) level = 1;
+        heat.push({ key: k, level, mins: Math.round((d.studySeconds || 0) / 60) });
       }
 
-      document.getElementById('stats-mount').innerHTML = `
-        <div class="space-y-4">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Weekly Time</div>
-              <div class="font-display text-lg font-bold mt-0.5">${formatStudyTime(totalSec)}</div>
-            </div>
-            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Avg Rate</div>
-              <div class="font-display text-lg font-bold mt-0.5">${avgPct}%</div>
-            </div>
-            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Tasks Done</div>
-              <div class="font-display text-lg font-bold mt-0.5">${doneTasks}</div>
-            </div>
-            <div class="p-3 rounded-2xl border text-center" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-              <div class="text-[11px] font-bold" style="color: var(--text-muted);">Streak</div>
-              <div class="font-display text-lg font-bold mt-0.5">${streak} days</div>
-            </div>
-          </div>
+      const heatOpacity = [0.1, 0.3, 0.55, 0.78, 1];
 
-          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">Daily Study Hours (Last 7 Days)</div>
-            <div class="flex items-end justify-between gap-2 h-32 pt-2">
-              ${week.map(w => `
-                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                  <span class="text-[10px] font-display font-bold" style="color: var(--text-muted);">${w.sec > 0 ? Math.round(w.sec / 60) + 'm' : ''}</span>
-                  <div class="w-full max-w-[30px] rounded-t-xl" style="height: ${Math.max(8, Math.round((w.sec / maxSec) * 100))}%; background-color: ${w.isCurrent ? 'var(--bar-primary)' : 'var(--bar-secondary)'};"></div>
-                  <span class="text-[11px] font-bold" style="color: ${w.isCurrent ? 'var(--text-main)' : 'var(--text-muted)'};">${w.label}</span>
+      mount.innerHTML = `
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">7-Day Focus</div>
+            <div class="font-display text-2xl font-bold mt-1" style="color: var(--accent);">${formatStudyHm(weekSec)}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">7-Day To do Rate</div>
+            <div class="font-display text-2xl font-bold mt-1" style="color: var(--accent);">${avgPct}%</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border mb-5" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">Weekly Study Time</div>
+          <div class="grid grid-cols-7 gap-2 items-end h-32">
+            ${week.map(w => {
+              const hPct = Math.max(6, Math.round((w.mins / maxMin) * 100));
+              const isToday = w.key === todayKey;
+              return `
+                <div class="flex flex-col items-center justify-end h-full gap-1">
+                  <span class="text-[10px] font-bold" style="color: var(--text-muted);">${w.mins > 0 ? `${w.mins}m` : ''}</span>
+                  <div class="w-full max-w-[28px] rounded-t-xl transition-all"
+                       style="height: ${hPct}%; background-color: var(--bar-primary); opacity: ${w.mins > 0 ? (isToday ? 1 : 0.7) : 0.2};"></div>
+                  <span class="text-[10px] font-bold" style="color: ${isToday ? 'var(--accent)' : 'var(--text-muted)'};">${w.label}</span>
                 </div>
-              `).join('')}
-            </div>
+              `;
+            }).join('')}
           </div>
+        </div>
 
-          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">Subject Color Breakdown</div>
-            <div class="space-y-2">
-              ${COLORS.filter(c => c.id !== 'none').map(c => {
-                const cnt = colorCounts[c.id] || 0;
-                return `
-                  <div class="flex items-center gap-2">
-                    <span class="w-16 text-xs font-bold" style="color: var(--text-muted);">${c.label}</span>
-                    <div class="flex-1 h-3 rounded-full overflow-hidden" style="background-color: var(--bg-paper);">
-                      <div class="h-full rounded-full" style="width: ${Math.round((cnt / maxColorCount) * 100)}%; background-color: ${c.bar};"></div>
-                    </div>
-                    <span class="w-6 text-right text-xs font-display font-bold">${cnt}</span>
-                  </div>
-                `;
-              }).join('')}
-            </div>
+        <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold" style="color: var(--text-muted);">28-Day Consistency</span>
+            <span class="text-[10px] font-semibold" style="color: var(--text-muted);">Tap a square to view</span>
           </div>
-
-          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
-            <div class="text-xs font-bold mb-3" style="color: var(--text-muted);">${y}. ${String(m + 1).padStart(2, '0')} Study Heatmap</div>
-            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold mb-1" style="color: var(--text-muted);">
-              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-            </div>
-            <div class="grid grid-cols-7 gap-1">${heatCells.join('')}</div>
+          <div class="grid grid-cols-7 gap-1.5">
+            ${heat.map(cell => `
+              <button type="button" onclick="jumpToDate('${cell.key}'); switchTab('home');"
+                      title="${cell.key} (${cell.mins}m)"
+                      class="aspect-square rounded-lg transition hover:scale-105"
+                      style="background-color: var(--bar-primary); opacity: ${heatOpacity[cell.level]};"></button>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
-    /* ---------------------------------------------------------
-       Settings Modal
-       --------------------------------------------------------- */
-    window.openSettingsModal = function () { renderSettingsDdays(); openModal('settings-modal'); };
-    function renderSettingsDdays() {
-      const container = document.getElementById('settings-dday-list');
-      if (!container) return;
-      const items = [PINNED_LEET, ...(settingsData.secondaryDdays || [])];
-      container.innerHTML = items.map(item => `
-        <div onclick="setFeaturedDday('${item.id}')"
-             class="flex items-center justify-between px-3 py-2 rounded-xl border cursor-pointer transition"
-             style="background-color: ${settingsData.featuredDdayId === item.id ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${settingsData.featuredDdayId === item.id ? 'var(--bar-primary)' : 'var(--border-soft)'};">
-          <div class="min-w-0">
-            <div class="text-xs font-bold truncate">${item.pinned ? '📌 ' : ''}${escapeHtml(item.title)}</div>
-            <div class="text-[10px]" style="color: var(--text-muted);">${item.date}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="font-display text-xs font-bold" style="color: var(--accent);">${calcDday(item.date, currentDate)}</span>
-            ${!item.pinned ? `<button type="button" onclick="event.stopPropagation(); deleteSecondaryDday('${item.id}')" class="text-xs text-rose-400 hover:text-rose-600">×</button>` : ''}
-          </div>
-        </div>
-      `).join('');
+    // =========================================================
+    // SETTINGS, D-DAYS & BACKUP
+    // =========================================================
+    function openSettingsModal() {
+      renderSettingsDdayList();
+      updateConnectionUI(fbConnected, fbConnected ? '' : undefined);
+      document.getElementById('settings-modal').classList.remove('hidden');
     }
-    window.setFeaturedDday = function (id) {
-      settingsData.featuredDdayId = id;
-      renderSettingsDdays();
-      renderHome();
-      persistSettings();
-    };
-    window.addSecondaryDday = function (e) {
-      e.preventDefault();
-      const title = document.getElementById('new-dday-title').value.trim();
-      const date = document.getElementById('new-dday-date').value;
-      if (!title || !date) return;
-      settingsData.secondaryDdays.push({ id: 'dday-' + Date.now(), title, date, pinned: false });
-      document.getElementById('new-dday-title').value = '';
-      renderSettingsDdays();
-      persistSettings();
-    };
-    window.deleteSecondaryDday = function (id) {
-      settingsData.secondaryDdays = settingsData.secondaryDdays.filter(d => d.id !== id);
-      if (settingsData.featuredDdayId === id) settingsData.featuredDdayId = PINNED_LEET.id;
-      renderSettingsDdays();
-      renderHome();
-      persistSettings();
-    };
 
-    window.exportData = function () {
-      const blob = new Blob([JSON.stringify({ settingsData, daysMap }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `my-peach-planner-backup-${getTodayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported', '📦');
-    };
-    window.importData = function (e) {
-      const file = e.target.files[0];
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+    }
+
+    function renderSettingsDdayList() {
+      const el = document.getElementById('settings-dday-list');
+      if (!el) return;
+      const list = ensurePinnedDday(store.meta.ddays);
+      el.innerHTML = list.map(d => {
+        const active = store.meta.activeDdayId === d.id;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border"
+               style="background-color: ${active ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${active ? 'var(--bar-primary)' : 'var(--border-soft)'};">
+            <button type="button" onclick="selectActiveDday('${d.id}')" class="flex-1 text-left min-w-0">
+              <div class="text-xs font-bold truncate">${d.pinned ? '📌 ' : '🎯 '}${escapeHtml(d.title)}</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">${d.date} · ${calcDdayText(d.date, currentDate)}</div>
+            </button>
+            ${d.pinned ? `
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--bg-paper); color: var(--text-muted);">Pinned</span>
+            ` : `
+              <button type="button" onclick="deleteSecondaryDday('${d.id}')"
+                      class="w-6 h-6 rounded-full text-xs text-rose-400 hover:bg-rose-50">✕</button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectActiveDday(id) {
+      store.meta.activeDdayId = id;
+      scheduleMetaSave(true);
+      renderDdayUI();
+      renderSettingsDdayList();
+    }
+
+    function addSecondaryDday(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('new-dday-title');
+      const dateEl = document.getElementById('new-dday-date');
+      const title = (titleEl?.value || '').trim();
+      const date = dateEl?.value || '';
+      if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+
+      const list = ensurePinnedDday(store.meta.ddays);
+      const newItem = { id: generateId(), title, date, pinned: false };
+      list.push(newItem);
+      store.meta.ddays = list;
+      store.meta.activeDdayId = newItem.id;
+
+      titleEl.value = '';
+      dateEl.value = '';
+      scheduleMetaSave(true);
+      renderDdayUI();
+      renderSettingsDdayList();
+      showToast('D-Day added', '🎯');
+    }
+
+    function deleteSecondaryDday(id) {
+      if (id === PINNED_LEET.id) return;
+      store.meta.ddays = ensurePinnedDday(store.meta.ddays).filter(d => d.id !== id);
+      if (store.meta.activeDdayId === id) store.meta.activeDdayId = PINNED_LEET.id;
+      scheduleMetaSave(true);
+      renderDdayUI();
+      renderSettingsDdayList();
+    }
+
+    function exportData() {
+      try {
+        const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-peach-planner-${getTodayKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported', '📦');
+      } catch (e) {
+        showToast('Export failed', '⚠️');
+      }
+    }
+
+    function importData(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed.settingsData) {
-            settingsData = parsed.settingsData;
-            persistSettings();
-            applyTheme(settingsData.theme || 'peach');
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const now = Date.now();
+          if (parsed.meta) {
+            store.meta = normalizeMeta(parsed.meta);
+            store.meta.updatedAt = now;
+            applyThemeToDom(store.meta.theme);
+            scheduleMetaSave(true);
           }
-          if (parsed.daysMap) {
-            daysMap = parsed.daysMap;
-            saveCacheDays();
-            Object.keys(daysMap).forEach(k => persistDay(k, true));
+          if (parsed.days && typeof parsed.days === 'object') {
+            const batchMap = {};
+            for (const [k, v] of Object.entries(parsed.days)) {
+              if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+                const norm = normalizeDay(v);
+                norm.updatedAt = now;
+                store.days[k] = norm;
+                batchMap[k] = norm;
+              }
+            }
+            await writeDaysBatchToCloud(batchMap);
           }
           renderAll();
-          showToast('Backup imported', '✨');
+          closeModal('settings-modal');
+          showToast('Backup imported', '✅');
         } catch (err) {
           showToast('Invalid backup file', '⚠️');
         }
       };
       reader.readAsText(file);
       e.target.value = '';
-    };
-
-    /* ---------------------------------------------------------
-       Utilities
-       --------------------------------------------------------- */
-    window.openModal = function (id) { document.getElementById(id).classList.remove('hidden'); };
-    window.closeModal = function (id) { document.getElementById(id).classList.add('hidden'); };
-
-    let toastTimer = null;
-    function showToast(msg, icon = '✨', withUndo = false) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      document.getElementById('toast-undo-btn').classList.toggle('hidden', !withUndo);
-      el.style.opacity = '1';
-      el.style.transform = 'translate(-50%, 6px)';
-      clearTimeout(toastTimer);
-      clearTimeout(undoTimer);
-      toastTimer = setTimeout(hideToast, withUndo ? 8000 : 2200);
-      if (withUndo) undoTimer = setTimeout(() => { undoSnapshot = null; }, 8000);
-    }
-    function hideToast() {
-      const el = document.getElementById('toast');
-      el.style.opacity = '0';
-      el.style.transform = 'translate(-50%, -10px)';
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    }
-    function escapeAttr(s) { return String(s).replace(/"/g, '&quot;'); }
-
+    // =========================================================
+    // RENDER ORCHESTRATOR & INITIALIZATION
+    // =========================================================
     function renderAll() {
-      document.getElementById('display-date').textContent = formatDisplayDate(currentDate);
-      document.getElementById('date-picker').value = currentDate;
-      const memoEl = document.getElementById('daily-memo');
-      if (memoEl && document.activeElement !== memoEl) memoEl.value = getDay(currentDate).memo || '';
-      renderSticker();
+      renderDateBar();
       renderHome();
-      renderTimetable();
-      renderNewTodoColors();
-      renderTodos();
-      updateProgressRing();
-      if (!document.getElementById('tab-stats').classList.contains('hidden')) renderStats();
+      if (currentTab === 'timetable') renderTimetable();
+      if (currentTab === 'todo') renderTodoTab();
+      if (currentTab === 'timer') renderTimer();
+      if (currentTab === 'stats') renderStats();
     }
 
-    try {
-      if (localStorage.getItem(SESSION_KEY) === '1') enterApp();
-      else clearLoginInputs();
-    } catch (e) {
+    // Close modals when clicking backdrop
+    ['move-day-modal', 'schedule-modal', 'settings-modal'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Bind all inline handlers to window
+    Object.assign(window, {
+      performUndo,
+      clearLoginInputs,
+      togglePasswordVisibility,
+      handleLoginSubmit,
+      handleLogout,
+      setTheme,
+      switchTab,
+      changeDate,
+      jumpToDate,
+      goToday,
+      toggleStickerPicker,
+      selectSticker,
+      openTimetableAt,
+      toggleHalfHourMode,
+      togglePaintMode,
+      selectHlColor,
+      updateSlotText,
+      flushDayNow,
+      paintSlot,
+      selectNewTodoColor,
+      toggleNewTodoPriority,
+      addTodo,
+      toggleTodoDone,
+      toggleTodoPriority,
+      deleteTodo,
+      moveTodoOrder,
+      startInlineEdit,
+      handleInlineEditKey,
+      commitInlineEdit,
+      startTodoDrag,
+      moveUnfinishedTodos,
+      openScheduleModal,
+      assignTodoToSlot,
+      saveDailyMemo,
+      openMoveDayModal,
+      setMoveMode,
+      setMovePreset,
+      onMoveTargetInput,
+      toggleMoveSection,
+      setMoveConflict,
+      executeMoveDay,
+      toggleTimerMute,
+      setTimerMode,
+      toggleTimerRun,
+      resetTimer,
+      saveTimerToToday,
+      openSettingsModal,
+      closeModal,
+      selectActiveDday,
+      addSecondaryDday,
+      deleteSecondaryDday,
+      forceRefreshFromServer,
+      saveCustomFirebaseConfig,
+      resetCustomFirebaseConfig,
+      exportData,
+      importData
+    });
+
+    // Boot cleanly on Login screen with empty fields
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.app-version-text').forEach(el => { el.textContent = APP_VERSION; });
+      applyThemeToDom('peach');
       clearLoginInputs();
-    }
+    });
   </script>
 </body>
 </html>
